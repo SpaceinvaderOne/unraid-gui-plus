@@ -1,6 +1,6 @@
 # Unraid community banners
 
-A curated set of 285 header banners for the Unraid webGUI, made by members of the Unraid community and originally shared on the Unraid forums. Every banner has been standardised to exactly 1920 x 90 pixels, renamed to describe what's in it and credited to the person who first posted it.
+A curated set of 288 header banners for the Unraid webGUI, made by members of the Unraid community and originally shared on the Unraid forums. Every banner has been standardised to exactly 1920 x 90 pixels, renamed to describe what's in it and credited to the person who first posted it.
 
 `banners.json` is the source of truth. Anything that lists, shows or installs banners should read it rather than scanning the folders.
 
@@ -8,7 +8,7 @@ A curated set of 285 header banners for the Unraid webGUI, made by members of th
 
 | Path | What it is |
 |---|---|
-| `regular/` | 272 static banners, PNG |
+| `regular/` | 275 static banners, PNG |
 | `animated/` | 13 animated banners, animated PNG (APNG) |
 | `banners.json` | The index. One entry per banner with its title, file, creator, source and checks |
 | `CREDITS.md` | Every banner grouped by creator, with links to the original forum posts |

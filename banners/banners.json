@@ -1,8 +1,8 @@
 {
   "generated": "2026-12-10",
-  "count": 285,
+  "count": 288,
   "animated": 13,
-  "regular": 272,
+  "regular": 275,
   "banners": [
     {
       "id": "bfba255cfd16",
@@ -7061,6 +7061,66 @@
         "method": "cropped",
         "original_sha256": "3c671947d81848595bb5a6cf4fc50b737d24219146c6a524b30b61352d2bff28"
       },
+      "checked": false
+    },
+    {
+      "id": "2cf07a9318ec",
+      "title": "Andromeda Ascendant",
+      "file": "regular/andromeda-ascendant_spaceinvaderone.png",
+      "animated": false,
+      "frames": 1,
+      "format": "PNG",
+      "width": 1920,
+      "height": 90,
+      "bytes": 260514,
+      "sha256": "f4f1b5f9c215180b61bb4be3fcafd3a81d027189f106f16100a99831517f249f",
+      "author": "SpaceInvaderOne",
+      "author_url": "https://forums.unraid.net/profile/67288-spaceinvaderone/",
+      "source": "https://github.com/SpaceinvaderOne",
+      "categories": [
+        "Space",
+        "Sci-fi"
+      ],
+      "checked": false
+    },
+    {
+      "id": "527cc8d50dcc",
+      "title": "Eureka Maru",
+      "file": "regular/eureka-maru_spaceinvaderone.png",
+      "animated": false,
+      "frames": 1,
+      "format": "PNG",
+      "width": 1920,
+      "height": 90,
+      "bytes": 293901,
+      "sha256": "54a9f70b1f4d4b6886f2976cbfdacabd399c93b556ab1adc4f0bccf5c347a7e9",
+      "author": "SpaceInvaderOne",
+      "author_url": "https://forums.unraid.net/profile/67288-spaceinvaderone/",
+      "source": "https://github.com/SpaceinvaderOne",
+      "categories": [
+        "Space",
+        "Sci-fi"
+      ],
+      "checked": false
+    },
+    {
+      "id": "e45f0904bf00",
+      "title": "Firefly Serenity",
+      "file": "regular/firefly-serenity_spaceinvaderone.png",
+      "animated": false,
+      "frames": 1,
+      "format": "PNG",
+      "width": 1920,
+      "height": 90,
+      "bytes": 161895,
+      "sha256": "d0078dd63e4edb85b8f750ab30aac38e75f18e49c63cdb4300cbedd0a4b9624d",
+      "author": "SpaceInvaderOne",
+      "author_url": "https://forums.unraid.net/profile/67288-spaceinvaderone/",
+      "source": "https://github.com/SpaceinvaderOne",
+      "categories": [
+        "Space",
+        "Sci-fi"
+      ],
       "checked": false
     }
   ],

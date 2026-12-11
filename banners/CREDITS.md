@@ -8,7 +8,7 @@ Sources:
 - Community Created Banners gallery: https://forums.unraid.net/gallery/album/1-community-created-banners/
 - Share Your Banners thread: https://forums.unraid.net/topic/40389-share-your-banners/
 
-285 banners from 120 creators.
+288 banners from 120 creators.
 
 ## -Daedalus ([profile](https://forums.unraid.net/profile/70289-daedalus/))
 
@@ -569,6 +569,10 @@ Sources:
 - **Atlantis small logo grey** - `regular/atlantis-small-logo-grey_sourcream.png` - [original post](https://forums.unraid.net/topic/40389-share-your-banners/page/7/#findComment-684170)
 
 ## SpaceInvaderOne ([profile](https://forums.unraid.net/profile/67288-spaceinvaderone/))
+
+- **Andromeda Ascendant** - `regular/andromeda-ascendant_spaceinvaderone.png` - supplied by the creator
+- **Eureka Maru** - `regular/eureka-maru_spaceinvaderone.png` - supplied by the creator
+- **Firefly Serenity** - `regular/firefly-serenity_spaceinvaderone.png` - supplied by the creator
 
 - **AT-AT walker** - `animated/at-at-walker_spaceinvaderone.png` - [original post](https://forums.unraid.net/gallery/image/302-atat_walker_animatedpng/)
 - **Blade Runner city** - `animated/blade-runner-city_spaceinvaderone.png` - [original post](https://forums.unraid.net/gallery/image/299-bladerunner_animatedpng/)
