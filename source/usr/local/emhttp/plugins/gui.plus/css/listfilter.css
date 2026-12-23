@@ -1,0 +1,18 @@
+/* Saved application relationships on Docker. */
+.cts-compact-bar .gp-chain-hub,.cts-compact-bar .gp-chain-active{display:inline-flex;align-items:center;gap:7px;color:inherit;font:inherit;letter-spacing:normal;text-transform:none;overflow-wrap:anywhere;min-width:0}
+.cts-compact-bar .gp-chain-hub{padding:0 9px;border:1px solid #8887;border-radius:6px;box-sizing:border-box;min-height:32px;text-decoration:none}
+.cts-compact-bar .gp-chain-hub i,.gp-chain-pop a i{color:var(--orange-500,#ee862d)}
+.cts-compact-bar .gp-chain-hub:hover{background:#ff8c2f16;border-color:var(--cts-accent)}
+.cts-compact-bar .gp-chain-active{font-weight:600;flex-wrap:wrap}
+.cts-compact-bar .gp-chain-active a{font-weight:normal;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.cts-compact-bar.gp-chain-mode :is(.cts-tags-filter,.cts-compact-fields,.cts-pinbar){display:none!important}
+.cts-compact-bar.gp-chain-mode .cts-reset-space{display:inline-flex!important}
+#docker_list .ct-name button.gp-chain-button{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;cursor:pointer;min-width:0;height:19px;font:inherit;font-size:12px;line-height:1;padding:0 5px;margin:0 0 0 6px;white-space:nowrap;letter-spacing:normal;background:transparent;box-shadow:none;color:inherit;border:1px solid #8887;border-radius:10px}
+#docker_list .ct-name button.gp-chain-button:is(:hover,[aria-pressed=true],[aria-expanded=true]){background:#ff8c2f22;border-color:var(--orange-500,#ee862d)}
+#docker_list .gp-chain-button:focus-visible,.gp-chain-pop a:focus-visible,.cts-compact-bar .gp-chain-hub:focus-visible{outline:2px solid var(--orange-500,#ee862d);outline-offset:2px}
+.gp-chain-pop{position:fixed;z-index:10009;box-sizing:border-box;width:min(285px,calc(100vw - 16px));max-height:55vh;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;line-height:1.45;text-align:left;padding:10px 14px;font-size:14px;background:#fff;color:#222;border:1px solid #8886;border-radius:8px;box-shadow:0 6px 20px #0004}
+html:is(.dark,.Theme--black,.Theme--gray) .gp-chain-pop{background:#242424;color:#eee}
+.gp-chain-pop strong,.gp-chain-pop span,.gp-chain-pop b,.gp-chain-pop a{display:block}
+.gp-chain-pop b{margin-top:8px;font-size:.9em;opacity:.78}
+.gp-chain-pop a{border-top:1px solid #8886;margin-top:10px;padding:8px 0 2px;color:inherit}
+.gp-chain-pop a i{margin-right:6px}

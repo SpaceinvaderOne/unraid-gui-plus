@@ -1,0 +1,29 @@
+/* GUI Plus Explore network checks. */
+:is(#gp-explore,.gp-network-dialog) .gpn-check{container-type:inline-size;padding:14px 0;margin:12px 0;border-top:1px solid var(--edge);overflow-wrap:anywhere;text-align:left}
+:is(#gp-explore,.gp-network-dialog) .gpn-check :is(.gpn-head,.gpn-actions){display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+:is(#gp-explore,.gp-network-dialog) .gpn-head h3{margin:0 auto 0 0}
+:is(#gp-explore,.gp-network-dialog) .gpn-check button:is([data-nc=test],[data-nc=confirm]){background:var(--tint);border-color:var(--accent)}
+:is(#gp-explore,.gp-network-dialog) .gpn-check :is(.gpn-stats,.gpn-columns){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:12px;margin:12px 0}
+:is(#gp-explore,.gp-network-dialog) .gpn-check .gpn-columns{grid-template-columns:repeat(2,minmax(0,1fr))}
+:is(#gp-explore,.gp-network-dialog) .gpn-check .gpn-columns>div{border:1px solid var(--edge);background:var(--wash);border-radius:8px;padding:12px;min-width:0}
+:is(#gp-explore,.gp-network-dialog) .gpn-check dl.gpn-values{display:block;width:auto;margin:6px 0 0;padding:0}
+:is(#gp-explore,.gp-network-dialog) .gpn-check .gpn-values>div{display:grid;grid-template-columns:minmax(70px,auto) 1fr;gap:12px;padding:6px 0;border-bottom:1px solid var(--edge)}
+:is(#gp-explore,.gp-network-dialog) .gpn-check .gpn-values>div:last-child{border:none;padding-bottom:0}
+:is(#gp-explore,.gp-network-dialog) .gpn-check dt,:is(#gp-explore,.gp-network-dialog) .gpn-check dd{line-height:1.45;margin:0;text-align:left;width:auto;float:none;min-width:0;white-space:normal;color:inherit}
+:is(#gp-explore,.gp-network-dialog) .gpn-check dt{font-weight:400;font-size:.94em;opacity:.8}
+:is(#gp-explore,.gp-network-dialog) .gpn-values dd{text-align:right;font-variant-numeric:tabular-nums;unicode-bidi:isolate}
+:is(#gp-explore,.gp-network-dialog) .gpn-check .gpn-summary p{margin:4px 0}
+:is(#gp-explore,.gp-network-dialog) .gpn-check .gpn-help p,:is(#gp-explore,.gp-network-dialog) .gpn-check [role=status]{margin:8px 0}
+:is(#gp-explore,.gp-network-dialog) .gpn-check [role=status]:empty{display:none}
+:is(#gp-explore,.gp-network-dialog) .gpn-check .gpn-help summary{cursor:pointer;width:fit-content}
+:is(#gp-explore,.gp-network-dialog) .gpn-check .gpn-help summary:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
+:is(#gp-explore,.gp-network-dialog) .gpn-check :is(.gpn-vpn:not(:first-child),:not(:empty)+.gpn-public){padding-top:12px;border-top:1px solid var(--edge)}
+:is(#gp-explore,.gp-network-dialog) .gpn-check .gpn-local h3{margin:0}
+:is(#gp-explore,.gp-network-dialog) .gpn-check .gpn-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+:is(#gp-explore,.gp-network-dialog) .gpn-check .gpn-stats:has(>div:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+@container(max-width:640px){:is(#gp-explore,.gp-network-dialog) .gpn-check .gpn-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:520px){:is(#gp-explore,.gp-network-dialog) .gpn-check .gpn-columns{grid-template-columns:minmax(0,1fr)}:is(#gp-explore,.gp-network-dialog) .gpn-check .gpn-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.gp-network-dialog .gpn-check{--edge:#8886;--tint:#f58d2b18;--accent:#f58d2b;--wash:#8881}
+
+@container(max-width:440px){:is(#gp-explore,.gp-network-dialog) .gpn-check .gpn-stats:has(>div:nth-child(3):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}

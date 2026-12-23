@@ -1,0 +1,230 @@
+Menu='Buttons'
+Link='nav-user'
+---
+<?php
+/* GUI Plus: included on every webGUI page. Reads the local config
+ * file only; never touches the network or the disks. */
+require_once '/usr/local/emhttp/plugins/gui.plus/include/actions.php';
+$ctsCfg=cts_load();
+$gpOff=!gp_master_enabled();
+$gpPinnedToggle=null;
+// Load once before any shortcut that can ask for confirmation, including when paused.
+if(isset($buttonPages)&&is_array($buttonPages)&&(!$gpOff||gp_toggle_visible($ctsCfg))){
+  require_once '/usr/local/emhttp/plugins/gui.plus/include/dialog-assets.php';
+}
+if($gpOff&&isset($taskPages)&&is_array($taskPages))$taskPages=gp_native_tasks($taskPages);
+if(gp_toggle_visible($ctsCfg)&&isset($buttonPages)&&is_array($buttonPages)){
+  $gpPinnedToggle=['name'=>'GPToggle','Title'=>$gpOff?'Enable GUI Plus on this server':'Disable GUI Plus on this server','Icon'=>$gpOff?'fa-toggle-off':'fa-toggle-on','Code'=>$gpOff?'f204':'f205'];
+  echo '<style>html:not(.Theme--sidebar) #menu .nav-tile.right .nav-item.GPToggle{order:9999;flex:0 0 38px;width:38px;box-sizing:border-box;margin-left:5px;background:linear-gradient(#8887,#8887) left center/1px 55% no-repeat}html:not(.Theme--sidebar) #menu .nav-tile.right .GPToggle>a{display:flex;justify-content:center;align-items:center;width:38px;box-sizing:border-box;padding:0!important}#menu .GPToggle .system,#nav-block .GPToggle .system{color:',($gpOff?'#888':'var(--orange-500,#f28c32)'),'!important}</style>';
+  echo '<script src="';autov('/plugins/gui.plus/js/server-toggle.js');echo '"></script>';
+  if($gpOff){
+    $buttonPages['GPToggle']=$gpPinnedToggle;
+    if(isset($themeHelper)&&$themeHelper->isSidebarTheme()&&function_exists('generate_sidebar_icon_css'))echo '<style>',generate_sidebar_icon_css($taskPages,$buttonPages),'</style>';
+  }
+}
+if($gpOff)return;
+// Suppress only the native header meter, never the saved Display Settings option.
+if(!empty($ctsCfg['bar']['serverStorage'])&&empty($ctsCfg['toolbar']['keepArrayMeter'])): ?>
+<style>#menu .nav-tile.right>.usage-bar,#array-usage-sidenav,#header .unraid-header-boot-usage{display:none!important}</style>
+<script>(function(){const hide=()=>document.querySelectorAll('unraid-header[show-array-usage="true"]').forEach(h=>h.setAttribute('show-array-usage','false'));hide();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hide,{once:true});})();</script>
+<?php endif;
+if(!empty($ctsCfg['networkTools']['tailWebUI'])&&
+   (in_array($task??'',['Docker','Dashboard','GPExplore'],true)||!empty($ctsCfg['bar']['quick']['Docker']))): ?>
+<script src="<?php autov('/plugins/gui.plus/js/tail-webui.js'); ?>"></script>
+<?php endif;
+if(in_array($task??'',['Docker','VMs'],true)): ?>
+<link rel="stylesheet" href="<?php autov('/plugins/gui.plus/css/service-links.css'); ?>">
+<script src="<?php autov('/plugins/gui.plus/js/service-links.js'); ?>"></script>
+<?php endif;
+$ctsCfg['bar']['features'] = cts_features($ctsCfg['bar']);
+// $taskPages is Unraid's list of menu bar tabs, built just before this page is
+// included and drawn just after. Reordering it here means the bar arrives in
+// the saved order, with nothing moved around in the browser.
+// The same for the icons on the right ($buttonPages). Unraid is part way
+// through a foreach over $buttonPages when it includes this page; PHP's
+// foreach works on a copy, so every icon's own script still loads and only
+// the icons drawn afterwards follow the saved layout.
+if (isset($taskPages) && is_array($taskPages)) {
+  if(empty($ctsCfg['explore']['tab']))foreach($taskPages as $gpRank=>$gpTab)if(($gpTab['name']??'')==='GPExplore')unset($taskPages[$gpRank]);
+  if(isset($buttonPages)&&is_array($buttonPages)){
+    $gpButtons=[];
+    if(!empty($ctsCfg['toolbar']['settings']))$gpButtons['GPSettings']=['name'=>'GPSettings','Title'=>'GUI Plus settings','Icon'=>'fa-sliders','Href'=>'/Settings/GUIPlus','Code'=>'f1de'];
+    if(!empty($ctsCfg['toolbar']['theme']))$gpButtons['GPTheme']=['name'=>'GPTheme','Title'=>'Change appearance','Icon'=>'fa-adjust','Code'=>'f042'];
+    $buttonPages=$gpButtons+$buttonPages;
+  }
+  cts_record_menu($taskPages, isset($buttonPages) && is_array($buttonPages) ? $buttonPages : []);
+  $taskPages = cts_apply_bar($taskPages, $ctsCfg['bar']);
+  if (isset($buttonPages) && is_array($buttonPages)) $buttonPages = cts_apply_icons($buttonPages, $ctsCfg['bar']['icons']);
+}
+// Append after recording and sorting, so saved positions cannot move it.
+if(isset($gpPinnedToggle))$buttonPages['GPToggle']=$gpPinnedToggle;
+$gpToolbar=$ctsCfg['toolbar']??[];
+if(!empty($gpToolbar['theme'])||!empty($gpToolbar['settings'])||isset($gpPinnedToggle)):
+  $gpNativeTheme=$theme??'black';
+  if(!empty($gpToolbar['theme'])&&isset($themeHelper)&&class_exists('ThemeHelper')){
+    $gpChoice=$_COOKIE['gp_view_theme']??'';
+    if(in_array($gpChoice,['white','black','azure','gray'],true)){
+      $themeHelper=new ThemeHelper($gpChoice,$display['width']??'');
+      $theme=$gpChoice;$themes1=$themeHelper->isTopNavTheme();$themes2=$themeHelper->isSidebarTheme();
+    }
+  }
+  if(isset($themeHelper)&&$themeHelper->isSidebarTheme()&&function_exists('generate_sidebar_icon_css')){
+    echo '<style>',generate_sidebar_icon_css($taskPages,$buttonPages),'</style>';
+  }
+?>
+<?php if(!empty($gpToolbar['theme'])||!empty($gpToolbar['settings'])): ?>
+<script>window.gpAppearance=<?=json_encode(['native'=>$gpNativeTheme,'rendered'=>$theme??$gpNativeTheme,'enabled'=>!empty($gpToolbar['theme'])],JSON_HEX_TAG)?>;</script>
+<script src="<?php autov('/plugins/gui.plus/js/appearance.js'); ?>"></script>
+<?php endif; endif; ?>
+<?php
+$ctsLegacy = cts_legacy_installed();
+$ctsTabs = $ctsLegacy ? [] : cts_tabs_public($ctsCfg);
+// Quick menus only on tabs that are on the bar and have favourites.
+$ctsQuick = [];
+foreach ($ctsCfg['bar']['quick'] as $ctsMenu => $ctsNames) if ($ctsNames && $ctsCfg['bar']['features'][$ctsMenu === 'Docker' ? 'docker' : 'vms']['quick']) $ctsQuick[] = $ctsMenu;
+$ctsBar = ['quick' => $ctsQuick, 'markSelf' => $ctsCfg['bar']['markSelf'], 'status' => $ctsCfg['bar']['status'], 'downStyle' => $ctsCfg['bar']['downStyle']];
+$ctsSpacing = $ctsCfg['bar']['spacing'];
+$ctsIconDividers = (bool)array_filter($ctsCfg['bar']['icons']['order'], 'cts_is_divider');
+$ctsDividers = (bool)array_filter($ctsCfg['bar']['order'], 'cts_is_divider');
+// The Docker storage bar shares the list filter script.
+$gpRowTags=($task??'')==='Docker'?($ctsCfg['dockerTagPosition']??'off'):'off';
+$gpShowLinks=($task??'')==='Docker'&&!empty($ctsCfg['networkTools']['relationships']);
+$ctsFilterPage = ''; $ctsFilterOn = false; $ctsDockerUsage = false; $ctsFeatures = [];
+$ctsPageMap = ['Docker'=>'docker','VMs'=>'vms','Shares'=>'shares','Plugins'=>'plugins'];
+if (isset($ctsPageMap[$task ?? ''])) {
+  $ctsPageKey = $ctsPageMap[$task];
+  $ctsFeatures = $ctsCfg['bar']['features'][$ctsPageKey];
+  // Show a setup shortcut when no tags are selected.
+  require_once '/usr/local/emhttp/plugins/gui.plus/include/dockertags.php';
+  $gpPreviousScope=cts_tags_scope();
+  try {
+    cts_tags_select($ctsPageKey);
+    if(!empty(cts_tags_load()['settings']['showPins']))$ctsFeatures['pins']=true;
+  } catch(Throwable $gpTagError) {
+    // A damaged library must not prevent the native page loading.
+  } finally {cts_tags_select($gpPreviousScope);}
+  $ctsFilterOn = $gpRowTags!=='off'||count(array_filter(array_diff_key($ctsFeatures, ['quick'=>true]))) > 0;
+  $ctsDockerUsage = $ctsPageKey === 'docker' && !empty($ctsCfg['bar']['dockerUsage']);
+  if ($gpShowLinks || $ctsFilterOn || $ctsDockerUsage) $ctsFilterPage = $ctsPageKey;
+}
+$ctsDockerFilter = $ctsFilterPage !== '';
+$ctsBarCss = $ctsTabs || $ctsQuick || $ctsDividers || $ctsIconDividers || $ctsSpacing !== 'normal';
+if ($ctsDockerFilter):
+?>
+<?php if (!$ctsBarCss): ?><link type="text/css" rel="stylesheet" href="<?php autov('/plugins/gui.plus/css/bar.css'); ?>"><?php endif; ?>
+<script>window.CTS_FILTER_FEATURES = <?=json_encode($ctsFeatures)?>; window.CTS_FILTER_PAGE = '<?=$ctsFilterPage?>'; window.CTS_FILTER_ON = <?=$ctsFilterOn ? 'true' : 'false'?>; window.CTS_DOCKER_USAGE = <?=$ctsDockerUsage ? 'true' : 'false'?>;</script>
+<?php if($gpRowTags!=='off'): ?>
+<link rel="stylesheet" href="<?php autov('/plugins/gui.plus/css/rowtags.css'); ?>">
+<script>window.gpRowTagPosition=<?=json_encode($gpRowTags)?>;</script>
+<script src="<?php autov('/plugins/gui.plus/js/rowtags.js'); ?>"></script>
+<?php endif; ?>
+<?php if($gpShowLinks): ?>
+<link rel="stylesheet" href="<?php autov('/plugins/gui.plus/css/listfilter.css'); ?>">
+<script src="<?php autov('/plugins/gui.plus/js/dockerlinks.js'); ?>"></script>
+<?php endif; ?>
+<script src="<?php autov('/plugins/gui.plus/js/listfilter.js'); ?>"></script>
+<?php
+endif;
+if ($ctsBarCss):
+?>
+<link type="text/css" rel="stylesheet" href="<?php autov('/plugins/gui.plus/css/bar.css'); ?>">
+<?php if ($ctsSpacing !== 'normal'): ?><script>document.documentElement.classList.add('cts-<?=$ctsSpacing?>');</script><?php endif; ?>
+<script>window.CTS_TABS = <?=json_encode($ctsTabs, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT)?>;
+window.CTS_BAR = <?=json_encode($ctsBar, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT)?>;</script>
+<script src="<?php autov('/plugins/gui.plus/js/tabs.js'); ?>"></script>
+<?php endif; ?>
+<?php if (($task ?? '') === 'Main' && !empty($ctsCfg['bar']['serverStorage'])): ?>
+<script src="<?php autov('/plugins/gui.plus/js/storage.js'); ?>"></script>
+<?php endif; ?>
+<?php if (($task ?? '') === 'Shares' && !empty($ctsCfg['bar']['sharesStorage'])): ?>
+<script>window.CTS_STORAGE_SHARES = true;</script>
+<script src="<?php autov('/plugins/gui.plus/js/storage.js'); ?>"></script>
+<?php endif; ?>
+<?php
+// Banner configuration is small and local; image work is never done here.
+require_once '/usr/local/emhttp/plugins/gui.plus/include/bannerlib.php';
+$guiBannerSettings=gb_settings();
+if (!empty($guiBannerSettings['enabled'])):
+$guiLibrary=gb_read('library');
+$guiWanted = array_unique(array_merge([(string)($guiBannerSettings['selected'] ?? '')], $guiBannerSettings['rotation']==='off'&&($task??'')!=='GUIPlus'?[]:(array)($guiBannerSettings['favourites'] ?? [])));
+$guiInitialItems = [];
+foreach ($guiWanted as $guiId) {
+  if (!gb_id($guiId) || !is_file(gb_root() . '/images/' . $guiId . '/banner.png')) continue;
+  $guiLocal = $guiLibrary[$guiId] ?? [];
+  $guiInitialItems[] = ['id'=>$guiId, 'cached'=>true, 'animated'=>!empty($guiLocal['animated']), 'image'=>gb_asset_url($guiId,'image'), 'still'=>gb_asset_url($guiId,'still')];
+}
+?>
+<script>window.GUI_BANNER_INITIAL = <?=json_encode(['settings'=>$guiBannerSettings,'items'=>$guiInitialItems], JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_SLASHES)?>;</script>
+<script src="<?php autov('/plugins/gui.plus/js/banners-runtime.js'); ?>"></script>
+<?php endif; ?>
+<?php
+$guiHeader=$guiBannerSettings['header'];
+$guiHeaderClasses=[];
+if(in_array($guiHeader['branding']??'', ['compact','hidden'],true))$guiHeaderClasses[]='gp-brand-'.$guiHeader['branding'];
+if(($guiHeader['position']??'')==='swapped')$guiHeaderClasses[]='gp-header-swapped';
+if(in_array($guiHeader['identity']??'', ['name','description','hidden'],true))$guiHeaderClasses[]='gp-identity-'.$guiHeader['identity'];
+if(in_array($guiHeader['text']??'', ['white','black'],true))$guiHeaderClasses[]='gp-header-text-'.$guiHeader['text'];
+if(!empty($guiHeader['shadow']))$guiHeaderClasses[]='gp-header-shadow';
+if(in_array($guiHeader['fade']??'', ['none','left','right','both'],true))$guiHeaderClasses[]='gp-custom-fade';
+if(($guiHeader['textLeft']??'theme')!=='theme'||($guiHeader['textRight']??'theme')!=='theme')$guiHeaderClasses[]='gp-sided-text';
+if($guiHeaderClasses || !empty($guiBannerSettings['enabled'])): ?>
+<link rel="stylesheet" href="<?php autov('/plugins/gui.plus/css/header.css'); ?>">
+<?php endif; ?>
+<?php if($guiHeaderClasses): ?>
+<script>document.documentElement.classList.add(...<?=json_encode($guiHeaderClasses)?>);</script>
+<?php endif; ?>
+<?php if($guiHeaderClasses || in_array($guiHeader['fade']??'', ['none','left','right','both'],true)): ?>
+<script>window.GUI_HEADER_FADE = <?=json_encode($guiHeader,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT)?>;</script>
+<script src="<?php autov('/plugins/gui.plus/js/header-fade.js'); ?>"></script>
+<?php endif; ?>
+<?php if(($task??'')==='GPExplore'||!empty($ctsCfg['explore']['icon'])||!empty($ctsCfg['explore']['shortcut'])): ?>
+<script>window.gpExploreOptions=<?=json_encode($ctsCfg['explore']??(object)[])?>;</script>
+<link rel="stylesheet" href="<?php autov('/plugins/gui.plus/css/discovery.css'); ?>">
+<script src="<?php autov('/plugins/gui.plus/js/discovery.js'); ?>"></script>
+<?php endif; ?>
+<?php
+$gpStorage=gp_storage_options($ctsCfg['storageInfo']??[]);
+if (in_array($task??'',['Shares','Share','ShareEdit'],true)&&($gpStorage['selectors']||$gpStorage['shares'])):
+require_once '/usr/local/emhttp/plugins/gui.plus/include/storageinfo.php';
+require_once '/usr/local/emhttp/plugins/gui.plus/include/sharefilters.php';
+$gpLocations=gp_storage_info(@parse_ini_file('/var/local/emhttp/disks.ini',true)?:[]);
+foreach($gpLocations as &$gpLoc){$gpLoc['label']=gp_storage_label($gpLoc,$gpStorage);unset($gpLoc['members']);}unset($gpLoc);
+$gpLocationsByShare=[];
+if($gpStorage['shares'])foreach(cts_share_filter_metadata(@parse_ini_file('/var/local/emhttp/shares.ini',true)?:[],[],[],[]) as $gpName=>$gpMeta)$gpLocationsByShare[$gpName]=$gpMeta['storage'];
+?>
+<link rel="stylesheet" href="<?php autov('/plugins/gui.plus/css/storageinfo.css'); ?>">
+<script>window.gpStorageInfo=<?=json_encode(['options'=>$gpStorage,'locations'=>$gpLocations,'shares'=>$gpLocationsByShare],JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_INVALID_UTF8_SUBSTITUTE)?>;</script>
+<script src="<?php autov('/plugins/gui.plus/js/storageinfo.js'); ?>"></script>
+<?php endif; ?>
+<?php
+$gpShortcuts=$ctsCfg['explore']??[];
+$gpDetails=($task??'')==='Docker'&&!empty($ctsCfg['networkTools']['interactive']);
+$gpActive=match($task??''){
+  'Docker'=>$gpDetails||$gpRowTags!=='off'||!empty($gpShortcuts['dockerMenu'])||!empty($gpShortcuts['dockerCompare']),
+  'VMs'=>!empty($gpShortcuts['vmMenu']),
+  'Main'=>!empty($gpShortcuts['storageLinks']),
+  'Shares','Share','ShareEdit'=>!empty($gpShortcuts['shareLinks'])||!empty($gpShortcuts['storageLinks']),
+  'Plugins'=>!empty($gpShortcuts['pluginLinks']),default=>false};
+if($ctsDockerFilter||$gpActive||($task??'')==='GPExplore'): ?>
+<link rel="stylesheet" href="<?php autov('/plugins/gui.plus/css/tag-colours.css'); ?>">
+<?php endif;
+if($gpActive): ?>
+<script>window.gpShortcuts=<?=json_encode($gpShortcuts)?>;</script>
+<link rel="stylesheet" href="<?php autov('/plugins/gui.plus/css/shortcuts.css'); ?>">
+<script src="<?php autov('/plugins/gui.plus/js/shortcuts.js'); ?>"></script>
+<?php endif; ?>
+<?php if($gpDetails): ?>
+<link rel="stylesheet" href="<?php autov('/plugins/gui.plus/css/details.css'); ?>">
+<script src="<?php autov('/plugins/gui.plus/js/details.js'); ?>"></script>
+<?php endif; ?>
+<?php $gpNet=$ctsCfg['networkTools']??[];
+if(in_array($task??'',['Docker','AddContainer','UpdateContainer'],true)&&(!empty($gpNet['create'])||!empty($gpNet['detect']))): ?>
+<script>window.gpNetworkTools=<?=json_encode($gpNet)?>;</script>
+<link rel="stylesheet" href="<?php autov('/plugins/gui.plus/css/bridges.css'); ?>">
+<?php if($task==='Docker'&&!empty($gpNet['detect'])): ?>
+<link rel="stylesheet" href="<?php autov('/plugins/gui.plus/css/netcheck.css'); ?>">
+<script src="<?php autov('/plugins/gui.plus/js/netrequest.js'); ?>"></script>
+<script src="<?php autov('/plugins/gui.plus/js/netcheck.js'); ?>"></script>
+<?php endif; ?>
+<script src="<?php autov('/plugins/gui.plus/js/bridges.js'); ?>"></script>
+<?php endif; ?>

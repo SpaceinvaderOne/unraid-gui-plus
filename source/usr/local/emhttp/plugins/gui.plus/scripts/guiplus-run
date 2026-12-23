@@ -1,0 +1,90 @@
+#!/usr/bin/php -q
+<?php
+/* GUI Plus
+ * Copyright 2026, SpaceinvaderOne
+ *
+ * This program is free software: you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License version 3, as published
+ * by the Free Software Foundation.
+ *
+ * Runs a Command tab. Started by Unraid's task queue:
+ *
+ *   guiplus-run <tab id> <one-time ticket> nchan
+ *
+ * The browser supplies a tab ID and single-use ticket. The command itself is
+ * read from the saved config here, on the server. Output goes to the task
+ * tray (the 'plugins' channel) when the last argument is "nchan", otherwise to
+ * the terminal, so the script can also be run by hand over SSH.
+ */
+
+require_once dirname(__DIR__) . '/include/lib.php';
+try{$lease=gp_lifecycle();}catch(Throwable $e){fwrite(STDERR,"GUI Plus unavailable. Retry after installation.\n");exit(1);}
+
+$args = array_slice($argv, 1);
+$nchan = end($args) === 'nchan';
+if ($nchan) array_pop($args);
+if ($nchan) {
+  $docroot ??= '/usr/local/emhttp';
+  require_once "$docroot/webGui/include/Wrappers.php";
+  require_once "$docroot/webGui/include/publish.php";
+}
+$tabId = $args[0] ?? '';
+
+function out(string $text): void {
+  global $nchan;
+  static $remaining=262144;
+  if($remaining<=0)return;
+  if(strlen($text)>$remaining)$text=substr($text,0,$remaining)."\n[Output truncated]\n";
+  $remaining-=strlen($text);
+  if ($nchan && function_exists('publish')) {
+    // The task tray inserts each message as HTML: escape it, so output from a
+    // command can never become markup or script in the browser.
+    publish('plugins', htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'), 1, false);
+  } else {
+    echo $text;
+  }
+}
+
+function finish(int $rc): void {
+  global $nchan;
+  if ($nchan && function_exists('publish')) publish('plugins', $rc === 0 ? '_DONE_' : '_ERROR_', 1, false);
+  exit($rc);
+}
+
+if (!cts_valid_id($tabId) || $tabId[0] !== 't') { out("No such tab.\n"); finish(2); }
+$tab = cts_find(cts_load()['tabs'], $tabId);
+if (!$tab || $tab['type'] !== 'command') { out("This tab no longer exists or isn't a command tab. Reload the page.\n"); finish(2); }
+
+// Stage the command as a script under /tmp. /run is mounted noexec, and
+// bash reads the file rather than having it passed through another shell.
+$work = cts_paths()['work'];
+if (!is_dir($work)) @mkdir($work, 0700, true);
+if(PHP_SAPI!=='cli'||empty($tab['show'])||!gp_master_enabled()){out("Command unavailable.\n");finish(2);}
+try{gp_command_ticket($tab,$args[1]??'');}catch(Throwable $e){out("Launch expired or changed. Reload the page.\n");finish(2);}
+$guard=@fopen($work.'/command-'.$tabId.'.lock','c');
+if(!$guard||!flock($guard,LOCK_EX|LOCK_NB)){out("This command is already running.\n");finish(2);}
+$script=$work.'/run-'.$tabId.'-'.bin2hex(random_bytes(12)).'.sh';
+register_shutdown_function(static function()use($script){@unlink($script);});
+if (!cts_write_file($script, "#!/bin/bash\n" . $tab['command'] . "\n", 0700)) {
+  out("Could not stage the command.\n");finish(1);
+}
+$current=cts_find(cts_load()['tabs'],$tabId);
+if(!gp_master_enabled()||$current!==$tab){out("Command changed. Reload the page.\n");finish(2);}
+
+out("Running: {$tab['label']}\n");
+
+// stderr joins stdout so errors show in the tray too. Output is passed on per
+// line, and per carriage return so progress lines update in place.
+$h = popen('/bin/bash ' . escapeshellarg($script) . ' 2>&1', 'r');
+if (!$h) { out("Couldn't start bash.\n"); finish(1); }
+$line = '';
+while (($ch = fgetc($h)) !== false) {
+  $line .= $ch;
+  if (strlen($line)>=8192 || $ch === "\n" || $ch === "\r") { out($line); $line = ''; }
+}
+if ($line !== '') out("$line\n");
+$rc = pclose($h);
+@unlink($script);
+
+out($rc === 0 ? "\nFinished.\n" : "\nFinished with exit code $rc.\n");
+finish($rc === 0 ? 0 : 1);

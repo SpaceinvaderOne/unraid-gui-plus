@@ -1,0 +1,15 @@
+<?php
+// Run only the native explicit start branch. Never forward browser fields.
+if(PHP_SAPI!=='cli')exit(1);
+require_once dirname(__DIR__).'/include/bridges.php';
+$name=$argv[1]??'';$revision=$argv[2]??'';
+if(!gp_wg_name($name)||!preg_match('/^[a-f0-9]{64}$/D',$revision)||!gp_master_enabled()||empty(cts_load()['networkTools']['detect']))exit(2);
+[$nets]=gp_bridge_inventory();$net=$nets[$name]??null;
+if($net&&($net['driver']!=='bridge'||$net['compose']))exit(3);
+if(gp_bridge_start_conflict($name,$net)!=='')exit(4);
+$docroot='/usr/local/emhttp';$_SERVER['DOCUMENT_ROOT']=$docroot;$_GET=$_REQUEST=[];
+$_POST=['#cmd'=>'toggle','#vtun'=>$name,'#wg'=>'start','#type'=>'8'];
+clearstatcache();if(!hash_equals(gp_wg_start_revision($name),$revision))exit(5);
+ob_start();require $docroot.'/webGui/include/update.wireguard.php';$reply=trim(ob_get_clean());
+if($reply!=='0'||!status($name))exit(6);
+echo 'started';

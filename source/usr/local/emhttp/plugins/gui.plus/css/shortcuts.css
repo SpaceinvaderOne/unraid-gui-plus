@@ -1,0 +1,21 @@
+/* Page shortcuts keep the native name links and controls intact. */
+#displaybox .gp-shortcut,#displaybox .gp-compare,.gp-shortcut-dialog button{font:inherit;text-transform:none;letter-spacing:normal;box-shadow:none;background:transparent;color:inherit;border:1px solid #8886;border-radius:6px;cursor:pointer;padding:5px 9px;margin:0 0 0 7px;min-width:0;white-space:nowrap}
+#displaybox .gp-shortcut{border:0;padding:2px;opacity:.75;display:inline-flex;align-items:center;gap:5px;vertical-align:middle}
+#displaybox button.gp-shortcut.fa{font-family:FontAwesome}
+#displaybox .gp-compare{font-size:13px;line-height:20px;flex:none}
+#displaybox .gp-shortcut:hover,#displaybox .gp-compare:hover,.gp-shortcut-dialog button:hover{color:var(--orange-500,#ed8939);opacity:1}
+#displaybox .gp-medium[role=link]{cursor:pointer}#displaybox .gp-medium[role=link]:hover{border-color:var(--orange-500,#ed8939)}
+.gp-menu-extended{max-height:calc(100vh - 46px);overflow-y:auto}
+.gp-shortcut-dialog{box-sizing:border-box;max-height:85vh;max-width:94vw;width:510px;background:white;color:#222;padding:18px;border-radius:12px;border:1px solid #8885;box-shadow:0 8px 40px #0005}
+:is(.dark,.Theme--black,.Theme--gray) .gp-shortcut-dialog{background:#242424;color:#eee}
+.gp-shortcut-dialog::backdrop{background:#0009}.gp-shortcut-dialog.gp-mapping-dialog{width:1080px}
+.gp-dialog-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.gp-dialog-bar strong{margin-right:auto;overflow-wrap:anywhere}
+.gp-tag-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:15px 0}.gp-tag-choices label{display:flex;align-items:center;gap:7px;overflow-wrap:anywhere}
+.gp-shortcut-dialog input[type=text]{max-width:55%;box-sizing:border-box}
+
+.gp-mapping-dialog .gp-dialog-bar{position:sticky;top:-18px;z-index:8;background:inherit;padding:12px 0;border-bottom:1px solid #8885}
+.gp-mapping-dialog #gp-explore{margin:0}
+.gp-mapping-dialog #gp-explore .gpm-root>.gpm-line:first-child{gap:0}
+.gp-mapping-dialog #gp-explore .gpm-root>.gpm-line:first-child button{border-radius:0}
+.gp-mapping-dialog #gp-explore .gpm-root>.gpm-line:first-child button:first-child{border-radius:6px 0 0 6px}
+.gp-mapping-dialog #gp-explore .gpm-root>.gpm-line:first-child button:last-child{border-radius:0 6px 6px 0}

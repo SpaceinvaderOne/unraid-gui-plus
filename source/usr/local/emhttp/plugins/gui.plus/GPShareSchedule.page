@@ -1,0 +1,14 @@
+Menu="Scheduler:90"
+Cond="((require_once '/usr/local/emhttp/plugins/gui.plus/include/lib.php') && gp_master_enabled())"
+Title="GUI Plus share sizes"
+Tag="pie-chart"
+Markdown="false"
+---
+<?php
+/* GUI Plus: native Scheduler section. GPL-3.0. */
+require_once '/usr/local/emhttp/plugins/gui.plus/include/lib.php';
+if(!gp_master_enabled())return;
+require_once '/usr/local/emhttp/plugins/gui.plus/include/usagecontrols.php';
+gp_usage_controls(true);
+gp_usage_control_assets();
+?>

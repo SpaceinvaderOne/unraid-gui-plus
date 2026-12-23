@@ -1,0 +1,12 @@
+#displaybox a.gp-service-link{display:inline-flex;align-items:center;gap:.5em;color:inherit;text-decoration:none;cursor:pointer}
+#displaybox a.gp-docker-settings{font:inherit;letter-spacing:inherit;gap:.35em}
+#displaybox .gp-service-link .fa-cog{opacity:.72;font-size:.9em;letter-spacing:normal}
+#displaybox .gp-docker-settings .fa-cog{margin-left:.25em}
+#displaybox .gp-vm-heading{display:flex;flex-wrap:wrap;align-items:center;column-gap:1em;row-gap:.5em}
+#displaybox .gp-vm-heading>nav.tabs{flex:1 1 auto;min-width:0;width:auto}
+#displaybox .gp-vm-settings:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+#displaybox .gp-vm-settings[hidden]{display:none!important}
+#displaybox .gp-vm-settings a{border:1px solid #8887;border-radius:6px;padding:6px 11px;font-size:13px;line-height:1.4;letter-spacing:normal;text-transform:none}
+#displaybox a.gp-service-link:is(:hover,:focus-visible),#displaybox a.gp-service-link:is(:hover,:focus-visible) .fa-cog{color:var(--orange-500,#ee862d);opacity:1;border-color:currentColor}
+#displaybox a.gp-service-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:700px){#displaybox .gp-vm-settings:not([hidden]){margin:4px 0 10px}#displaybox .gp-vm-heading>nav.tabs{flex-basis:100%}}

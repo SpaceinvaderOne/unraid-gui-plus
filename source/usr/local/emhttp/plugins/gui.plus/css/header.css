@@ -1,0 +1,81 @@
+/* GUI Plus header layout. Native controls and handlers remain intact. GPL-3.0. */
+/* Native Show banner = No omits #header.image. Leave that class and the
+   native image variable alone so clearing either layer restores what was underneath. */
+html.gp-banner-active #header { background-image:var(--gp-banner-image); }
+html.gp-banner-preview #header { background-image:var(--gp-banner-preview); }
+html.gp-brand-hidden #header .uh-logo-block,
+html.gp-brand-hidden #header .unraid-header-boot-logo { visibility:hidden; pointer-events:none; }
+html.gp-brand-compact #header .uh-logo-block,
+html.gp-brand-compact #header .unraid-header-boot-logo { flex-direction:row!important; align-items:center!important; gap:10px!important; }
+html.gp-brand-compact #header .uh-version,
+html.gp-brand-compact #header .unraid-header-boot-version { writing-mode:vertical-rl; text-orientation:mixed; top:0!important; position:relative; }
+html.gp-brand-compact #header .header-version-trigger { writing-mode:vertical-rl; display:block!important; white-space:nowrap; font-size:11px!important; }
+html.gp-brand-compact #header .header-version-trigger > svg { display:none; }
+html.gp-identity-name #header .uh-name > span:not(:last-child) { display:none!important; }
+/* Three columns keep actions anchored right while identity and branding swap.
+   display:contents exposes the existing identity/actions as grid items. */
+@media(min-width:900px){
+ html.gp-header-swapped #header #UnraidHeader { grid-template-columns:minmax(0,1fr) auto auto!important; }
+ html.gp-header-swapped #header .uh-nav-right { display:contents!important; }
+ html.gp-header-swapped #header .uh-name { grid-column:1; grid-row:2; justify-self:start; align-self:center; }
+ html.gp-header-swapped #header .uh-logo-block { grid-column:2!important; grid-row:1 / -1!important; justify-self:end; margin-right:16px; }
+ html.gp-header-swapped #header .uh-actions { grid-column:3; grid-row:2; align-self:center; }
+ html.gp-header-swapped #header .uh-meta-right { grid-column:3!important; grid-row:1; }
+ html.gp-header-swapped #header .uh-name > span { text-align:left; }
+ html.gp-header-swapped #header .unraid-header-boot-logo { grid-column:2!important; justify-self:end!important; }
+}
+@media(max-width:639px){
+ html.gp-brand-compact #header .uh-logo-block { display:flex!important; grid-column:1; grid-row:2 / span 2; }
+ html.gp-brand-compact #header .uh-logo { max-width:calc(100% - 24px); }
+}
+
+html.gp-header-text-white #header { --header-text-primary:#fff; --header-text-secondary:#fff; }
+html.gp-header-text-black #header { --header-text-primary:#111; --header-text-secondary:#111; }
+html.gp-header-text-white #header .uh-name > span,
+html.gp-header-text-white #header .uh-server-status,
+html.gp-header-text-white #header .header-version-trigger { color:#fff!important; }
+html.gp-header-text-black #header .uh-name > span,
+html.gp-header-text-black #header .uh-server-status,
+html.gp-header-text-black #header .header-version-trigger { color:#111!important; }
+html.gp-header-shadow #header .uh-name > span,
+html.gp-header-shadow #header .uh-server-status,
+html.gp-header-shadow #header .header-version-trigger { text-shadow:0 1px 1px var(--gp-header-shadow-color,rgba(0,0,0,.9)),0 0 2px var(--gp-header-shadow-color,rgba(0,0,0,.9)); }
+
+/* Text colour follows the displayed side; the logo artwork stays original. */
+html.gp-sided-text #header .uh-logo-block { --gp-block-color:var(--gp-header-left-color,var(--header-text-primary)); }
+html.gp-sided-text #header .uh-nav-right,
+html.gp-sided-text #header .uh-meta-right { --gp-block-color:var(--gp-header-right-color,var(--header-text-primary)); }
+html.gp-sided-text #header .uh-name,
+html.gp-sided-text #header .uh-name > span,
+html.gp-sided-text #header .uh-server-status,
+html.gp-sided-text #header .header-version-trigger { color:var(--gp-block-color,var(--header-text-primary))!important; }
+@media(min-width:900px){
+ html.gp-header-swapped.gp-sided-text #header .uh-logo-block { --gp-block-color:var(--gp-header-right-color,var(--header-text-primary)); }
+ html.gp-header-swapped.gp-sided-text #header .uh-name { --gp-block-color:var(--gp-header-left-color,var(--header-text-primary)); }
+}
+/* Swapped identity/actions must remain above the custom gradient layer. */
+html.gp-header-swapped #header .uh-name,
+html.gp-header-swapped #header .uh-actions { position:relative; z-index:10; }
+html.gp-header-text-white #header .uh-name { color:#fff!important; }
+html.gp-header-text-black #header .uh-name { color:#111!important; }
+
+html.gp-sided-text #header .uh-logo-block .header-version-trigger { color:var(--gp-header-left-color,var(--header-text-primary))!important; }
+@media(min-width:900px){html.gp-header-swapped.gp-sided-text #header .uh-logo-block .header-version-trigger { color:var(--gp-header-right-color,var(--header-text-primary))!important; }}
+
+html.gp-header-shadow #header .uh-logo-block { --gp-header-shadow-color:var(--gp-shadow-left); }
+html.gp-header-shadow #header .uh-nav-right,
+html.gp-header-shadow #header .uh-meta-right { --gp-header-shadow-color:var(--gp-shadow-right); }
+@media(min-width:900px){html.gp-header-swapped.gp-header-shadow #header .uh-logo-block{--gp-header-shadow-color:var(--gp-shadow-right)}html.gp-header-swapped.gp-header-shadow #header .uh-name{--gp-header-shadow-color:var(--gp-shadow-left)}}
+
+html.gp-identity-hidden #header .uh-name { display:none!important; }
+html.gp-identity-description #header .uh-name > span { display:none!important; }
+html.gp-identity-description #header .uh-name > span:first-child:not(:last-child) { display:inline-flex!important; }
+/* Only the artwork advances. The control pill does not take up layout space. */
+#header.gp-rotation-host{position:relative}
+#header.gp-artwork-hover{cursor:pointer}
+#header > .gp-rotation{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);z-index:8;display:flex;align-items:center;background:#101010cb;border:1px solid #ffffff40;border-radius:18px;padding:0 4px;opacity:0;pointer-events:none;transition:opacity .2s}
+#header > .gp-rotation:is(.gp-visible,:focus-within){opacity:1;pointer-events:auto}
+#header > .gp-rotation button{display:grid;place-items:center;background:none;border:0;box-shadow:none;margin:0;padding:0;width:32px;min-width:0;height:30px;font-size:14px;line-height:1;color:white;cursor:pointer}
+#header > .gp-rotation button[hidden]{display:none!important}
+#header > .gp-rotation button:is(:hover,:focus-visible){color:#ff963f}
+@media(prefers-reduced-motion:reduce){#header > .gp-rotation{transition:none}}

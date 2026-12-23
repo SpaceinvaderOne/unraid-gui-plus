@@ -1,0 +1,25 @@
+/* Keep GUI Plus modals centred even when a theme resets dialog margins. */
+dialog:is(.gp-dialog,.ctt-dialog,.gp-network-dialog,.gp-shortcut-dialog,#gp-quick-search) {
+  position:fixed; inset:0; margin:auto;
+}
+dialog.gp-dialog {
+  box-sizing:border-box; width:460px; max-width:calc(100vw - 28px); max-height:90vh;
+  max-height:90dvh; padding:22px; overflow:auto; overflow-wrap:anywhere;
+  border:1px solid #8886; border-radius:10px; box-shadow:0 12px 48px #0006;
+  background:var(--background-color,#fff); color:var(--text-color,#222);
+  font:inherit; font-size:15px; line-height:1.5; text-align:left;
+}
+:is(.dark,.Theme--black,.Theme--gray) dialog.gp-dialog { background:#242424; color:#f3f3f3 }
+dialog.gp-dialog::backdrop { background:#0009 }
+dialog.gp-dialog h2 { margin:0 0 12px; padding:0; font:inherit; font-weight:600; font-size:1.25em; color:inherit; text-transform:none }
+.gp-dialog-message { white-space:pre-wrap }
+.gp-dialog-actions { display:flex; justify-content:flex-end; gap:12px; flex-wrap:wrap; margin-top:22px }
+dialog.gp-dialog button[type=button] {
+  margin:0; padding:8px 16px; font:inherit; font-weight:600; letter-spacing:normal; text-transform:none;
+  white-space:normal; max-width:100%; border-radius:5px; cursor:pointer; box-shadow:none;
+  border:1px solid #888a; color:inherit; background:transparent;
+}
+dialog.gp-dialog button.gp-dialog-confirm { background:var(--orange-500,#ff8c2f); color:#181818; border-color:transparent }
+dialog.gp-dialog button:hover { border-color:currentColor }
+dialog.gp-dialog button:focus-visible { outline:2px solid var(--text-color,#222); outline-offset:3px }
+:is(.dark,.Theme--black,.Theme--gray) dialog.gp-dialog button:focus-visible { outline-color:#f3f3f3 }

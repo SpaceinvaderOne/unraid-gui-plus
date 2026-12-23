@@ -1,0 +1,8 @@
+Title="GUI Plus"
+Markdown="false"
+---
+<?php
+/* A divider on the menu bar is drawn as a link to this page. It is not
+ * clickable, but if it is ever opened directly, go to the Dashboard. */
+?>
+<script>location.replace('/Dashboard');</script>

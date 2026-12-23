@@ -1,0 +1,71 @@
+#!/usr/bin/php -q
+<?php
+/* GUI Plus
+ * Copyright 2026, SpaceinvaderOne
+ *
+ * This program is free software: you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License version 3, as published
+ * by the Free Software Foundation.
+ *
+ * Stops a quick-menu favourite as a job in Unraid's task tray, so it carries
+ * on if the page is left and several queue up. Started by the task queue on
+ * its Docker queue (containers) or VM queue (VMs):
+ *
+ *   guiplus-quick <Docker|VMs> stop|kill <name, base64url>
+ *
+ * The name is base64 because VM names may contain spaces and the task queue
+ * word-splits arguments. Only names saved as favourites are acted on.
+ *
+ * Output follows Unraid's own Docker and VM jobs (update_container,
+ * VMClone.php): published on the 'docker' or 'vmaction' channel, as
+ * "addLog\0<html>" records, ending in _DONE_ or _ERROR_. When run by hand
+ * (CTS_CONSOLE=1) it prints plain text instead.
+ */
+
+require_once dirname(__DIR__) . '/include/quick.php';
+try{$lease=gp_lifecycle();}catch(Throwable $e){fwrite(STDERR,"GUI Plus unavailable. Retry after installation.\n");exit(1);}
+
+[$menu, $act, $enc] = array_pad(array_slice($argv, 1), 3, '');
+$channel = $menu === 'VMs' ? 'vmaction' : 'docker';
+$console = getenv('CTS_CONSOLE') === '1';
+if (!$console) {
+  $docroot ??= '/usr/local/emhttp';
+  require_once "$docroot/webGui/include/Wrappers.php";
+  require_once "$docroot/webGui/include/publish.php";
+}
+
+function out(string $text, bool $strong = false): void {
+  global $channel, $console;
+  if ($console) { echo $text, "\n"; return; }
+  $html = htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+  publish($channel, "addLog\0" . ($strong ? "<b>$html</b>" : $html), 1, false);
+}
+function finish(int $rc): void {
+  global $channel, $console;
+  if (!$console) publish($channel, $rc === 0 ? '_DONE_' : '_ERROR_', 1, false);
+  exit($rc);
+}
+
+$name = base64_decode(strtr($enc, '-_', '+/'), true);
+if (!isset(CTS_QUICK_TABS[$menu]) || !in_array($act, ['stop', 'kill'], true) || $name === false || $name === '') {
+  out('Nothing to do.');
+  finish(2);
+}
+
+// The task modal shows records inside the last ".logLine" element.
+if (!$console) publish($channel, "<p class='logLine'></p>", 1, false);
+
+$what = $menu === 'VMs' ? 'VM' : 'container';
+out(($act === 'kill' ? 'Force stopping' : 'Stopping') . " $what: $name");
+if ($act === 'stop' && $menu === 'VMs') out('Asking the guest to shut down. This can take up to 30 seconds.');
+
+[$ok, $msg, $state] = cts_quick_act(cts_load(), $menu, $name, $act);
+if ($ok) {
+  out($act === 'kill' ? "$name has been force stopped." : "$name has stopped.", true);
+  finish(0);
+}
+out($msg, true);
+if ($menu === 'VMs' && $act === 'stop' && $state === 'running') {
+  out('If the VM has no guest agent and ignores the power button, open the VMs menu again and use Force stop.');
+}
+finish(1);

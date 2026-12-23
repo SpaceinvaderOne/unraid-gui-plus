@@ -1,0 +1,225 @@
+<?xml version='1.0' standalone='yes'?>
+
+<!DOCTYPE PLUGIN [
+<!ENTITY name      "gui.plus">
+<!ENTITY author    "SpaceinvaderOne">
+<!ENTITY version   "2026.12.23.2355">
+<!ENTITY launch    "Settings/GUIPlus">
+<!-- Base URL for plugin updates and package downloads. -->
+<!ENTITY repo      "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main">
+<!ENTITY pluginURL "&repo;/unraid-plugin/&name;.plg">
+<!ENTITY packURL   "&repo;/packages/pluginmain/&name;-&version;-x86_64.txz">
+<!ENTITY source    "/boot/config/plugins/&name;/&name;">
+<!-- Version and checksum must describe the package named by this manifest. -->
+<!ENTITY MD5       "36f37b3adf65d8cb71c966e195c3a092">
+<!ENTITY here    "/boot/gui.plus-install">
+]>
+
+<PLUGIN name="&name;" author="&author;" version="&version;" launch="&launch;" pluginURL="&pluginURL;" min="7.4.0" icon="icon-u-tab">
+
+<!--
+  Install without downloading anything.
+    1. mkdir -p /boot/gui.plus-install
+    2. copy both files into it:
+         gui.plus-portable.plg
+         gui.plus-2026.12.23.2355-x86_64.txz
+    3. plugin install /boot/gui.plus-install/gui.plus.plg
+  For an existing installation, use the current registered filename throughout.
+  Both files can be deleted afterwards. Everything else behaves exactly as a
+  normal install: the package is copied to /boot/config/plugins so it survives
+  a reboot, and removal works from the Plugins page as usual.
+-->
+<CHANGES>
+##GUI Plus
+
+###First public release
+- Explore your server’s storage, applications, networks and the links between them.
+- Search and filter Docker containers, VMs, shares and plugins. Organise them with tags and quick filters.
+- Customise the menu bar with shortcuts, server links and commands. Choose your own banners or browse the community collection.
+- Review missing Docker networks, reconnect stopped containers and check their public IP addresses on request.
+- Calculate share sizes on demand or set a schedule. Calculations can spin up disks.
+- Open Settings, then GUI Plus to choose recommended settings or enable individual features.
+- If Custom Tab is installed, note its settings before removing it yourself. Recreate your tabs in GUI Plus.
+</CHANGES>
+
+<!--
+GUI Plus for the Unraid web interface.
+Released under the GPL-3.0.
+-->
+
+<!-- SOURCE PACKAGE: separate paths keep the working boot package during staging. -->
+<FILE Name="/boot/config/plugins/&name;/packages/&version;/&name;.txz">
+<LOCAL>&here;/gui.plus-2026.12.23.2355-x86_64.txz</LOCAL>
+</FILE>
+
+<!-- POST-INSTALL SCRIPT: runs at install, update, and every boot -->
+<FILE Run="/bin/bash">
+<INLINE>
+set -eu
+fail() { echo "GUI Plus: $*"; exit 1; }
+control=/run/gui.plus
+work=/tmp/gui.plus
+private_dir() {
+  [ ! -L "$1" ] || fail "Refusing linked runtime directory."
+  if [ ! -d "$1" ]; then mkdir -m 700 -- "$1" || fail "Cannot prepare runtime directory."; fi
+  [ "$(stat -c '%u:%a' -- "$1")" = '0:700' ] || fail "Runtime directory must be private and root-owned."
+}
+private_dir "$control"
+exec 4&gt;"$control/accounting-install.lock"
+flock -w 15 4 || fail "A GUI Plus installation is already running."
+touch "$control/accounting-install" || fail "Cannot pause storage jobs."
+trap 'rm -f -- "$control/accounting-install"' EXIT
+exec 7&gt;"$control/lifecycle.lock"
+flock -w 15 7 || fail "GUI Plus is busy. Wait for active tasks to finish."
+private_dir "$work"
+for sub in banners share-usage; do
+  if [ -e "$work/$sub" ] || [ -L "$work/$sub" ]; then private_dir "$work/$sub"; fi
+done
+# Unraid names inline scripts after the manifest basename, not its internal ID.
+identity=${0##*/}; identity=${identity#inline*-}; identity=${identity%.sh}
+case "$identity" in
+  gui.plus|gui.plus-local|gui.plus-portable) ;;
+  *) fail "Unrecognised GUI Plus manifest name. Use the original filename." ;;
+esac
+for other in gui.plus gui.plus-local gui.plus-portable; do
+  if [ "$identity" != "$other" ] &amp;&amp; [ -f "/boot/config/plugins/$other.plg" ]; then
+    fail "Already registered as $other.plg. Use that filename to avoid duplicate installations."
+  fi
+done
+base=/boot/config/plugins/&name;
+root=/usr/local/emhttp/plugins/&name;
+version=&version;
+pkg="$base/packages/$version/&name;.txz"
+# Unraid checks URL downloads. LOCAL copies must be verified here too.
+actual=$(md5sum "$pkg") || fail "Cannot read the staged package."
+if [ "${actual%% *}" != '&MD5;' ]; then
+  echo "GUI Plus: package checksum mismatch. Previous packages retained."
+  rm -f -- "$pkg"
+  exit 1
+fi
+previous=''
+if [ -r "$base/current-version" ]; then previous=$(cat "$base/current-version"); fi
+upgradepkg --install-new --reinstall "$pkg" || fail "Upgrade failed. Previous package retained."
+[ "$(cat "$root/VERSION")" = "$version" ] || fail "Installed version does not match the package."
+chmod 755 "$root"/scripts/* "$root"/event/* || fail "Could not prepare plugin scripts."
+/usr/local/emhttp/plugins/&name;/scripts/guiplus-pages --installer || fail "Could not rebuild the menu. Previous package retained."
+rm -f "$control/removing" || fail "Could not enable banner and storage operations."
+rm -f -- "$control/accounting-install"
+if [ -f "$root/scripts/guiplus-accounting" ]; then
+  /usr/bin/php "$root/scripts/guiplus-accounting" install || echo "GUI Plus: verify the schedule after startup."
+fi
+if [ "$previous" != "$version" ]; then
+  printf '%s\n' "$version" &gt; "$base/current-version.tmp" || fail "Cannot record the installed version."
+  mv -f -- "$base/current-version.tmp" "$base/current-version" || fail "Cannot commit the installed version."
+  # Keep the current package and its immediate predecessor. Never purge unknown paths.
+  for cached in "$base"/packages/*/&name;.txz; do
+    [ -f "$cached" ] || continue
+    dir=${cached%/*}; old=${dir##*/}
+    [[ $old =~ ^[0-9]{4}\.[0-9]{2}\.[0-9]{2}\.[0-9]{4}$ ]] || continue
+    [[ $old &lt; $version &amp;&amp; $old != "$previous" ]] || continue
+    rm -f -- "$cached" &amp;&amp; rmdir "$dir" || echo "GUI Plus: old package cleanup incomplete."
+  done
+  if [[ $previous =~ ^[0-9]{4}\.[0-9]{2}\.[0-9]{2}\.[0-9]{4}$ &amp;&amp; -f "$base/packages/$previous/&name;.txz" ]]; then
+    rm -f -- "$base/&name;.txz" || echo "GUI Plus: legacy package cleanup incomplete."
+  fi
+fi
+
+echo ""
+echo "-----------------------------------------------------------"
+echo " GUI Plus &version; is installed."
+echo " Settings: Settings &gt; User Preferences &gt; GUI Plus"
+echo "-----------------------------------------------------------"
+echo ""
+</INLINE>
+</FILE>
+
+<!-- REMOVE SCRIPT -->
+<!--
+  Everything this plugin puts on a server, and where removal deals with it:
+
+    package files    /usr/local/emhttp/plugins/&name;        removepkg
+    menu tab pages   /usr/local/emhttp/plugins/&name;.tabs   deleted
+    settings/library /boot/config/plugins/&name;             deleted (includes uploaded banners)
+    lifecycle lock   /run/gui.plus/lifecycle.lock             retained in RAM for mutual exclusion
+    banner lock      /run/gui.plus/banners.lock        retained; removal waits for active image work
+    removal gate     /run/gui.plus/removing            retained until reinstall
+    share usage job  stopped before removal; system share measurements retained
+    working files    /tmp/&name;                             deleted
+    a running command started from a tab                     left to finish; its
+                                                             staged script is in
+                                                             /tmp/&name; and goes
+
+  Only the active plugin cron fragment is registered. Removal clears it.
+-->
+<FILE Run="/bin/bash" Method="remove">
+<INLINE>
+set -eu
+fail() { echo "GUI Plus: $*"; exit 1; }
+control=/run/gui.plus
+work=/tmp/gui.plus
+private_dir() {
+  [ ! -L "$1" ] || fail "Refusing linked runtime directory."
+  if [ ! -d "$1" ]; then mkdir -m 700 -- "$1" || fail "Cannot prepare runtime directory."; fi
+  [ "$(stat -c '%u:%a' -- "$1")" = '0:700' ] || fail "Runtime directory must be private and root-owned."
+}
+private_dir "$control"
+exec 4&gt;"$control/accounting-install.lock"
+flock -w 15 4 || fail "A GUI Plus installation is already running."
+touch "$control/accounting-install" || fail "Cannot pause storage jobs."
+trap 'rm -f -- "$control/accounting-install"' EXIT
+exec 7&gt;"$control/lifecycle.lock"
+flock -w 15 7 || fail "GUI Plus is busy. Wait for active tasks to finish."
+private_dir "$work"
+for sub in banners share-usage; do
+  if [ -e "$work/$sub" ] || [ -L "$work/$sub" ]; then private_dir "$work/$sub"; fi
+done
+# Unraid names inline scripts after the manifest basename, not its internal ID.
+identity=${0##*/}; identity=${identity#inline*-}; identity=${identity%.sh}
+case "$identity" in
+  gui.plus|gui.plus-local|gui.plus-portable) ;;
+  *) fail "Unrecognised GUI Plus manifest name. Use the original filename." ;;
+esac
+for other in gui.plus gui.plus-local gui.plus-portable; do
+  if [ "$identity" != "$other" ] &amp;&amp; [ -f "/boot/config/plugins/$other.plg" ]; then
+    fail "Already registered as $other.plg. Use that filename to avoid duplicate installations."
+  fi
+done
+gate="$control/removing"
+trap 'rm -f -- "$gate" "$control/accounting-install"' EXIT
+trap 'exit 1' HUP INT TERM
+touch "$gate" || fail "Cannot block new jobs."
+if [ -d /tmp/&name;/share-usage ]; then
+  exec 8&gt;/tmp/&name;/share-usage/lock
+  flock -w 30 8 || fail "Wait for the storage calculation to finish."
+fi
+exec 9&gt;"$control/banners.lock"
+flock -w 120 9 || fail "Banner processing is still active. Retry shortly."
+if [ -d /tmp/&name; ]; then
+  exec 6&gt;/tmp/&name;/bridge.lock
+  flock -w 15 6 || fail "Wait for Docker recovery to finish."
+  exec 5&gt;/tmp/&name;/settings.lock
+  flock -w 15 5 || fail "Wait for settings to finish saving."
+fi
+accounting=/usr/local/emhttp/plugins/&name;/scripts/guiplus-accounting
+if [ -f "$accounting" ]; then /usr/bin/php "$accounting" remove || fail "Could not remove the share schedule."; fi
+if ! removepkg &name;; then
+  if [ -f "$accounting" ]; then /usr/bin/php "$accounting" install || echo "Check the share schedule."; fi
+  fail "Package removal failed. Saved settings have not been deleted."
+fi
+rm -f -- "$control/accounting-install"
+trap - EXIT
+rm -rf -- /usr/local/emhttp/plugins/&name;.tabs /usr/local/emhttp/plugins/&name;.tabs.new /usr/local/emhttp/plugins/&name;.tabs.old || fail "Could not remove generated menu pages."
+rm -rf -- /tmp/&name; || fail "Could not clear temporary files."
+rm -rf -- /boot/config/plugins/&name; || fail "Could not remove saved settings and banners."
+
+echo ""
+echo "-----------------------------------------------------------"
+echo " GUI Plus has been removed."
+echo " Its tabs, settings and uploaded banner library went with it. Reload to"
+echo " clear the tabs from the menu bar."
+echo "-----------------------------------------------------------"
+echo ""
+</INLINE>
+</FILE>
+
+</PLUGIN>

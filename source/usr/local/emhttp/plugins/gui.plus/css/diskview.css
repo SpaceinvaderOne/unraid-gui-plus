@@ -1,0 +1,28 @@
+/* GUI Plus cached disk breakdown. GPL-3.0. */
+#gp-explore .gpe-disk-host { clear:both; min-width:0; --disk-surface:var(--background-color,#fff); }
+:is(.dark,.Theme--black,.Theme--gray) #gp-explore .gpe-disk-host { --disk-surface:#232222; }
+#gp-explore :is(.gpe-disk-controls,.gpe-disk-toggle,.gpe-disk-info) { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+#gp-explore .gpe-disk-controls { justify-content:space-between; margin:12px 0; }
+#gp-explore .gpe-disk-info { padding-bottom:12px; margin-bottom:12px; border-bottom:1px solid var(--edge); }
+#gp-explore .gpe-disk-info select { margin:0; padding:4px 10px; border-radius:6px; border:1px solid var(--edge); width:auto; max-width:100%; min-height:32px; color:inherit; background:transparent; appearance:auto; font:inherit; }
+#gp-explore .gpe-disk-info option { background:var(--disk-surface); }
+#gp-explore .gpe-disk-info .gpe-sub { margin-left:auto; }
+#gp-explore .gpe-disk-row { display:grid; grid-template-columns:minmax(0,1fr) 30px; align-items:center; }
+#gp-explore .gpe-disk-link { display:inline-flex; align-items:center; justify-content:center; color:inherit; width:30px; min-height:30px; text-decoration:none; border-radius:5px; }
+#gp-explore .gpe-disk-link:hover { background:var(--soft); color:var(--accent); }
+#gp-explore .gpe-disk-link:focus-visible { outline:2px solid var(--accent); }
+#gp-explore .gpe-disk-extra { max-height:260px; overflow:auto; margin-bottom:10px; }
+#gp-explore .gpe-disk-scroll { max-height:420px; overflow:auto; overscroll-behavior:contain; border:1px solid var(--edge); border-radius:8px; margin:12px 0; }
+#gp-explore .gpe-disk-scroll table { width:100%; margin:0; border-collapse:separate; border-spacing:0; color:inherit; font:inherit; font-variant-numeric:tabular-nums; }
+#gp-explore .gpe-disk-scroll :is(th,td) { padding:6px 9px; border:0; border-bottom:1px solid var(--edge); background:transparent; text-align:right; color:inherit; white-space:nowrap; text-transform:none; letter-spacing:normal; }
+#gp-explore .gpe-disk-scroll th { position:sticky; left:0; z-index:1; text-align:left; background:var(--disk-surface); min-width:105px; border-right:1px solid var(--edge); }
+#gp-explore .gpe-disk-scroll thead th { text-align:right; top:0; left:auto; z-index:2; }
+#gp-explore .gpe-disk-scroll thead th:first-child { text-align:left; left:0; z-index:3; }
+#gp-explore .gpe-disk-scroll tbody th button { display:block; width:clamp(100px,18vw,170px); text-align:left; overflow-wrap:anywhere; }
+#gp-explore .gpe-disk-scroll tbody tr:hover td { background:var(--wash); }
+#gp-explore .gpe-disk-scroll tfoot td { font-weight:600; }
+#gp-explore .gpe-disk-scroll td button { white-space:nowrap; }
+@container(max-width:560px){
+  #gp-explore .gpe-disk-info .gpe-sub { margin-left:0; flex-basis:100%; }
+  #gp-explore .gpe-disk-host button.gpe-size-key { grid-template-columns:9px minmax(0,1fr) auto 3.4em; gap:4px; padding:4px; }
+}

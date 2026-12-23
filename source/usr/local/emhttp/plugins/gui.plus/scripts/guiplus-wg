@@ -1,0 +1,62 @@
+<?php
+/* Invoke only the native network helper, never the tunnel update handler. */
+if(PHP_SAPI!=='cli')exit(1);
+require_once dirname(__DIR__).'/include/bridges.php';
+$tunnel=$argv[1]??'';$operation=$argv[2]??'';
+if(!gp_wg_name($tunnel)||!in_array($operation,['check','preview','restore'],true))exit(2);
+$docroot='/usr/local/emhttp';$_SERVER['DOCUMENT_ROOT']=$docroot;
+$_POST=[];$_GET=[];$_REQUEST=[];
+$helper=$docroot.'/webGui/include/update.wireguard.php';
+if(!is_file($helper)||!is_file('/etc/wireguard/'.$tunnel.'.conf'))exit(3);
+ob_start();require $helper;ob_end_clean();
+if(empty($dockerd)||!function_exists('newNet')||!function_exists('addDocker')||!function_exists('isNet')||!function_exists('dockerNet'))exit(4);
+[$table,$subnet]=newNet($tunnel);
+if($table!==200+(int)substr($tunnel,2)||$subnet!=='172.31.'.$table.'.0/24')exit(5);
+function gp_wg_ready(string $tunnel,string $subnet,int $table): bool {
+  if(!is_dir('/sys/class/net/'.$tunnel))exit(14);
+  $active=trim((string)shell_exec('wg show interfaces'));
+  if(!in_array($tunnel,preg_split('/\s+/',$active),true))return false;
+  $link=json_decode((string)shell_exec('ip -j link show dev '.escapeshellarg($tunnel)),true)[0]??[];
+  if(in_array($link['operstate']??'',['DOWN','LOWERLAYERDOWN'],true))exit(14);
+  if(!isNet($subnet)||!in_array('UP',$link['flags']??[],true)||!in_array('LOWER_UP',$link['flags']??[],true)||!in_array($link['operstate']??'', ['UP','UNKNOWN'],true))return false;
+  $rules=(string)shell_exec('ip -4 rule show');
+  $matching=array_values(array_filter(explode("\n",$rules),fn($rule)=>str_contains($rule,'from '.$subnet.' ')));
+  if(count($matching)!==1||!preg_match('/^\d+:\s+from '.preg_quote($subnet,'/').' lookup '.$table.'\s*$/D',$matching[0]))return false;
+  $route=trim((string)shell_exec('ip -4 route show table '.$table.' default'));
+  return !preg_match('/linkdown|dead|unreachable|prohibit|blackhole/',$route)&&!str_contains($route,"\n")&&preg_match('/^default (?:via [0-9.]+ )?dev '.preg_quote($tunnel,'/').'(?: |$)/D',$route)===1;
+}
+if(!gp_wg_ready($tunnel,$subnet,$table))exit(6);
+if($operation==='preview'){
+  if(!dockerNet($tunnel))exit(7);
+  // The Docker bridge does not exist yet. Check forwarding after creation.
+  echo 'verified';exit(0);
+}
+if($operation==='restore'){
+  if(!dockerNet($tunnel)||!gp_wg_ready($tunnel,$subnet,$table)||gp_bridge_conflict($tunnel,null)!=='')exit(7);
+  // Native addDocker discards the created ID. Use its subnet and MTU but
+  // retain the engine receipt. Never add routes or fall back to a plain bridge.
+  $created=gp_bridge_docker('networks/create',$tunnel,$subnet);
+  if(!preg_match('/^[a-f0-9]{64}$/D',$created['Id']??''))exit(8);
+}
+$matches=array_filter(gp_bridge_docker('networks'),fn($n)=>($n['Name']??'')===$tunnel);
+if(count($matches)!==1)exit(11);
+foreach($matches as $n){
+  if($operation==='restore'&&($n['Id']??'')!==$created['Id'])exit(8);
+  if(($n['Driver']??'')!=='bridge'||isset($n['Labels']['com.docker.compose.project'])||($n['Options']['com.docker.network.driver.mtu']??'')!=='1420')exit(9);
+  if(array_column($n['IPAM']['Config']??[],'Subnet')!==[$subnet]||!gp_wg_ready($tunnel,$subnet,$table))exit(10);
+  // Ask the kernel how a forwarded packet would be routed. No traffic is sent.
+  if(!preg_match('/^[a-f0-9]{64}$/D',$n['Id']??'')||!empty($n['EnableIPv6']))exit(12);
+  $bridge=$n['Options']['com.docker.network.bridge.name']??('br-'.substr($n['Id'],0,12));
+  if(!preg_match('/^[A-Za-z0-9_.-]{1,15}$/D',$bridge))exit(12);
+  foreach(['192.0.2.1'=>2,'198.51.100.1'=>127,'203.0.113.1'=>254] as $dest=>$host){
+    $src='172.31.'.$table.'.'.$host;
+    $lookup=json_decode((string)shell_exec('ip -j -4 route get '.$dest.' from '.$src.' iif '.escapeshellarg($bridge).' 2>/dev/null'),true);
+    if(!is_array($lookup)||count($lookup)!==1)exit(13);
+    $r=$lookup[0]??[];
+    if(($r['dev']??'')!==$tunnel||($r['iif']??'')!==$bridge||($r['from']??'')!==$src||($r['dst']??'')!==$dest||
+       (string)($r['table']??'')!==(string)$table||!empty($r['flags'])||!empty($r['multipath'])||($r['type']??'unicast')!=='unicast')exit(13);
+  }
+  if(gp_bridge_conflict($tunnel,['driver'=>'bridge','id'=>$n['Id'],'subnet'=>$subnet,'ipam'=>$n['IPAM']['Config'],'options'=>$n['Options']])!=='')exit(13);
+  echo 'verified:'.$n['Id'];exit(0);
+}
+exit(11);

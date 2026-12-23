@@ -1,0 +1,37 @@
+#!/usr/bin/php -q
+<?php
+/* GUI Plus
+ * Copyright 2026, SpaceinvaderOne
+ *
+ * This program is free software: you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License version 3, as published
+ * by the Free Software Foundation.
+ *
+ * Import an export file into this server's tabs, then rebuild the menu.
+ * Used by Share > Sync from another server, over SSH:
+ *
+ *   guiplus-import merge|replace < file.json
+ *
+ * Prints one line of JSON: {"ok":true,"tabs":N,"errors":[...]}.
+ */
+
+require_once dirname(__DIR__) . '/include/config-write.php';
+try{$lease=gp_lifecycle();}catch(Throwable $e){fwrite(STDERR,"GUI Plus unavailable. Retry after installation.\n");exit(1);}
+
+$mode = $argv[1] ?? '';
+if (!in_array($mode, ['merge', 'replace'], true)) {
+  echo json_encode(['ok' => false, 'errors' => ['Usage: guiplus-import merge|replace < file']]), "\n";
+  exit(2);
+}
+$raw = stream_get_contents(STDIN, 1048577);
+$in = json_decode((string)$raw, true);
+if (!is_array($in)||strlen($raw)>1048576) {
+  echo json_encode(['ok' => false, 'errors' => ['The file is not a GUI Plus export.']]), "\n";
+  exit(2);
+}
+try{
+  echo json_encode(gp_import_config($in,$mode)),"\n";
+}catch(Throwable $e){
+  echo json_encode(['ok'=>false,'errors'=>[$e instanceof InvalidArgumentException?$e->getMessage():'Import failed. Check local settings and storage.']]),"\n";
+  exit(3);
+}

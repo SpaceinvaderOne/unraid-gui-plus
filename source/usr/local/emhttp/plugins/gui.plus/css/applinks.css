@@ -1,0 +1,44 @@
+/* GUI Plus application relationships. GPL-3.0. */
+#gp-explore .gpa{padding:14px 0;margin:12px 0;border-block:1px solid var(--edge);container-type:inline-size}
+#gp-explore .gpa .gpa-line,#gp-explore .gpa .gpa-row,#gp-explore .gpa .gpa-footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0}
+#gp-explore .gpa .gpa-line h3{margin:0 auto 0 0}
+#gp-explore .gpa .gpa-line+.gpa-line,#gp-explore .gpa .gpa-groups+.gpa-line{margin-top:12px}
+#gp-explore .gpa .gpa-hint{font-size:.94em;opacity:.85;margin:10px 0 0}
+#gp-explore .gpa .gpa-groups{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin:12px 0 0}
+#gp-explore .gpa-group{background:var(--wash);border:1px solid var(--edge);border-radius:8px;padding:9px}
+#gp-explore .gpa-caption{display:block;padding:6px 7px;color:inherit;line-height:1.4}
+#gp-explore .gpa button.gpa-peer{width:100%;justify-content:flex-start;text-align:left;gap:10px;padding:8px 6px;border-color:transparent;flex-wrap:wrap}
+#gp-explore .gpa-peer .fa-angle-right{color:var(--accent)}
+#gp-explore .gpa-identity{display:flex;align-items:center;gap:10px;flex:1 1 122px;min-width:0}
+#gp-explore .gpa-name{display:grid;min-width:0;text-align:left;gap:2px}
+#gp-explore .gpa-icon{width:30px;height:30px;flex:none;position:relative;display:grid;place-items:center;background:var(--soft);border-radius:7px;font-size:1.2em}
+#gp-explore .gpa-icon img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#gp-explore .gpa-icon:has(img) i{visibility:hidden}
+#gp-explore .gpa-state:before{content:'';display:inline-block;width:7px;height:7px;vertical-align:middle;border-radius:50%;background:#888;margin-right:6px}
+#gp-explore .gpa-running:before{background:#35b877}
+#gp-explore .gpa-why{font-size:.88em;max-width:11em;text-align:left}
+#gp-explore .gpa-dialog{color:inherit;background:var(--background-color,#242424);width:min(670px,calc(100vw - 24px));max-width:none;max-height:90vh;max-height:90dvh;overflow:auto;border-radius:12px;border:1px solid var(--edge);padding:0;margin:auto;box-shadow:0 14px 50px #0005;line-height:1.45;text-align:left}
+#gp-explore .gpa-dialog[open]{display:flex;flex-flow:column}
+#gp-explore .gpa-dialog::backdrop{background:#0008}
+#gp-explore .gpa-dialog .gpa-top,#gp-explore .gpa-dialog .gpa-footer{padding:14px 18px;flex:none}
+#gp-explore .gpa-dialog .gpa-top{border-bottom:1px solid var(--edge)}
+#gp-explore .gpa-dialog h2{font-size:1.25em;margin:0 0 4px;line-height:1.35}
+#gp-explore .gpa-focus{font-weight:normal;opacity:.8}
+#gp-explore .gpa-dialog .gpa-body{padding:14px 18px;min-height:80px;display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain}
+#gp-explore .gpa-dialog .gpa-missing{padding:7px 8px;border:1px solid var(--edge);border-radius:8px;margin-top:11px}
+#gp-explore .gpa-dialog .gpa-field{display:block;font:inherit;color:inherit}
+#gp-explore .gpa-dialog .gpa-hint{margin:10px 0}
+#gp-explore .gpa-dialog input:is([type=search],[type=text]){display:block;width:100%;font:inherit;color:inherit!important;background:var(--wash)!important;border:1px solid var(--edge)!important;border-radius:7px;margin:12px 0 8px;padding:8px 10px!important;height:auto;box-shadow:none}
+#gp-explore .gpa-dialog input:focus-visible,#gp-explore .gpa-list:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#gp-explore .gpa-dialog .gpa-body>*:not(.gpa-list){flex:none}
+#gp-explore .gpa-dialog .gpa-list{min-height:120px;overflow:auto;max-height:40vh;max-height:40dvh;padding:4px;scrollbar-gutter:stable;border-radius:8px;border:1px solid var(--edge)}
+#gp-explore .gpa-dialog .gpa-list .gpa-caption{background:var(--soft);border-radius:5px;font-size:.92em}
+#gp-explore .gpa-dialog .gpa-row{padding:3px 6px;border-radius:6px}
+#gp-explore .gpa-dialog .gpa-row:hover{background:var(--wash)}
+#gp-explore .gpa-dialog label.gpa-line{flex:1 1 204px;min-width:0;padding:6px 0;cursor:pointer;line-height:1.35;letter-spacing:normal;color:inherit;font:inherit;text-transform:none}
+#gp-explore .gpa-dialog input[type=checkbox]{margin:0;flex:none;accent-color:var(--accent);width:15px;height:15px}
+#gp-explore .gpa-dialog .gpa-footer{border-top:1px solid var(--edge);justify-content:flex-end}
+#gp-explore .gpa-dialog .gpa-message:not(:empty){padding:10px 18px;border-top:1px solid var(--edge);overflow:auto;max-height:24vh;flex:none}
+#gp-explore .gpa-dialog .gpa-submit{background:var(--tint);border-color:var(--accent);font-weight:600}
+@container(max-width:360px){#gp-explore .gpa-peer .gpa-why{order:3;max-width:none;flex-basis:100%}}
+@media(max-width:520px){#gp-explore .gpa-dialog .gpa-top,#gp-explore .gpa-dialog .gpa-footer,#gp-explore .gpa-dialog .gpa-body{padding:10px 12px}#gp-explore .gpa-dialog .gpa-why{flex-basis:100%;max-width:none;padding-left:23px}#gp-explore .gpa-dialog .gpa-row>button{margin:0 0 5px 23px}#gp-explore .gpa-dialog .gpa-list{scrollbar-gutter:auto}}

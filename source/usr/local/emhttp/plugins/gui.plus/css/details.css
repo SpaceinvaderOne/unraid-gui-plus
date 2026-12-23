@@ -1,0 +1,5 @@
+/* Inherit table colours, including selected rows and native theme overrides. */
+#docker_list .docker_readmore .gp-detail-link:is(a,span){color:inherit!important;font:inherit!important;background:none!important;display:inline!important;padding:0!important;margin:0!important;border:0!important;text-decoration:none!important;cursor:pointer;white-space:inherit;overflow-wrap:inherit;word-break:inherit}
+#docker_list .docker_readmore .gp-detail-link:is(a,span):is(:hover,:focus-visible){text-decoration:underline!important;text-underline-offset:3px}
+#docker_list .docker_readmore .gp-detail-link:focus-visible{outline:1px dotted currentColor;outline-offset:2px}
+#gp-detail-feedback{position:fixed;bottom:2.5rem;left:50%;transform:translateX(-50%);z-index:10001;background:#222;color:#fff;border:1px solid #aaa;padding:6px 12px;border-radius:6px;pointer-events:none}

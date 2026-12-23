@@ -1,0 +1,25 @@
+#!/usr/bin/php -q
+<?php
+/* GUI Plus
+ * Copyright 2026, SpaceinvaderOne
+ *
+ * This program is free software: you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License version 3, as published
+ * by the Free Software Foundation.
+ *
+ * Rebuild the menu tab pages from the saved config. Run at install and at
+ * every boot (the generated pages live in RAM), and safe to run any time.
+ */
+
+require_once dirname(__DIR__) . '/include/config-write.php';
+if(($argv[1]??null)!=='--installer'){
+try{$lease=gp_lifecycle();}catch(Throwable $e){fwrite(STDERR,"GUI Plus unavailable. Retry after installation.\n");exit(1);}
+}
+
+$lock=gp_config_lock();
+try{$n=cts_generate_pages(cts_load());}finally{fclose($lock);}
+if (cts_legacy_installed()) {
+  echo "Custom Tab is installed, so no tabs were added. Note your Custom Tab settings before removing it yourself in Plugins. Recreate the tabs in GUI Plus.\n";
+} else {
+  echo "Menu tabs: $n\n";
+}

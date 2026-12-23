@@ -1,0 +1,7 @@
+<?php
+if(PHP_SAPI!=='cli'||!in_array($argv[1]??'',['install','remove','started','stop','scheduled','tick','load','import-legacy'],true))exit(1);
+require_once dirname(__DIR__).'/include/usagecontroller.php';
+try{
+  if(!in_array($argv[1],['install','remove','stop'],true))$lease=gp_lifecycle();
+  gp_usage_controller($argv[1]);
+}catch(Throwable $e){fwrite(STDERR,"GUI Plus couldn’t complete the storage operation. Check the schedule and array status.\n");exit(1);}

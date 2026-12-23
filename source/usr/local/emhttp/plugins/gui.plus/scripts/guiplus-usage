@@ -1,0 +1,5 @@
+<?php
+if (PHP_SAPI!=='cli'||!preg_match('/^[0-9a-f]{32}$/D',$argv[1]??''))exit(1);
+require_once dirname(__DIR__).'/include/shareusage.php';
+try{$lease=gp_lifecycle();}catch(Throwable $e){fwrite(STDERR,"GUI Plus unavailable. Retry after installation.\n");exit(1);}
+gp_usage_job($argv[1]);

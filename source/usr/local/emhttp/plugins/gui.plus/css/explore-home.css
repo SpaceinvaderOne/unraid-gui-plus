@@ -1,0 +1,4 @@
+#gp-explore .gpe-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 0;margin-top:14px;border-block:1px solid var(--edge)}
+#gp-explore .gpe-tools strong{margin-right:8px}
+#gp-explore .gpe-search .gpe-add-menu{border-color:var(--accent);background:var(--tint)}
+@media(max-width:540px){#gp-explore .gpe-tools strong{flex-basis:100%}#gp-explore .gpe-tools .gpe-button{flex:auto}#gp-explore .gpe-search .gpe-add-menu{margin-left:auto}}

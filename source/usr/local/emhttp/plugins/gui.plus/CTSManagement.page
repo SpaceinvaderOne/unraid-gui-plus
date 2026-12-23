@@ -1,0 +1,110 @@
+Menu="Tasks:4"
+Name="Management"
+Title="Management"
+Code="e924"
+Markdown="false"
+Cond="(json_decode(@file_get_contents('/boot/config/plugins/gui.plus/config.json'),true)['bar']['management'] ?? false)"
+---
+<?php
+/* GUI Plus: native Settings and Tools catalogue, without changing
+ * registrations or original destinations. GPL-3.0. */
+$ctsGroups = [];
+foreach (['Settings', 'Tools'] as $ctsSource) {
+  foreach (find_pages($ctsSource) as $ctsCategory) {
+    $ctsMembers = ($ctsCategory['Type'] ?? '') === 'menu' ? find_pages($ctsCategory['name']) : [$ctsCategory];
+    if (!$ctsMembers) continue;
+    $ctsKey = $ctsCategory['name'];
+    if (!isset($ctsGroups[$ctsKey])) $ctsGroups[$ctsKey] = ['title' => $ctsCategory['Title'] ?? $ctsKey, 'items' => []];
+    foreach ($ctsMembers as $ctsMember) {
+      $ctsId = $ctsSource . ':' . $ctsMember['name'];
+      $ctsGroups[$ctsKey]['items'][$ctsId] = ['source' => $ctsSource, 'page' => $ctsMember];
+    }
+  }
+}
+?>
+<div id="cts-management">
+  <div class="cts-management-controls cts-filter cts-compact-bar">
+    <label class="cts-filter-field"><i class="fa fa-search" aria-hidden="true"></i><input type="search" id="cts-management-search" placeholder="Search settings and tools  ( / )" autocomplete="off" aria-label="Search settings and tools"></label>
+    <span class="cts-reset-space"><button type="button" id="cts-management-reset" hidden><i class="fa fa-undo" aria-hidden="true"></i> Clear</button></span>
+    <span class="cts-filter-count" role="status"></span>
+    <div class="cts-management-switch" role="group" aria-label="Management layout">
+      <button type="button" data-view="combined" aria-pressed="true">Combined</button>
+      <button type="button" data-view="separate" aria-pressed="false">Separate</button>
+    </div>
+
+  </div>
+  <nav id="cts-management-sections" aria-label="Management section" hidden><button type="button" data-section="Settings">Settings</button><button type="button" data-section="Tools">Tools</button></nav>
+<?php foreach ($ctsGroups as $ctsGroup): ?>
+  <section class="cts-management-group">
+    <div class="title"><?=_(processTitle($ctsGroup['title']))?></div>
+    <div class="Panels">
+<?php
+  $ctsSeen = [];
+  foreach ($ctsGroup['items'] as $ctsItem) {
+    $ctsMember = $ctsItem['page'];
+    // One tile in combined mode, with both source memberships if registered twice.
+    $ctsName = $ctsMember['name'];
+    if (isset($ctsSeen[$ctsName])) continue;
+    $ctsSeen[$ctsName] = true;
+    $ctsSources = [];
+    foreach ($ctsGroup['items'] as $ctsOther) if ($ctsOther['page']['name'] === $ctsName) $ctsSources[] = $ctsOther['source'];
+    $ctsPanel = generatePanel($ctsMember, $ctsItem['source'], $defaultIcon, $docroot, true);
+    echo '<div class="cts-management-entry" data-sources="' . htmlspecialchars(implode(' ', $ctsSources), ENT_QUOTES) . '">' . $ctsPanel . '</div>';
+  }
+?>
+    </div>
+  </section>
+<?php endforeach; ?>
+</div>
+<style>
+#cts-management .cts-management-controls { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:12px 0 18px; }
+#cts-management .cts-management-switch { display:inline-flex; margin-left:auto; height:32px; box-sizing:border-box; border:1px solid rgba(128,128,128,.5); border-radius:6px; overflow:hidden; }
+#cts-management .cts-management-switch button { margin:0; padding:0 16px; border:0; border-radius:0; box-shadow:none; background:transparent; color:inherit; font:inherit; text-transform:none; letter-spacing:normal; cursor:pointer; }
+#cts-management .cts-management-switch button + button { border-left:1px solid rgba(128,128,128,.4); }
+#cts-management .cts-management-switch button[aria-pressed="true"] { background:rgba(255,140,47,.16); color:var(--orange-500,#ff8c2f); font-weight:bold; }
+#cts-management .cts-management-switch button:focus-visible, #cts-management-sections button:focus-visible { outline:2px solid var(--orange-500,#ff8c2f); outline-offset:-3px; }
+#cts-management .cts-filter-field { margin:0; }
+#cts-management .cts-filter-count:empty { display:none; }
+#cts-management .cts-filter-count { font-size:.92em; }
+#cts-management-sections { display:flex; gap:8px; margin:0 0 18px; border-bottom:1px solid rgba(128,128,128,.3); }
+#cts-management-sections button { background:transparent; color:inherit; border:0; border-bottom:2px solid transparent; border-radius:0; box-shadow:none; font:inherit; text-transform:none; letter-spacing:normal; padding:8px 16px; margin:0; cursor:pointer; }
+#cts-management-sections button.cts-selected { border-bottom-color:var(--orange-500,#ff8c2f); font-weight:bold; }
+.cts-management-entry { display:contents; }
+.cts-management-entry[hidden], .cts-management-group[hidden], #cts-management-sections[hidden] { display:none !important; }
+</style>
+<script>
+(function(){
+  var root=document.getElementById('cts-management'), search=document.getElementById('cts-management-search');
+  var reset=document.getElementById('cts-management-reset'), result=root.querySelector('.cts-filter-count');
+  var section='Settings', view='combined';
+  try { view=localStorage.getItem('cts-management-view')||'combined'; section=localStorage.getItem('cts-management-section')||'Settings'; } catch(e){}
+  if(view!=='separate') view='combined';
+  function draw(){
+    document.getElementById('cts-management-sections').hidden=view!=='separate';
+    root.querySelectorAll('[data-view]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.view===view));});
+    root.querySelectorAll('[data-section]').forEach(function(b){b.classList.toggle('cts-selected',b.dataset.section===section);});
+    var term=search.value.toLowerCase().trim(), total=0, matches=0;
+    reset.hidden=!term;search.classList.toggle('cts-picked',!!term);
+    root.querySelectorAll('.cts-management-group').forEach(function(g){
+      var count=0, heading=g.querySelector('.title').textContent.toLowerCase();
+      g.querySelectorAll('.cts-management-entry').forEach(function(e){
+        var eligible=view==='combined'||e.dataset.sources.split(' ').indexOf(section)>=0;
+        if(eligible)total++;
+        var show=eligible&&(!term||e.textContent.toLowerCase().indexOf(term)>=0||heading.indexOf(term)>=0);
+        e.hidden=!show;if(show)count++;
+      });g.hidden=count===0;matches+=count;
+    });
+    result.textContent=term?(matches?matches+' of '+total:'No matches'):'';
+  }
+  root.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){view=b.dataset.view;try{localStorage.setItem('cts-management-view',view);}catch(e){}draw();});});
+  root.querySelectorAll('[data-section]').forEach(function(b){b.addEventListener('click',function(){section=b.dataset.section;try{localStorage.setItem('cts-management-section',section);}catch(e){}draw();});});
+  function clearSearch(){search.value='';draw();search.focus();}
+  reset.addEventListener('click',clearSearch);
+  search.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();clearSearch();}});
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey||e.target.isContentEditable||e.target.matches('input,textarea,select')||document.querySelector('dialog[open]'))return;
+    e.preventDefault();search.focus();search.select();
+  });
+  search.addEventListener('input',draw);draw();
+})();
+</script>

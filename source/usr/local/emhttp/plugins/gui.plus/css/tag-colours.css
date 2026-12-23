@@ -1,0 +1,17 @@
+/* Shared swatches. Labels stay in the active theme’s text colour. */
+:is(.gp-pin-preview,.ctt-manager,.cts-compact-bar,.gp-shortcut-dialog,.gp-row-popover,#docker_list,.gp-mapping-dialog) .gp-tag-swatch{display:inline-block;width:10px;height:10px;flex:0 0 10px;border-radius:50%;background:var(--gp-tag-color,#909090);box-shadow:inset 0 0 0 1px #8883;vertical-align:middle}
+[data-color="neutral"]{--gp-tag-color:#909090}
+[data-color="blue"]{--gp-tag-color:#4298ee}
+[data-color="green"]{--gp-tag-color:#36a965}
+[data-color="purple"]{--gp-tag-color:#9966ea}
+[data-color="orange"]{--gp-tag-color:#f48e32}
+[data-color="slate"]{--gp-tag-color:#7c90aa}
+[data-color="cyan"]{--gp-tag-color:#11bcdc}
+[data-color="gold"]{--gp-tag-color:#d4a11d}
+[data-color="pink"]{--gp-tag-color:#e659ab}
+[data-color="teal"]{--gp-tag-color:#00a48f}
+[data-color="red"]{--gp-tag-color:#e45952}
+[data-color="indigo"]{--gp-tag-color:#6569dc}
+[data-color="lime"]{--gp-tag-color:#88ae30}
+[data-color="violet"]{--gp-tag-color:#bc61db}
+[data-color="turquoise"]{--gp-tag-color:#38c5b1}

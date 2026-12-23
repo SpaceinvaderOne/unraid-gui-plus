@@ -1,0 +1,50 @@
+Menu="Tasks:95"
+Name="Explore"
+Title="Explore"
+Code="f14e"
+Markdown="false"
+---
+<?php
+/* GUI Plus Explore. Use the same enabled pages as native Settings and Tools. GPL-3.0. */
+require_once '/usr/local/emhttp/plugins/gui.plus/include/lib.php';
+$gpExploreConfig=cts_load();
+$gpDockerChains=!empty($gpExploreConfig['networkTools']['relationships']);
+$gpOfferExplore=gp_master_enabled()&&(empty($gpExploreConfig['explore']['tab'])||in_array('GPExplore',$gpExploreConfig['bar']['hidden']??[],true));
+$gpDestinations=[];
+foreach (['Settings','Tools'] as $gpArea) {
+  foreach (find_pages($gpArea) as $gpGroup) {
+    $gpPages=($gpGroup['Type']??'')==='menu'?find_pages($gpGroup['name']):[$gpGroup];
+    foreach ($gpPages as $gpPage) {
+      $gpName=$gpPage['name'];
+      if (!preg_match('/^[A-Za-z0-9_.-]+$/D',$gpName) || empty($gpPage['Title']) || !empty($gpPage['Link'])) continue;
+      $gpKey=strtolower($gpArea).':'.$gpName;
+      $gpDestinations[$gpKey]=['id'=>$gpKey,'type'=>strtolower($gpArea),
+        'name'=>trim(strip_tags(_(processTitle($gpPage['Title'])))),
+        'description'=>trim(strip_tags(_(processTitle($gpGroup['Title']??$gpArea)))),
+        'links'=>[['label'=>'Open '.$gpArea,'url'=>'/'.$gpArea.'/'.$gpName]]];
+    }
+  }
+}
+?>
+<script type="application/json" id="gp-destinations"><?=json_encode(array_values($gpDestinations),JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_INVALID_UTF8_SUBSTITUTE)?></script>
+<link rel="stylesheet" href="<?php autov('/plugins/gui.plus/css/explore.css'); ?>">
+<div id="gp-explore" data-offer-menu="<?=$gpOfferExplore?1:0?>" data-docker-chains="<?=$gpDockerChains?1:0?>">Loading server configuration…</div>
+<script src="<?php autov('/plugins/gui.plus/js/shareusage.js'); ?>"></script>
+<link rel="stylesheet" href="<?php autov('/plugins/gui.plus/css/diskview.css'); ?>">
+<script src="<?php autov('/plugins/gui.plus/js/diskview.js'); ?>"></script>
+<link rel="stylesheet" href="<?php autov('/plugins/gui.plus/css/relationships.css'); ?>">
+<link rel="stylesheet" href="<?php autov('/plugins/gui.plus/css/applinks.css'); ?>">
+<script src="<?php autov('/plugins/gui.plus/js/dockerlinks.js'); ?>"></script>
+<script src="<?php autov('/plugins/gui.plus/js/apprequest.js'); ?>"></script>
+<script src="<?php autov('/plugins/gui.plus/js/applinks.js'); ?>"></script>
+<script src="<?php autov('/plugins/gui.plus/js/relationships.js'); ?>"></script>
+<link rel="stylesheet" href="<?php autov('/plugins/gui.plus/css/mappings.css'); ?>">
+<script src="<?php autov('/plugins/gui.plus/js/mappings.js'); ?>"></script>
+<link rel="stylesheet" href="<?php autov('/plugins/gui.plus/css/netcheck.css'); ?>">
+<script src="<?php autov('/plugins/gui.plus/js/netrequest.js'); ?>"></script>
+<script src="<?php autov('/plugins/gui.plus/js/netcheck.js'); ?>"></script>
+<link rel="stylesheet" href="<?php autov('/plugins/gui.plus/css/intro-storage.css'); ?>">
+<link rel="stylesheet" href="<?php autov('/plugins/gui.plus/css/discover.css'); ?>">
+<link rel="stylesheet" href="<?php autov('/plugins/gui.plus/css/explore-home.css'); ?>">
+<script src="<?php autov('/plugins/gui.plus/js/discover.js'); ?>"></script>
+<script src="<?php autov('/plugins/gui.plus/js/explore.js'); ?>"></script>

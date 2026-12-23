@@ -1,0 +1,4 @@
+.gp-medium{display:inline-block;margin:2px 0 2px 8px;padding:2px 6px;border:1px solid #8886;border-radius:5px;font-size:12px;font-weight:400;line-height:1.4;letter-spacing:normal;text-transform:none;white-space:nowrap;background:#8881;vertical-align:middle}
+.gp-medium[data-media=NVMe]{background:#9564da20;border-color:#9564da88}.gp-medium[data-media=SSD]{background:#428bd920;border-color:#428bd988}
+.gp-space-line{display:flex;align-items:center;gap:10px;font-size:12px;margin:6px 0;flex-wrap:wrap}.gp-space-line[hidden]{display:none!important}
+.gp-capacity{height:6px;background:#8884;border-radius:4px;width:110px;overflow:hidden}.gp-capacity>span{display:block;height:100%;background:var(--orange-500,#ed8939)}

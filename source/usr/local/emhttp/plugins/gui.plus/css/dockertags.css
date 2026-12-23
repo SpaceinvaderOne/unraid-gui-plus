@@ -1,0 +1,84 @@
+/* Tag assignments and library navigation. */
+.ctt-manager{color-scheme:light;--ctt-surface:#fff;--ctt-ink:#222}
+html:is(.dark,.Theme--black,.Theme--gray) .ctt-manager{color-scheme:dark;--ctt-surface:#242424;--ctt-ink:#eee}
+
+.ctt-tabs{display:inline-flex;flex-wrap:wrap;margin:0 0 18px;border:1px solid #8886;border-radius:7px;overflow:hidden}
+#cts .ctt-tabs button,#cts .ctt-manager button{font:inherit;text-transform:none;letter-spacing:normal;background:transparent;color:inherit;box-shadow:none;border:1px solid #8886;border-radius:6px;margin:0;padding:6px 12px;cursor:pointer;min-width:0;line-height:1.4}
+#cts .ctt-tabs button{padding:8px 16px;border:0;border-radius:0}
+#cts .ctt-tabs button+button{border-left:1px solid #8886}
+#cts .ctt-tabs button[aria-pressed=true],#cts .ctt-manager .ctt-primary{color:var(--orange-500,#ee8124);background:#ff8c2f1c;border-color:#ff8c2f99}
+#cts .ctt-manager button:hover,#cts .ctt-tabs button:hover{border-color:#ff8c2f;background:#ff8c2f15}
+#cts .ctt-manager button:disabled{opacity:.45;cursor:default}
+.ctt-manager{border:1px solid #8885;border-radius:12px;padding:18px;min-width:0;container-type:inline-size}
+.ctt-manager [hidden],#cts [id^="ctt-"][hidden],#cts .ctt-manager[hidden]{display:none!important}
+.ctt-manager .ctt-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0}
+.ctt-manager .ctt-line h3,.ctt-manager .ctt-line>span:first-child{margin:0 auto 0 0}
+.ctt-manager .ctt-line input[type=search]{width:260px;max-width:100%}
+.ctt-manager input,.ctt-manager select{margin:0;max-width:100%;box-sizing:border-box}
+.ctt-manager label{display:inline-flex;gap:6px;align-items:center}
+.ctt-manager .ctt-bulk{padding:8px;background:#ff8c2f14;border-radius:6px}
+.ctt-manager[aria-busy=true]{opacity:.7;pointer-events:none}
+.ctt-manager [role=status]:not(:empty){padding:6px 0;color:var(--orange-500,#df7b27)}
+.ctt-manager .ctt-scroll{overflow:auto;max-height:60vh;margin:16px 0;border:1px solid #8884;border-radius:8px}
+#cts .ctt-manager table{table-layout:fixed;width:100%;border-collapse:separate;border-spacing:0;margin:0;background:none}
+#cts .ctt-manager :is(td,th){padding:8px 10px;text-align:left;vertical-align:middle;overflow-wrap:anywhere;white-space:normal;border:0;border-bottom:1px solid #8884;box-sizing:border-box;height:44px;color:inherit;background:transparent}
+#cts .ctt-manager th{position:sticky;top:0;z-index:1;font-weight:600;letter-spacing:normal;text-transform:none}
+#cts .ctt-manager :is(select,option,dialog,th){background-color:var(--ctt-surface);color:var(--ctt-ink)}
+#cts .ctt-manager tr:hover td{background:#8881}
+#cts .ctt-manager :is(td,th):first-child{width:40px;text-align:center}
+#cts .ctt-manager :is(td,th):nth-child(2){width:27%}
+#cts .ctt-manager :is(td,th):nth-child(3){width:30%}
+#cts .ctt-manager td:nth-child(3),.ctt-manager small{opacity:.74}
+#cts .ctt-manager :is(td,th):last-child{width:58px;text-align:center}
+.ctt-manager .ctt-name{display:flex;align-items:center;gap:10px;min-width:0}
+.ctt-manager .ctt-name :is(img,i){flex:0 0 24px;width:24px;height:24px;line-height:24px;text-align:center;object-fit:contain}
+.ctt-manager .ctt-name small{display:none}
+#cts .ctt-manager .ctt-plus{padding:0;width:28px;height:28px;font-size:18px}
+.ctt-manager .ctt-badge{--tone:var(--gp-tag-color,#888);display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:2px 8px;margin:2px 5px 2px 0;border-radius:14px;border:1px solid color-mix(in srgb,var(--tone) 55%,transparent);background:color-mix(in srgb,var(--tone) 15%,transparent)}
+#cts .ctt-manager .ctt-badge button{padding:0 2px;border:0;font-size:16px;line-height:1.2}
+.ctt-manager dialog{padding:20px;border-radius:12px;border:1px solid #8886;width:570px;max-width:90vw;max-height:80vh;box-sizing:border-box;overflow:auto}
+.ctt-manager dialog::backdrop{background:#0008}
+.ctt-manager .ctt-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.ctt-manager dialog>label{display:flex}
+@container(max-width:760px){#cts .ctt-manager :is(td,th):nth-child(3){display:none}#cts .ctt-manager :is(td,th):nth-child(2){width:41%}.ctt-manager .ctt-name small{display:block}}
+@container(max-width:450px){.ctt-manager .ctt-name :is(img,i){display:none}#cts .ctt-manager :is(td,th){padding:6px 3px}}
+
+#cts .ctt-manager select{width:auto;min-width:128px;max-width:min(245px,100%);height:32px}
+#cts .ctt-manager input:not([type=checkbox]){height:32px;padding:5px 9px;border:1px solid #8887;border-radius:5px;background:transparent;color:inherit}
+#cts .ctt-manager input::placeholder{color:inherit;opacity:.65}
+#cts .ctt-manager .ctt-line label{white-space:nowrap}
+#cts .ctt-manager .ctt-line select[aria-label="Rows per page"]{min-width:105px}
+
+.ctt-manager dialog .ctt-line label{flex:1}
+
+/* Tag names and colours belong in Manage tags. Ordering belongs in Quick filters. */
+#cts .ctt-library .ctt-tag-row{grid-template-columns:minmax(110px,1fr) 6em 13em auto;grid-template-areas:'name usage colour delete' 'palette palette palette palette'}
+#cts .ctt-pin-picker .ctt-preview{padding:10px;border-radius:8px;background:var(--gui-soft)}
+#cts .ctt-pin-picker .ctt-preview:empty{display:none}
+#cts .ctt-pin-picker .ctt-line>label,#cts .ctt-filter-row label{cursor:pointer;white-space:normal;overflow-wrap:anywhere;min-width:0}
+#cts .ctt-pin-picker h4{font:inherit;font-weight:600;text-transform:none;letter-spacing:normal;margin:0;padding:10px;background:var(--gui-soft);color:inherit}
+#cts .ctt-filter-list{max-height:46vh;max-height:46dvh;overflow:auto;border-radius:7px;scrollbar-gutter:stable}
+#cts .ctt-filter-row{display:grid;grid-template-columns:minmax(0,1fr) 7em 106px;gap:8px;align-items:center;border-top:1px solid #8884;padding:7px 10px}
+#cts .ctt-filter-row label{padding:6px 0;gap:10px;text-transform:none;letter-spacing:normal;color:inherit;font:inherit}
+#cts .ctt-filter-row input{width:17px;height:17px;flex:none;accent-color:var(--gui-accent)}
+#cts .ctt-filter-row .ctt-arrows{grid-area:auto;justify-content:flex-end}
+#cts .ctt-filter-row:has(input:checked){background:#ff8c2f0c}
+#cts .ctt-filter-row.ctt-over{box-shadow:inset 0 -2px var(--gui-accent)}
+#cts .ctt-pin-picker .ctt-footer{padding-inline:0;margin-top:12px;padding-bottom:0}
+#cts .ctt-pin-picker .ctt-footer [role=status]{max-height:none}
+@container(max-width:760px){
+ #cts .ctt-library .ctt-tag-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'name usage' 'colour delete' 'palette palette'}
+}
+@container(max-width:490px){
+ #cts .ctt-filter-list{max-height:35vh;max-height:35dvh}
+ #cts .ctt-filter-row{grid-template-columns:minmax(0,1fr) auto;gap:4px}
+ #cts .ctt-filter-row .ctt-arrows{grid-column:1/-1}
+ #cts .ctt-pin-picker .ctt-line input[type=search]{width:100%}
+}
+@media(max-width:530px){
+ #cts .ctt-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #cts .ctt-tabs button{padding:8px 4px;white-space:normal}
+ #cts .ctt-tabs button:nth-child(3){border-left:0}
+ #cts .ctt-tabs button:nth-child(n+3){border-top:1px solid #8886}
+ #cts .ctt-tabs button:nth-child(3):last-child{grid-column:1/-1}
+}

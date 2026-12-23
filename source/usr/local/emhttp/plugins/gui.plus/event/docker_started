@@ -1,0 +1,6 @@
+#!/bin/bash
+# Reconcile only a recorded GUI Plus probe when Docker becomes available.
+if [[ -f /boot/config/plugins/gui.plus/netprobe.pending || -f /run/gui.plus/netprobe.pending ]]; then
+  /usr/bin/timeout -k 2 35 /usr/bin/php -r 'require "/usr/local/emhttp/plugins/gui.plus/include/netprobe.php"; $lease=gp_lifecycle(); exit(gp_net_reconcile()?0:1);' || logger -t gui.plus 'Check the pending network test in Docker.'
+fi
+exit 0

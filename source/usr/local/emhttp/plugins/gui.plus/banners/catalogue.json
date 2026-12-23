@@ -1,0 +1,3760 @@
+[
+  {
+    "id": "bfba255cfd16",
+    "title": "Alien desert campfire",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 212612,
+    "sha256": "e2be71c65fd94d28695f7b91e448daef6604d75b78b47c2c9d285e2d364a5c04",
+    "categories": [
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/alien-desert-campfire_olivilo.png"
+  },
+  {
+    "id": "e11175f5ea5c",
+    "title": "Alien mountains blue glow",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 183257,
+    "sha256": "2d454f7c2b71fb6d50d90e9b97359af7d3cc51ef819cc77a7ab1609c03777c30",
+    "categories": [
+      "Sci-fi",
+      "Nature"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/alien-mountains-blue-glow_olivilo.png"
+  },
+  {
+    "id": "bd71f5f6f0d8",
+    "title": "Aliens",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 80809,
+    "sha256": "bcc91b1a5bcea8c64095b07bb73916b219f5a98347b753214b9b7f05f5ca9714",
+    "categories": [
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/aliens_joseph.png"
+  },
+  {
+    "id": "69a050cc2833",
+    "title": "Antelope Canyon",
+    "author": "Virtike",
+    "animated": false,
+    "bytes": 309057,
+    "sha256": "368ad97f620d4e038819fb73b60a1e3c397651afc9aa99848ee803c854a75cff",
+    "categories": [
+      "Nature"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/antelope-canyon_virtike.png"
+  },
+  {
+    "id": "27fe0733ffb4",
+    "title": "Apple server rack",
+    "author": "wildenrou",
+    "animated": false,
+    "bytes": 233977,
+    "sha256": "27fe0733ffb42e59d50bad942d485a74708048a75738fcdd37f7b246f064326a",
+    "categories": [
+      "Technology"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/apple-server-rack_wildenrou.png"
+  },
+  {
+    "id": "121a5ecc6385",
+    "title": "Area 51 UFO shadow",
+    "author": "Twisted",
+    "animated": false,
+    "bytes": 127454,
+    "sha256": "a9231294f37078408e72fdb2471335513d0d18062ca462d0ca6a0729a156f868",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/area-51-ufo-shadow_twisted.png"
+  },
+  {
+    "id": "cbf5223d1b41",
+    "title": "Atlantis bold grunge",
+    "author": "sourCream",
+    "animated": false,
+    "bytes": 81321,
+    "sha256": "fcf96bd2b6b7725a9eced97f9120216d28a78f602d550f1c3eb39f7cdb3476e9",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/atlantis-bold-grunge_sourcream.png"
+  },
+  {
+    "id": "160b0db5bc57",
+    "title": "Atlantis bold red",
+    "author": "sourCream",
+    "animated": false,
+    "bytes": 77007,
+    "sha256": "760a1d5b77abbdbd367ad5778dd6c1d104a3b86e5a7c62dd6cb60fc285fe06f5",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/atlantis-bold-red_sourcream.png"
+  },
+  {
+    "id": "ad07e525812b",
+    "title": "Atlantis carbon logo",
+    "author": "sourCream",
+    "animated": false,
+    "bytes": 87055,
+    "sha256": "b6ee5b3820b1d3efa0b5736ff869ec0f49f3b49d6a7b851a81e3f6c3c9f81361",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/atlantis-carbon-logo_sourcream.png"
+  },
+  {
+    "id": "9e6c36d78ded",
+    "title": "Atlantis carbon red",
+    "author": "sourCream",
+    "animated": false,
+    "bytes": 65281,
+    "sha256": "115c8f061fcc76e40c104e56b5307329ca9dce3a64fca671a53244f69e78911c",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/atlantis-carbon-red_sourcream.png"
+  },
+  {
+    "id": "4c3acaa29d64",
+    "title": "Atlantis carbon Seahorse-white",
+    "author": "sourCream",
+    "animated": false,
+    "bytes": 120598,
+    "sha256": "725bc46c17152b7e244fba8731090f30152aafd4f7586fa471ca3485beadaad7",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/atlantis-carbon-seahorse-white_sourcream.png"
+  },
+  {
+    "id": "0b3653e77653",
+    "title": "Atlantis dark Seahorse-Black",
+    "author": "sourCream",
+    "animated": false,
+    "bytes": 95366,
+    "sha256": "6fb78d2d4b5708330093ce9373f34f17dfa1b7c84fa0583157b8cda3d85ac8cd",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/atlantis-dark-seahorse-black_sourcream.png"
+  },
+  {
+    "id": "be272fabdc2e",
+    "title": "Atlantis dark slate",
+    "author": "sourCream",
+    "animated": false,
+    "bytes": 74331,
+    "sha256": "b613d8928956397a824a91e0057af112f72e9c356d59b54c13faacc33f355545",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/atlantis-dark-slate_sourcream.png"
+  },
+  {
+    "id": "3c02a9a6171c",
+    "title": "Atlantis small logo grey",
+    "author": "sourCream",
+    "animated": false,
+    "bytes": 69588,
+    "sha256": "966c023caf3965c70071ef9a60a001cf9c796fe4bc595a66f15080bb40474609",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/atlantis-small-logo-grey_sourcream.png"
+  },
+  {
+    "id": "a3bda5035360",
+    "title": "Autumn sunset",
+    "author": "Jimmy90",
+    "animated": false,
+    "bytes": 227914,
+    "sha256": "78f9e3b2d3fa125da5e957a639f7cef0136c733c42cc3bde13d8b41f52157606",
+    "categories": [
+      "Nature"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/autumn-sunset_jimmy90.png"
+  },
+  {
+    "id": "65a6a18e7d73",
+    "title": "Baby chicks",
+    "author": "bonienl",
+    "animated": false,
+    "bytes": 80083,
+    "sha256": "667307883e9d74b84c050b8cb577dfdfc788541964cabab50f54bbe539ab0d8f",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/baby-chicks_bonienl.png"
+  },
+  {
+    "id": "d3d57a8af470",
+    "title": "Back to the Future DeLorean",
+    "author": "Jammy B",
+    "animated": false,
+    "bytes": 254981,
+    "sha256": "b38bd3e451210ad7f5e283cdea00cd6ef3035669f6e19bfad1883c2d084e9cd8",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/back-to-the-future-delorean_jammy-b.png"
+  },
+  {
+    "id": "2cde5942496a",
+    "title": "Battlestar Galactica",
+    "author": "joenuno1",
+    "animated": false,
+    "bytes": 60744,
+    "sha256": "8111b7d6d82eb1ed3cf3b27dc280dca8d2aa270e303dce21233316d69abcd139",
+    "categories": [
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/battlestar-galactica_joenuno1.png"
+  },
+  {
+    "id": "827fa1c46b00",
+    "title": "Beach sunset",
+    "author": "Jimmy90",
+    "animated": false,
+    "bytes": 245296,
+    "sha256": "520ac12adadaf3e786b60ae24a0185bea933f2876cb3a3aaf7d5bbcca0885e1c",
+    "categories": [
+      "Nature"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/beach-sunset_jimmy90.png"
+  },
+  {
+    "id": "18b625e9f302",
+    "title": "Black and white lights",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 187870,
+    "sha256": "3870f58bb1643b9e3d6758c53ac105a5c192a83f98d339c6571b7247d92ca356",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/black-and-white-lights_olivilo.png"
+  },
+  {
+    "id": "3ba2f329ec9a",
+    "title": "Black and white purple abstract",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 110528,
+    "sha256": "93c628076620d1d9738af24849a1b61170f6bebcc62bdcfeaf96f0ff2fd3a57c",
+    "categories": [
+      "Abstract"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/black-and-white-purple-abstract_olivilo.png"
+  },
+  {
+    "id": "da343ba73249",
+    "title": "Black Mesa",
+    "author": "Sascha_B",
+    "animated": false,
+    "bytes": 54248,
+    "sha256": "3a6fc4815a093b55cb2c424fcdf8f2fd96fdabf1c10b6dfe7baa943b192545c2",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/black-mesa_sascha-b.png"
+  },
+  {
+    "id": "cee514b9440f",
+    "title": "Blue and white hangar",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 193295,
+    "sha256": "d21a84de050c73a12fc1dc25c358f4401f746d673e308a65be6f8bafa73d154d",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/blue-and-white-hangar_olivilo.png"
+  },
+  {
+    "id": "135d462c7e7d",
+    "title": "Blue code blueprint",
+    "author": "sarasin",
+    "animated": false,
+    "bytes": 301019,
+    "sha256": "0d85fa077faa5a7f002862cc40bcf19eff191eff6e1bd6cea0b1ace3b3fb166d",
+    "categories": [
+      "Technology"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/blue-code-blueprint_sarasin.png"
+  },
+  {
+    "id": "d98cf25c2c88",
+    "title": "Blue hexagons",
+    "author": "d0u8l3m",
+    "animated": false,
+    "bytes": 74817,
+    "sha256": "5ef1633336bd88775f5835d08c2079ec51764cc40cd9efa505a4aa7ec7702fae",
+    "categories": [
+      "Abstract"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/blue-hexagons_d0u8l3m.png"
+  },
+  {
+    "id": "1a32cf8191e3",
+    "title": "Blue light burst",
+    "author": "Jimmy90",
+    "animated": false,
+    "bytes": 197583,
+    "sha256": "4af2d469f985c46e42147e9e4ae1bfc707865c36864bfc48f78d05f508707d6c",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/blue-light-burst_jimmy90.png"
+  },
+  {
+    "id": "ca70f761f36c",
+    "title": "Blue mountain",
+    "author": "Jimmy90",
+    "animated": false,
+    "bytes": 263978,
+    "sha256": "926299ad18653ea218e210240a12a56e18bd26a522dde088b714a41b12e5fd11",
+    "categories": [
+      "Nature"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/blue-mountain_jimmy90.png"
+  },
+  {
+    "id": "d31a86599635",
+    "title": "Blue nebula",
+    "author": "matto2494",
+    "animated": false,
+    "bytes": 115289,
+    "sha256": "59c7e4ee37f0759c381a5672fc3e90c675ec4b631677c9d346b404ada060a01c",
+    "categories": [
+      "Space"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/blue-nebula_matto2494.png"
+  },
+  {
+    "id": "55b373dbcb80",
+    "title": "Broken glass Apple",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 138868,
+    "sha256": "62226202f2460c630d4ceab2135024c4578eff2363ba43514ae5971cdb345139",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/broken-glass-apple_joseph.png"
+  },
+  {
+    "id": "19d3fe9700ed",
+    "title": "Cerberus and Odin",
+    "author": "dead_soul",
+    "animated": false,
+    "bytes": 103821,
+    "sha256": "0181c3d915137dea88ca137ca4131eee32d07dd33eb70a6474830011c51119cd",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/cerberus-and-odin_dead-soul.png"
+  },
+  {
+    "id": "cf25cf53e353",
+    "title": "Charlie Brown winter",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 169362,
+    "sha256": "78c88b50abcbd08184f5dd79f42bea55f0ca776a478ec6028ae2e09e9c56e14e",
+    "categories": [
+      "Seasonal"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/charlie-brown-winter_joseph.png"
+  },
+  {
+    "id": "f15e83566eb3",
+    "title": "Cherry blossom",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 296633,
+    "sha256": "cecb13990f0922a017cb26e0eecfe0d7cea9fc7f9222d7f9d339a7544c512fed",
+    "categories": [
+      "Nature"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/cherry-blossom_joseph.png"
+  },
+  {
+    "id": "64a0c9cf948d",
+    "title": "Cicada 3301 matrix",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 179056,
+    "sha256": "e74f1b911a543a669b635a85287355709472b24239887debdda8d5472f061898",
+    "categories": [
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/cicada-3301-matrix_joseph.png"
+  },
+  {
+    "id": "eb7e385a512b",
+    "title": "Cicada 3301",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 148401,
+    "sha256": "6dc02e3f938c9c7dfb1a98ac373286743a5ce1e1e87ef4f73caec696dca354a3",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/cicada-3301_joseph.png"
+  },
+  {
+    "id": "f05d2350e3ea",
+    "title": "Coastal landscape",
+    "author": "manfat",
+    "animated": false,
+    "bytes": 271077,
+    "sha256": "ec675639c359ef56a6c36e7f11de53199aa0e23fada5ee54af6a491d7130d230",
+    "categories": [
+      "Nature"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/coastal-landscape_manfat.png"
+  },
+  {
+    "id": "47b59510ad22",
+    "title": "Colorado Rockies",
+    "author": "bonienl",
+    "animated": false,
+    "bytes": 164607,
+    "sha256": "8c1daab693c9a1f8bfa9d6dd57cb0f816c88ea25da9f35da26fc7893db6939d7",
+    "categories": [
+      "Nature"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/colorado-rockies_bonienl.png"
+  },
+  {
+    "id": "47e8f189d8e4",
+    "title": "Colourful light streaks",
+    "author": "G8torbyte",
+    "animated": false,
+    "bytes": 227322,
+    "sha256": "4885c52969527553a07f57b4096ff845ddf909860f19c0e5fbd5960c1ca4a5cd",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/colourful-light-streaks_g8torbyte.png"
+  },
+  {
+    "id": "3b19ec633e6c",
+    "title": "Cosmic waves",
+    "author": "moose1207",
+    "animated": false,
+    "bytes": 181144,
+    "sha256": "c99051ab97a2a5a2af76bf514338bd1393e87702bcee71309edc0bf85908aa5f",
+    "categories": [
+      "Space",
+      "Abstract"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/cosmic-waves_moose1207.png"
+  },
+  {
+    "id": "b93529444ad8",
+    "title": "COVID-19 virus",
+    "author": "Squid",
+    "animated": false,
+    "bytes": 101362,
+    "sha256": "0c3657ddb0c467596d153d8a8745449eff46df6f043078a98829623cee745ac3",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/covid-19-virus_squid.png"
+  },
+  {
+    "id": "274e177529e1",
+    "title": "Cyan and black logo",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 109431,
+    "sha256": "d8078e89d80056301377d1aa85b4857b2162043434bf8f04ea7664fb925c1a8c",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/cyan-and-black-logo_olivilo.png"
+  },
+  {
+    "id": "47597872bd3f",
+    "title": "Dalek orange and blue",
+    "author": "Ethen",
+    "animated": false,
+    "bytes": 73258,
+    "sha256": "44dc609164ec7900aacde4187b8b3978d3cafde033b958c87154f12088819be4",
+    "categories": [
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/dalek-orange-and-blue_ethen.png"
+  },
+  {
+    "id": "27b983cbf135",
+    "title": "Dark and white curve",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 131694,
+    "sha256": "6933d1f0519710079d7c64624a93e6d1ed603313f55f938960779320c5c3a03c",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/dark-and-white-curve_olivilo.png"
+  },
+  {
+    "id": "a9c74fc145a5",
+    "title": "Dark carbon fibre",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 185116,
+    "sha256": "c79a2ba6a2fda93bc906e9a78bc8d423e64659bfe191fc604672cb7313db8cf8",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/dark-carbon-fibre_joseph.png"
+  },
+  {
+    "id": "8bd74781f623",
+    "title": "Dark corridor pink neon",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 129345,
+    "sha256": "a8d50dd1ce3b571c05fa6f8612dc50cd44fb4829b0b4049ea8f162546eb21c6e",
+    "categories": [
+      "Abstract"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/dark-corridor-pink-neon_olivilo.png"
+  },
+  {
+    "id": "49bf3934221b",
+    "title": "Dark corridor yellow light",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 153186,
+    "sha256": "277097d222c19b6b244ae8d0251cbeb0db9f8e3c8e5f45e071c13a4cf14d44d9",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/dark-corridor-yellow-light_olivilo.png"
+  },
+  {
+    "id": "2bba0775c09b",
+    "title": "Dark mesh waves",
+    "author": "Harro",
+    "animated": false,
+    "bytes": 121238,
+    "sha256": "4721fa319908182479bc80698ee72af9007f1e7f96e3620b2169b1feddfe096d",
+    "categories": [
+      "Abstract"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/dark-mesh-waves_harro.png"
+  },
+  {
+    "id": "bd78d8b0fa6d",
+    "title": "Dark orange chevrons",
+    "author": "Ephoxia",
+    "animated": false,
+    "bytes": 61602,
+    "sha256": "b87bd304d0162c645d0feb0943e02d10bb0c6870c597a98d0ae81afc263409aa",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/dark-orange-chevrons_ephoxia.png"
+  },
+  {
+    "id": "9abf6bf23535",
+    "title": "Dark room blue edge light",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 114452,
+    "sha256": "83d15eaf21c1d628ab0e50b7614af8c1e9c0ae47075a779d6da3fe98453fdd78",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/dark-room-blue-edge-light_olivilo.png"
+  },
+  {
+    "id": "bcf625f48aa4",
+    "title": "Dark sunset",
+    "author": "Hoopster",
+    "animated": false,
+    "bytes": 226531,
+    "sha256": "8df99c1489c2444fe392be270ceba7ba8c2262c614f76f5e7d0fb331d6314d1c",
+    "categories": [
+      "Nature"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/dark-sunset_hoopster.png"
+  },
+  {
+    "id": "505c8ce7e429",
+    "title": "Data centre blue",
+    "author": "interwebtech",
+    "animated": false,
+    "bytes": 252962,
+    "sha256": "2fb7b1b10295db161d659f485dc05bedde5bdc5c43d479668d53617b537a5583",
+    "categories": [
+      "Technology"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/data-centre-blue_interwebtech.png"
+  },
+  {
+    "id": "c9188cce8883",
+    "title": "Data centre brown",
+    "author": "interwebtech",
+    "animated": false,
+    "bytes": 269781,
+    "sha256": "ebb71edea8d3b80895bf067f11a9735b6f3fb2666011e7eca639bd0c0d62f234",
+    "categories": [
+      "Technology"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/data-centre-brown_interwebtech.png"
+  },
+  {
+    "id": "d523b73f02c4",
+    "title": "Data centre red and yellow",
+    "author": "interwebtech",
+    "animated": false,
+    "bytes": 234299,
+    "sha256": "a6acf12360c1fc183fdc9233fafa53ea6098be37f5c6e636e888c4ddfddab85c",
+    "categories": [
+      "Technology"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/data-centre-red-and-yellow_interwebtech.png"
+  },
+  {
+    "id": "882bbd1b0e27",
+    "title": "Dell PowerEdge",
+    "author": "Lassley7",
+    "animated": false,
+    "bytes": 143891,
+    "sha256": "60664208ddb090325093b6fe680a281c7da95c8c7ade018157616ff894693b2b",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/dell-poweredge_lassley7.png"
+  },
+  {
+    "id": "3a694c649201",
+    "title": "Dell T30 hexagons",
+    "author": "EUGENI_CAT",
+    "animated": false,
+    "bytes": 82882,
+    "sha256": "a617e5cb3437dfb54ac1bb098ee1e7b8c4eaa2215b46c170e429dd558190c3b2",
+    "categories": [
+      "Abstract"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/dell-t30-hexagons_eugeni-cat.png"
+  },
+  {
+    "id": "6f8851f0f903",
+    "title": "Destiny 2 Titan dark with title",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 119317,
+    "sha256": "cddd56b713ec416a29a96fccb1ced31374800868a1394abfdb3cc2d69892dc56",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/destiny-2-titan-dark-with-title_joseph.png"
+  },
+  {
+    "id": "2505153589f8",
+    "title": "Destiny 2 Titan dark",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 43128,
+    "sha256": "057f6ae68cf8c8f10f876e89d5ec94614f3b6425a6e6ebf2263f1b6a332f1404",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/destiny-2-titan-dark_joseph.png"
+  },
+  {
+    "id": "763df95c5efc",
+    "title": "Destiny 2 Titan light with title",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 99538,
+    "sha256": "06e612c5d362d35c5f7dd08aae016b04d903b569d0c5d06b7a6104bf24ab8ca6",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/destiny-2-titan-light-with-title_joseph.png"
+  },
+  {
+    "id": "e9f59342573a",
+    "title": "Destiny 2 trio light with title",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 139880,
+    "sha256": "f13128f4b8a17b2f5c92e7cd8a3614b39903537f1be452f6dc3767e0e3c7d0af",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/destiny-2-trio-light-with-title_joseph.png"
+  },
+  {
+    "id": "5d031de518ce",
+    "title": "Destiny 2 trio light",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 181885,
+    "sha256": "2c9727abaa1bf1c1324f591b4d4bb36a3859255e215e557ff9d1c51b1d3c3279",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/destiny-2-trio-light_joseph.png"
+  },
+  {
+    "id": "66bc8670214b",
+    "title": "Deus Vult",
+    "author": "kakmoster",
+    "animated": false,
+    "bytes": 270352,
+    "sha256": "cbdcc7e3c91ff27df93d4518e049f354eb826f14ab6f9493c43e7c77197f176c",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/deus-vult_kakmoster.png"
+  },
+  {
+    "id": "1b60b297f028",
+    "title": "Dharma Initiative",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 85275,
+    "sha256": "1b4aa59deab5508f67efacd5ee4201c0f4f9b628f3944c62a58392399d9af244",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/dharma-initiative_joseph.png"
+  },
+  {
+    "id": "cc9b44d20b67",
+    "title": "Doom demon",
+    "author": "Ruckus42",
+    "animated": false,
+    "bytes": 305480,
+    "sha256": "fdd29d2653439964c8350385b1bb6579ac6640195d5c5f008d461060b3084d1a",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/doom-demon_ruckus42.png"
+  },
+  {
+    "id": "684eeac4dedd",
+    "title": "Dracula theme moon",
+    "author": "EdwinZelf",
+    "animated": false,
+    "bytes": 16255,
+    "sha256": "1e1860aaf9412c06e02d589faac5736aac1dad3d87bda1765c720f68d4c900bc",
+    "categories": [
+      "Space"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/dracula-theme-moon_edwinzelf.png"
+  },
+  {
+    "id": "1e55da99b1ef",
+    "title": "Dunder Mifflin",
+    "author": "motodog",
+    "animated": false,
+    "bytes": 25086,
+    "sha256": "a4edef71b338492cf9624a8ad8036c7fecef61ef35138e49fa4371d23c3c61a4",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/dunder-mifflin_motodog.png"
+  },
+  {
+    "id": "029b3763cd0f",
+    "title": "Earth from space",
+    "author": "localhost",
+    "animated": false,
+    "bytes": 294250,
+    "sha256": "6c29d68f2bebaa868fb49a33be2941d5551f7e7d53a654e98d8ef33141dda63b",
+    "categories": [
+      "Space"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/earth-from-space_localhost.png"
+  },
+  {
+    "id": "a5246e7a9364",
+    "title": "Eclipse phases",
+    "author": "trurl",
+    "animated": false,
+    "bytes": 51160,
+    "sha256": "e029cd465f8a106c695f6cfb5283c0c309d981928286b4710b1b5cb0a2dae4c1",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/eclipse-phases_trurl.png"
+  },
+  {
+    "id": "152d312caf65",
+    "title": "Electric blue core wide",
+    "author": "Trites",
+    "animated": false,
+    "bytes": 206556,
+    "sha256": "dab0598dd7f020debe5bf58e6ac9eb67048b6195f43aaca52b3fbf152d6190e2",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/electric-blue-core-wide_trites.png"
+  },
+  {
+    "id": "df39f8a4aa30",
+    "title": "Electric blue core",
+    "author": "Hoopster",
+    "animated": false,
+    "bytes": 317592,
+    "sha256": "ce7cd976480ad3e137c14d18c15365114993fd9db66e646f6bfd5e5d75d79cb6",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/electric-blue-core_hoopster.png"
+  },
+  {
+    "id": "8ef650b83de4",
+    "title": "Fantasy map of Karanda",
+    "author": "RivaSABB",
+    "animated": false,
+    "bytes": 137864,
+    "sha256": "77819fe1365797b04539cbbe4c60e3f5f704d7e123d3f59f14534d81b12f3bfe",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/fantasy-map-of-karanda_rivasabb.png"
+  },
+  {
+    "id": "e922ddaca894",
+    "title": "Ferrari F1",
+    "author": "dan2835",
+    "animated": false,
+    "bytes": 80532,
+    "sha256": "d97230d8e88050a0e510278ca52591942cfbec40554cb2e98b08ea4d091bb16b",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/ferrari-f1_dan2835.png"
+  },
+  {
+    "id": "e84f34751d8f",
+    "title": "Forest lake",
+    "author": "Hoopster",
+    "animated": false,
+    "bytes": 348886,
+    "sha256": "f65726dfd0fab4b7fe2324531ce5d8570f2545c332bed3cf546772fb5641e5c0",
+    "categories": [
+      "Nature"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/forest-lake_hoopster.png"
+  },
+  {
+    "id": "599acf79b3a9",
+    "title": "Forest stream",
+    "author": "craigr",
+    "animated": false,
+    "bytes": 358885,
+    "sha256": "4c19b0b2045ac956c35df4bdb9baa681c6d3ee2a1a0d26c513c17648b1ee6290",
+    "categories": [
+      "Nature"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/forest-stream_craigr.png"
+  },
+  {
+    "id": "c9740d6b0458",
+    "title": "Front Line Assembly",
+    "author": "Pro-289",
+    "animated": false,
+    "bytes": 181856,
+    "sha256": "92724d8c8ccc796deff7244a66a795f35a4f58ccaca4be1dedfc41d0cbc6f713",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/front-line-assembly_pro-289.png"
+  },
+  {
+    "id": "e1c9021a82f1",
+    "title": "Fujitsu",
+    "author": "StancuFlorin",
+    "animated": false,
+    "bytes": 34445,
+    "sha256": "476af7109a0e3b9345112a635463d9c7313349880ae074e4910d5e54a881b374",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/fujitsu_stancuflorin.png"
+  },
+  {
+    "id": "94b6b7fe3c89",
+    "title": "Gears of War background",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 164440,
+    "sha256": "e6ae061e8efb1a678d5f69310ac4ea40a69ddc347aba0391b4a0938229fe0676",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/gears-of-war-background_joseph.png"
+  },
+  {
+    "id": "fc5430209376",
+    "title": "Gears of War blurred",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 126729,
+    "sha256": "3d8bb17b3240445a0e312ee8266ed0d7cb5eff91a144742b5150dd63ac60cd14",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/gears-of-war-blurred_joseph.png"
+  },
+  {
+    "id": "50b9589bcecd",
+    "title": "Gears of War faded",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 41749,
+    "sha256": "8d0964910c82c9ed34ca0c87ec6fb892349b17e05e4ba48b3e05b0b9785d2190",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/gears-of-war-faded_joseph.png"
+  },
+  {
+    "id": "4819d61b5f1f",
+    "title": "Gears of War logo",
+    "author": "ren88",
+    "animated": false,
+    "bytes": 57899,
+    "sha256": "eb647194e344e11afc631aae5244c5b9871b2114981df6e9d1368474ced3bde7",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/gears-of-war-logo_ren88.png"
+  },
+  {
+    "id": "dde9fe7536bc",
+    "title": "Gears of War stacked title",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 144083,
+    "sha256": "040577b40798fa40fdc886e9873eea23516105d4c82a2cbb8cd72d8bb462e4ca",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/gears-of-war-stacked-title_joseph.png"
+  },
+  {
+    "id": "0d733237d730",
+    "title": "Glacier",
+    "author": "Jimmy90",
+    "animated": false,
+    "bytes": 283124,
+    "sha256": "afed886f8f2daa8bf4f85a6717c460b5da2fc0f16ef9bf5a2ad17a14694b9ffe",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/glacier_jimmy90.png"
+  },
+  {
+    "id": "135d1bbf0acb",
+    "title": "Global Thermonuclear War",
+    "author": "Vinywalk3r",
+    "animated": false,
+    "bytes": 110089,
+    "sha256": "d30e1e7fab032d0783b0e37c4a7e9db4b91004c90a72e892759062f90c275ad6",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/global-thermonuclear-war_vinywalk3r.png"
+  },
+  {
+    "id": "361fb3930836",
+    "title": "Globe and servers",
+    "author": "interwebtech",
+    "animated": false,
+    "bytes": 10798,
+    "sha256": "235bcffcddb14b61894435942bdc21078b5f7b7c40fce48d8e68a55e975ec2ba",
+    "categories": [
+      "Technology"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/globe-and-servers_interwebtech.png"
+  },
+  {
+    "id": "bfed54b8637e",
+    "title": "Golden nebula",
+    "author": "matto2494",
+    "animated": false,
+    "bytes": 140583,
+    "sha256": "f356d7d078476a9fbabc53de34c94d831f3044d73c6054b7c30b49c70d0bcc37",
+    "categories": [
+      "Space"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/golden-nebula_matto2494.png"
+  },
+  {
+    "id": "0573987a8002",
+    "title": "Green alien glow",
+    "author": "joggs",
+    "animated": false,
+    "bytes": 108736,
+    "sha256": "43f4eb5d4cd657f5814e0c429a95641ac6eb884a7ae12000678f0e2fa6fbe00e",
+    "categories": [
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/green-alien-glow_joggs.png"
+  },
+  {
+    "id": "929667f7e1a9",
+    "title": "Green and pink auroras",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 187901,
+    "sha256": "a9ba3e908ea25f8b31ea0a28979af42fdafdfc9c2391b4e60f75329ab582e8d4",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/green-and-pink-auroras_olivilo.png"
+  },
+  {
+    "id": "74b45ebcb8a9",
+    "title": "Green light trails",
+    "author": "TheExplorographer",
+    "animated": false,
+    "bytes": 240625,
+    "sha256": "339755a1a3b57f53a82bb2dac27b3aeab7aaca697eefb285097c04ebd7d1a942",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/green-light-trails_theexplorographer.png"
+  },
+  {
+    "id": "dcee82b5386d",
+    "title": "Green plant close up",
+    "author": "Gabriel_B",
+    "animated": false,
+    "bytes": 196455,
+    "sha256": "a1ee445f9ab7cd3feabe16a500e86e9834f008a562261ce1065e86181bff7daf",
+    "categories": [
+      "Nature"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/green-plant-close-up_gabriel-b.png"
+  },
+  {
+    "id": "98fa2e6c7919",
+    "title": "Grey geometric pillars",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 175810,
+    "sha256": "6f4cbd0dfb8a9599f198fae6cbf6944220d5b999600d39ba1651622f9513fb77",
+    "categories": [
+      "Abstract"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/grey-geometric-pillars_olivilo.png"
+  },
+  {
+    "id": "f5e2622ed861",
+    "title": "Grey sci-fi corridor",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 142732,
+    "sha256": "eebef2a0cf56c841ccc461bdfd4ded8e98f1985b5b9ad8cabaaedadd25049222",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/grey-sci-fi-corridor_olivilo.png"
+  },
+  {
+    "id": "0a55df3be613",
+    "title": "HAL 9000 eye",
+    "author": "Squid",
+    "animated": false,
+    "bytes": 88798,
+    "sha256": "32b6f51a7750a35a55f02e6bbd29922d707c66f9a17bbf432acf7ed74f2fcd3c",
+    "categories": [
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/hal-9000-eye_squid.png"
+  },
+  {
+    "id": "1650e2d44fc5",
+    "title": "HAL 9000 logic memory",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 85399,
+    "sha256": "8cf4849e043342f063c7dabf3aea3268f4538ec0cf5b7fe137684dfeae5edb32",
+    "categories": [
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/hal-9000-logic-memory_joseph.png"
+  },
+  {
+    "id": "07737c0ddca2",
+    "title": "HAL 9000 NAS 0001",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 156603,
+    "sha256": "d8259397171547f6e21be4632426f0d783ae1d27220bf51f8ac4963006b17b8e",
+    "categories": [
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/hal-9000-nas-0001_joseph.png"
+  },
+  {
+    "id": "9d657317cefd",
+    "title": "Halo dark",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 128146,
+    "sha256": "6651b27cf225021f92a817f3ae82dd07c15537cb569f980b3dc18fd35b8f05e3",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/halo-dark_joseph.png"
+  },
+  {
+    "id": "ade7718266e4",
+    "title": "Halo",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 193730,
+    "sha256": "d4b10c1b91bfed1bdee21c4687162fc9eddbade20a9e29924e92cc5c802119d1",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/halo_joseph.png"
+  },
+  {
+    "id": "1f936b3e3760",
+    "title": "Hard drive and network icons orange",
+    "author": "bonienl",
+    "animated": false,
+    "bytes": 195072,
+    "sha256": "353e2fd09342285fa84f53547d3eb04fd8537da6254d0fd6d1b340255826df5d",
+    "categories": [
+      "Technology"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/hard-drive-and-network-icons-orange_bonienl.png"
+  },
+  {
+    "id": "79615bf6007a",
+    "title": "Hard drive icons orange",
+    "author": "EUGENI_CAT",
+    "animated": false,
+    "bytes": 100910,
+    "sha256": "38937a5976472e838fc0f8a5f787105ccc8ddcb38c3105372e0060d3a768acde",
+    "categories": [
+      "Technology"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/hard-drive-icons-orange_eugeni-cat.png"
+  },
+  {
+    "id": "b14124e76281",
+    "title": "Hard drive platters",
+    "author": "jbartlett",
+    "animated": false,
+    "bytes": 201824,
+    "sha256": "ffcdf53ae6e870f47723437f5eb012c39f97b411754c3f6b4c76c27075e28fdf",
+    "categories": [
+      "Technology"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/hard-drive-platters_jbartlett.png"
+  },
+  {
+    "id": "b003c63081e4",
+    "title": "Heimdall Asgard",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 198174,
+    "sha256": "a572d36baf474829ce65709f32f512a3ab6d29242482c9b5aa2192dece5c57d4",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/heimdall-asgard_joseph.png"
+  },
+  {
+    "id": "1a51ced3e337",
+    "title": "Heimdall knotwork",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 244686,
+    "sha256": "4fe93bc192e591ac3719961fc6b9ce411181e45b47e9e6de4ef5182246772d0a",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/heimdall-knotwork_joseph.png"
+  },
+  {
+    "id": "a1be7e642fe7",
+    "title": "Heimdall lightning",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 269983,
+    "sha256": "50e363e17d3989ed819ea64787f465e4a80316ba7c64960d4d263635c4fca9b4",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/heimdall-lightning_joseph.png"
+  },
+  {
+    "id": "8946ae23af50",
+    "title": "Heisenberg",
+    "author": "Dropkick Murphy",
+    "animated": false,
+    "bytes": 41776,
+    "sha256": "a0447b757edb4d97eda37a4444ab2f3b1f32f8194729b6d672a9f23c2c753405",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/heisenberg_dropkick-murphy.png"
+  },
+  {
+    "id": "4a2c2183398b",
+    "title": "Helsinki skyline",
+    "author": "IgBRyb",
+    "animated": false,
+    "bytes": 312280,
+    "sha256": "ab0a6d9e923eb41473f6bde3a1ea64cbf88411af1a8ef1148a600af1a9a7c6a9",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/helsinki-skyline_igbryb.png"
+  },
+  {
+    "id": "9a6d821ea02d",
+    "title": "Heron and forest",
+    "author": "Hoopster",
+    "animated": false,
+    "bytes": 461344,
+    "sha256": "59159c01c2a4fd97f34609f487871a198a366129a1b9c6d055c5b293bb55869a",
+    "categories": [
+      "Nature"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/heron-and-forest_hoopster.png"
+  },
+  {
+    "id": "99b8e34d81f5",
+    "title": "Hitchhiker's Guide Don't Panic",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 166633,
+    "sha256": "834ae831a06a63fbcd689c2264762dd44f939772e5ce38387313bfcdb77b1815",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/hitchhikers-guide-dont-panic_joseph.png"
+  },
+  {
+    "id": "0c1a6cc7995a",
+    "title": "Horizon sunset",
+    "author": "Hoopster",
+    "animated": false,
+    "bytes": 279343,
+    "sha256": "89885ea92fd9b46ecae71422b88701f9f005439358938b15f7b61549db75c8da",
+    "categories": [
+      "Nature"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/horizon-sunset_hoopster.png"
+  },
+  {
+    "id": "6f2de72ec675",
+    "title": "Intel Alder Lake die",
+    "author": "joncroweucl",
+    "animated": false,
+    "bytes": 147859,
+    "sha256": "2ca00f92a5172509c3978f7d036dc85b8d7a8a4abb3bd8a0ab8247547f66795e",
+    "categories": [
+      "Technology"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/intel-alder-lake-die_joncroweucl.png"
+  },
+  {
+    "id": "877b94119c56",
+    "title": "Intel Xeon badge",
+    "author": "perhansen",
+    "animated": false,
+    "bytes": 99223,
+    "sha256": "d1952c7ddfb6e1c199cc5834925914a0d88558947c81edb5410bf0e7bce76fcf",
+    "categories": [
+      "Technology"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/intel-xeon-badge_perhansen.png"
+  },
+  {
+    "id": "46d2cd3b56e5",
+    "title": "Intel Xeon blue",
+    "author": "oinkers",
+    "animated": false,
+    "bytes": 81738,
+    "sha256": "e1189af6f742d7b1d8de46c0abc78be1b87bc6be048730648adfde8191fc5b78",
+    "categories": [
+      "Technology"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/intel-xeon-blue_oinkers.png"
+  },
+  {
+    "id": "20fcd6e7c697",
+    "title": "Japanese wave pattern",
+    "author": "SVThuh",
+    "animated": false,
+    "bytes": 429008,
+    "sha256": "6d2a3ac56844536ab17dcc7afe2a30128544c6ed30b1537b211cd6e585713aaa",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/japanese-wave-pattern_svthuh.png"
+  },
+  {
+    "id": "c557482baeca",
+    "title": "Jarvis",
+    "author": "Ryguy",
+    "animated": false,
+    "bytes": 16801,
+    "sha256": "c8387cd888ba259c4b6d0ec9709e39211a226ea09ff8bbe814576ca7ee1626a6",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/jarvis_ryguy.png"
+  },
+  {
+    "id": "9b013c943812",
+    "title": "Lake Louise",
+    "author": "Hoopster",
+    "animated": false,
+    "bytes": 348267,
+    "sha256": "9eb5d17d9f6292238e5004034280f1ea09e5816978b24cb3a5cc882e5ebf46e3",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/lake-louise_hoopster.png"
+  },
+  {
+    "id": "a5d1778f045f",
+    "title": "Led Zeppelin",
+    "author": "Hoopster",
+    "animated": false,
+    "bytes": 38739,
+    "sha256": "58f9d1e89f8619214ae7d012dc8f3f3205db892787460ac78069eb572f1369bd",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/led-zeppelin_hoopster.png"
+  },
+  {
+    "id": "e79c9d43522a",
+    "title": "Lenovo ThinkStation tiny",
+    "author": "StancuFlorin",
+    "animated": false,
+    "bytes": 215735,
+    "sha256": "13ee30c26868918db0ae8643c3fbc0dd14e0ced079060326df273d1400d0e760",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/lenovo-thinkstation-tiny_stancuflorin.png"
+  },
+  {
+    "id": "02fe43f665d2",
+    "title": "Leprechaun gold",
+    "author": "Frank1940",
+    "animated": false,
+    "bytes": 75153,
+    "sha256": "2ea188dfd702e30158b021549007629f538c57df3b486c844cace2132ab7f35e",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/leprechaun-gold_frank1940.png"
+  },
+  {
+    "id": "367799565179",
+    "title": "Leprechaun Rose",
+    "author": "Frank1940",
+    "animated": false,
+    "bytes": 74783,
+    "sha256": "925e626a1ed2583708c4e39cd5aa615a626310d10b7fd1b4f055820f1bec415c",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/leprechaun-rose_frank1940.png"
+  },
+  {
+    "id": "d3236ecb98ac",
+    "title": "Lest we forget floppy",
+    "author": "chickensoup",
+    "animated": false,
+    "bytes": 22490,
+    "sha256": "a116fff62ef81f010180868f66de568f601e2855e7687b5f3189adfc2ae47fc8",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/lest-we-forget-floppy_chickensoup.png"
+  },
+  {
+    "id": "a550165e6f67",
+    "title": "Limey",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 25067,
+    "sha256": "f3cd5868952f09173844609e4e94ccad9a919d83a2ee1e652e02872cce45a4f2",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/limey_joseph.png"
+  },
+  {
+    "id": "eda42582a824",
+    "title": "Lisbon skyline",
+    "author": "IgBRyb",
+    "animated": false,
+    "bytes": 290080,
+    "sha256": "dd8f40e2c01e9d635b9f32ca8582a7bf563f100344ee3f8b5e3ad9013b27bd19",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/lisbon-skyline_igbryb.png"
+  },
+  {
+    "id": "be3f8c564d10",
+    "title": "Low poly blue to orange",
+    "author": "kks0916",
+    "animated": false,
+    "bytes": 73406,
+    "sha256": "a70be4747d99eb311fa632d7ce0cdaae51a2275fd3a2432cb8cdab859b3cc089",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/low-poly-blue-to-orange_kks0916.png"
+  },
+  {
+    "id": "1ee1a4161177",
+    "title": "Low poly orange to blue",
+    "author": "AwesomeAustn",
+    "animated": false,
+    "bytes": 73228,
+    "sha256": "ff35000b995ce64df731216059caf416897b51d28b2022060fba1ee4b8e52053",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/low-poly-orange-to-blue_awesomeaustn.png"
+  },
+  {
+    "id": "ec74cbec0e0d",
+    "title": "Marsh",
+    "author": "Hoopster",
+    "animated": false,
+    "bytes": 363634,
+    "sha256": "dd728bbfb7648fe00946e2fd76477285b92ed815a2cd3d8a956d29f9d4fab117",
+    "categories": [
+      "Space"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/marsh_hoopster.png"
+  },
+  {
+    "id": "9d511e15c5dc",
+    "title": "Matrix numbers",
+    "author": "Pro-289",
+    "animated": false,
+    "bytes": 126067,
+    "sha256": "1ee0b1afde36cff6c294c493cc53c9c1ef2bd68867f55bea715d18079806f715",
+    "categories": [
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/matrix-numbers_pro-289.png"
+  },
+  {
+    "id": "6826ab0ebbf4",
+    "title": "McLaren F1",
+    "author": "dan2835",
+    "animated": false,
+    "bytes": 138725,
+    "sha256": "852c0d79d6a4d71ce47d2755b6e1115f90dee2115666113bf813dacb1d5f1dc0",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/mclaren-f1_dan2835.png"
+  },
+  {
+    "id": "f86e39c20a28",
+    "title": "Megaplex city",
+    "author": "phorse",
+    "animated": false,
+    "bytes": 257641,
+    "sha256": "faaf43ea0923ff6314e61fb2af3a147a5578328a8236c71a1751a03cf85ffbb5",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/megaplex-city_phorse.png"
+  },
+  {
+    "id": "acb2dcb1955e",
+    "title": "Milky Way stars",
+    "author": "matto2494",
+    "animated": false,
+    "bytes": 297243,
+    "sha256": "404af7701a664936199462351a6bd151226b50f01b3abc1fc76ca1a8ff9beb72",
+    "categories": [
+      "Space"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/milky-way-stars_matto2494.png"
+  },
+  {
+    "id": "b387e559fdd3",
+    "title": "Mockingjay",
+    "author": "MyMonyPit",
+    "animated": false,
+    "bytes": 238186,
+    "sha256": "d9e40d26189f60e0446e326cb816250072161aa1a489bd82e9ba58c8b2880ff9",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/mockingjay_mymonypit.png"
+  },
+  {
+    "id": "717198b8b139",
+    "title": "Moon landing",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 284124,
+    "sha256": "ba77aebf280d7b2310785502b7c9359d1d38297740315273e5535f638b408db1",
+    "categories": [
+      "Space"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/moon-landing_joseph.png"
+  },
+  {
+    "id": "42ae275db789",
+    "title": "Mother Monster eyes",
+    "author": "Jimmy90",
+    "animated": false,
+    "bytes": 267969,
+    "sha256": "6654bddb26ce058550da6d71d4444b8c686b235c9ce76e137ae090082de1ae8c",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/mother-monster-eyes_jimmy90.png"
+  },
+  {
+    "id": "8f5ad8f928be",
+    "title": "Mother Monster jewels",
+    "author": "Jimmy90",
+    "animated": false,
+    "bytes": 171324,
+    "sha256": "9529e4df7c7ac19bc4933d117e4852c82e2ef04d512670cb07f505011ffd3db4",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/mother-monster-jewels_jimmy90.png"
+  },
+  {
+    "id": "3fa3f24da93c",
+    "title": "Mother Monster portrait",
+    "author": "Jimmy90",
+    "animated": false,
+    "bytes": 229705,
+    "sha256": "7332020252098092027381b994ca0e424237b2a86d747f076315c3b6c78fc849",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/mother-monster-portrait_jimmy90.png"
+  },
+  {
+    "id": "8b4a99b03157",
+    "title": "Mother Monster purple",
+    "author": "Jimmy90",
+    "animated": false,
+    "bytes": 126359,
+    "sha256": "a6ef63658d2a0354d43109dddc56fca9650c1421b7087e015211245154eaafcf",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/mother-monster-purple_jimmy90.png"
+  },
+  {
+    "id": "abe1c1bb8378",
+    "title": "Mothra",
+    "author": "jskaffa",
+    "animated": false,
+    "bytes": 8485,
+    "sha256": "5979e9f5f30db2ed49ce79f963dc47ba328c29d7399ba2df60d3374829d7aa43",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/mothra_jskaffa.png"
+  },
+  {
+    "id": "ed792696ebef",
+    "title": "Mount Everest",
+    "author": "redlaws",
+    "animated": false,
+    "bytes": 314987,
+    "sha256": "c5f6609bedd3373579a8d9ee5c7cc34d9f76b625c187c915542762ac3ae1bbc8",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/mount-everest_redlaws.png"
+  },
+  {
+    "id": "8ba483277c5b",
+    "title": "My Little Pony",
+    "author": "argonaut",
+    "animated": false,
+    "bytes": 40051,
+    "sha256": "324a8e59e0c1e7c649dc1636fc563fadf914442cac97d85ea5d3d056f0366058",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/my-little-pony_argonaut.png"
+  },
+  {
+    "id": "e38152c73c4a",
+    "title": "NASA hidden universe",
+    "author": "Hoopster",
+    "animated": false,
+    "bytes": 286977,
+    "sha256": "be7560634875f3dfc9538cb7f7cb955255e15216058d93a6271d2f83a34c33c8",
+    "categories": [
+      "Space"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/nasa-hidden-universe_hoopster.png"
+  },
+  {
+    "id": "f4656a4ba833",
+    "title": "Neon circles red",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 190322,
+    "sha256": "431e24326c24d376e9ded456bf66ca9491fe0848f90f2707b1d08eee051a774d",
+    "categories": [
+      "Abstract"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/neon-circles-red_olivilo.png"
+  },
+  {
+    "id": "6082399adb8d",
+    "title": "Neon flower red",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 213006,
+    "sha256": "e085346be978eb674cd57e944c5eb910ea73e84bda3af18f6c033aaad4442191",
+    "categories": [
+      "Nature",
+      "Abstract"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/neon-flower-red_olivilo.png"
+  },
+  {
+    "id": "272e4bf993bc",
+    "title": "Neon lines red and green",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 140091,
+    "sha256": "8102827465cdf6a53855da072f543a049b4bd8ab8875c448a9c72d1767931dbb",
+    "categories": [
+      "Abstract"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/neon-lines-red-and-green_olivilo.png"
+  },
+  {
+    "id": "085bd8399c3c",
+    "title": "Neon purple triangles",
+    "author": "matto2494",
+    "animated": false,
+    "bytes": 123219,
+    "sha256": "57989bc1b01318e61a8c731ef1a3aa443300ced4d9713df8ebde81695ad61847",
+    "categories": [
+      "Abstract"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/neon-purple-triangles_matto2494.png"
+  },
+  {
+    "id": "471c982db6b7",
+    "title": "Neon swirls blue",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 193399,
+    "sha256": "6c68d9771e6ab9d168d81fadbc2ccd1325c5a1530d33ec091ccba50f735c8e3d",
+    "categories": [
+      "Abstract"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/neon-swirls-blue_olivilo.png"
+  },
+  {
+    "id": "ed89f50bebf8",
+    "title": "Network mesh",
+    "author": "dvn8ter",
+    "animated": false,
+    "bytes": 107707,
+    "sha256": "3c523851c265d9de34aa7712a1c4789e526f425afbe92c0874ac53edfdfc1a31",
+    "categories": [
+      "Technology"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/network-mesh_dvn8ter.png"
+  },
+  {
+    "id": "62095344649e",
+    "title": "New York skyline",
+    "author": "Jimmy90",
+    "animated": false,
+    "bytes": 286708,
+    "sha256": "d766ab7d6337f6ca3e4c511e7b0d675d7837bee414c2cf73d4f353b4c3abbbd9",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/new-york-skyline_jimmy90.png"
+  },
+  {
+    "id": "e10bdcefeced",
+    "title": "New Zealand mountains",
+    "author": "trurl",
+    "animated": false,
+    "bytes": 225682,
+    "sha256": "92610432e70b787d22ea216d8a2f1e5deadfc79b2aa3c44096fa7303d701d772",
+    "categories": [
+      "Nature"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/new-zealand-mountains_trurl.png"
+  },
+  {
+    "id": "27b254c56aaa",
+    "title": "Nyan Cat",
+    "author": "Nostrathomas",
+    "animated": false,
+    "bytes": 126941,
+    "sha256": "7a473cbb2c576bc1d90540f8340be36ab22606c1e18ee8efe372550a4c11e358",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/nyan-cat_nostrathomas.png"
+  },
+  {
+    "id": "6868bea4d95d",
+    "title": "Observatory sunset",
+    "author": "matto2494",
+    "animated": false,
+    "bytes": 170739,
+    "sha256": "0e7efc2196be5e56f3b720659675bb77d60cf27ba029d29af2a3a85950229e7c",
+    "categories": [
+      "Nature"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/observatory-sunset_matto2494.png"
+  },
+  {
+    "id": "fb315d9816a8",
+    "title": "Ocean shore",
+    "author": "RobJ",
+    "animated": false,
+    "bytes": 170981,
+    "sha256": "3c49160086ce8a767de9b1876e2dfe3cdd09d0393987bccb7461eb4bf296743e",
+    "categories": [
+      "Nature"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/ocean-shore_robj.png"
+  },
+  {
+    "id": "30554aaf4e8c",
+    "title": "Octopus city",
+    "author": "xxredxpandaxx",
+    "animated": false,
+    "bytes": 143979,
+    "sha256": "55b252f6eef8fa0da89c63b634dd7c1f000e6a2bc6e33337f62dbf965be94cea",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/octopus-city_xxredxpandaxx.png"
+  },
+  {
+    "id": "620fd861d8e8",
+    "title": "One Ring inscription",
+    "author": "NeptuneSpear0205",
+    "animated": false,
+    "bytes": 84236,
+    "sha256": "dc49e82f9a134aa64e2da91daf50ae85fa9ba46eb46021ee735a9d6cea3a9d56",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/one-ring-inscription_neptunespear0205.png"
+  },
+  {
+    "id": "6742dcc827ab",
+    "title": "One Ring Lord of the Rings",
+    "author": "digitalformula",
+    "animated": false,
+    "bytes": 188446,
+    "sha256": "e11d4f79e4d0de69904fef12b1fe809f456cb5229751f0022723a4e14fe3db8d",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/one-ring-lord-of-the-rings_digitalformula.png"
+  },
+  {
+    "id": "c10dc4f8f98e",
+    "title": "Opel GT",
+    "author": "SME Storage",
+    "animated": false,
+    "bytes": 172209,
+    "sha256": "7fe763645ba6d6879677cc0e2f52de0bf9fb0d571d6211d24130b27ce1293e7f",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/opel-gt_sme-storage.png"
+  },
+  {
+    "id": "d3fd2106a570",
+    "title": "Orange and navy stripes",
+    "author": "ZER\u00d8",
+    "animated": false,
+    "bytes": 60766,
+    "sha256": "45a42e6815d00647a239dfbb9a72853b317e3935faf1d608a0bc94d50881a41b",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/orange-and-navy-stripes_zero.png"
+  },
+  {
+    "id": "79d251dfa9cd",
+    "title": "Orange diagonal stripes dark tab",
+    "author": "tmeuze",
+    "animated": false,
+    "bytes": 15155,
+    "sha256": "f72eb7cf6b806f634978d6437c20a6d1a2aeb7a0fc8a8602c2f912b366534967",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/orange-diagonal-stripes-dark-tab_tmeuze.png"
+  },
+  {
+    "id": "d4fb50df3ca3",
+    "title": "Orange diagonal stripes",
+    "author": "tmeuze",
+    "animated": false,
+    "bytes": 5724,
+    "sha256": "c34923915643810a76dd6f9a6c023781c3554084079da43ddc89152df6310e57",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/orange-diagonal-stripes_tmeuze.png"
+  },
+  {
+    "id": "d28516ef99fc",
+    "title": "Orange gradient stripes",
+    "author": "tmeuze",
+    "animated": false,
+    "bytes": 9586,
+    "sha256": "cf5bf6b008b47c4185727f36d4de2301afaaefe31b6feb2c8ab2a30fdbe7bde7",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/orange-gradient-stripes_tmeuze.png"
+  },
+  {
+    "id": "8825fd60ece6",
+    "title": "Orange suns and flares",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 168809,
+    "sha256": "2ef577d7a20e872ce907367e83c11dc69df88175ac674a42fc30dbe41c08756e",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/orange-suns-and-flares_olivilo.png"
+  },
+  {
+    "id": "7d226bcc237e",
+    "title": "Orange sunset",
+    "author": "Hoopster",
+    "animated": false,
+    "bytes": 191888,
+    "sha256": "5793e244081720dd913ae282e60bbfc270edd65449c4b208d4cfc5d7a70a42e5",
+    "categories": [
+      "Nature"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/orange-sunset_hoopster.png"
+  },
+  {
+    "id": "512b82e11fd2",
+    "title": "Pac-Man chase",
+    "author": "mikejtt",
+    "animated": false,
+    "bytes": 23602,
+    "sha256": "e995f28bc46b23cea658e9688b43ce34d57770e650ce1ce1c8a0b2b617e2233d",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/pac-man-chase_mikejtt.png"
+  },
+  {
+    "id": "180dd8cd21b2",
+    "title": "Palm sunset",
+    "author": "Hoopster",
+    "animated": false,
+    "bytes": 281559,
+    "sha256": "1e195031c8added8ace03f033f9368d4737e60093d7776e30755349eed804a0a",
+    "categories": [
+      "Nature"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/palm-sunset_hoopster.png"
+  },
+  {
+    "id": "e522c064154d",
+    "title": "Parrots",
+    "author": "bonienl",
+    "animated": false,
+    "bytes": 255973,
+    "sha256": "bcc73ed3dbcc63fc014e770d57a6d373894dc6cf611c824665e9cad60cb780aa",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/parrots_bonienl.png"
+  },
+  {
+    "id": "56db064a4504",
+    "title": "Patagonia",
+    "author": "Hoopster",
+    "animated": false,
+    "bytes": 253415,
+    "sha256": "0a41542ce3303258a52c88694f752268b521826b9fef0d24cadb79cde80b7ef2",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/patagonia_hoopster.png"
+  },
+  {
+    "id": "14fd7633661a",
+    "title": "Pink and blue waves",
+    "author": "vitaprimo",
+    "animated": false,
+    "bytes": 60233,
+    "sha256": "1dbfb5bc400bbd5d8875ac17674659699e0e855ab4164b63f480fb61cdabc466",
+    "categories": [
+      "Abstract"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/pink-and-blue-waves_vitaprimo.png"
+  },
+  {
+    "id": "c753d0f65d4e",
+    "title": "Pink dusk hills",
+    "author": "kks0916",
+    "animated": false,
+    "bytes": 66407,
+    "sha256": "9f792742b1ae1878eafbe2c49bf498b06753f052fa58e43b917dfc59108c680a",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/pink-dusk-hills_kks0916.png"
+  },
+  {
+    "id": "d6b925fc7ac1",
+    "title": "Pink Floyd",
+    "author": "Hoopster",
+    "animated": false,
+    "bytes": 39988,
+    "sha256": "1de22aace341f7b94ab5cd57ff67ff0c46c3b460b6204b2444ca2cb6ebddd601",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/pink-floyd_hoopster.png"
+  },
+  {
+    "id": "7d53dc8984b8",
+    "title": "Pink light panels",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 152038,
+    "sha256": "400446948fa5b56da174c794f782c2796811536e8d767215b1f2d9c45ef7aa54",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/pink-light-panels_olivilo.png"
+  },
+  {
+    "id": "e8d0ab8868e1",
+    "title": "Planet and alien warrior",
+    "author": "GBK",
+    "animated": false,
+    "bytes": 183980,
+    "sha256": "b4e24b52af4a1a186dd495ea4a60d72993a9566b8883119523b497465c109fae",
+    "categories": [
+      "Space",
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/planet-and-alien-warrior_gbk.png"
+  },
+  {
+    "id": "40d4a69f2be6",
+    "title": "Plex chevrons",
+    "author": "OOGABOOGA",
+    "animated": false,
+    "bytes": 64948,
+    "sha256": "a81e03636d858e536371963ddf5d4e7ad4ac653ae8e20a7c7cc69fdab039a25b",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/plex-chevrons_oogabooga.png"
+  },
+  {
+    "id": "83efa97ac27b",
+    "title": "Plex grey",
+    "author": "dstorrez",
+    "animated": false,
+    "bytes": 50327,
+    "sha256": "ea4c7418e5132ce34d48680df5c3f9eb01c15119cf8adb424ef8932d60579411",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/plex-grey_dstorrez.png"
+  },
+  {
+    "id": "e77601bb61a5",
+    "title": "Plex logo dark",
+    "author": "tankknat",
+    "animated": false,
+    "bytes": 22714,
+    "sha256": "3c80f1c51b8f1339c18da7030a6a1c169035598894fae92047fd6cecc2cc1748",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/plex-logo-dark_tankknat.png"
+  },
+  {
+    "id": "26231ff5d590",
+    "title": "Plex metal",
+    "author": "msilkjr",
+    "animated": false,
+    "bytes": 110181,
+    "sha256": "0079458f896e0169f9019145e04524ef59bf26692a37be0cb1bc7669b679bc78",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/plex-metal_msilkjr.png"
+  },
+  {
+    "id": "b6ac548510f1",
+    "title": "Plex play button",
+    "author": "dstorrez",
+    "animated": false,
+    "bytes": 60496,
+    "sha256": "ae9be095bade12b3997761feb26fd498fe0c78992128ca734f523e9561201df8",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/plex-play-button_dstorrez.png"
+  },
+  {
+    "id": "dc02ad6fbb7c",
+    "title": "Plex skull mesh",
+    "author": "dstorrez",
+    "animated": false,
+    "bytes": 88380,
+    "sha256": "19dfdba18b91dd21c2f58c5f10ebb760e626a3798870eef69cad2f588f1951c7",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/plex-skull-mesh_dstorrez.png"
+  },
+  {
+    "id": "7725248d387a",
+    "title": "Polaris 10 GPU die",
+    "author": "m0t0k0",
+    "animated": false,
+    "bytes": 265083,
+    "sha256": "1ca0f2de1282af1380c050f56bfff5d737117fa6d99ef99113a18cea92eca042",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/polaris-10-gpu-die_m0t0k0.png"
+  },
+  {
+    "id": "ded1f18b195e",
+    "title": "Princess Mononoke",
+    "author": "wundii",
+    "animated": false,
+    "bytes": 73368,
+    "sha256": "d1e87d5d24d640164a908772ab16c5a7434012ba3964aa9e188b9cc5fc9c7ba6",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/princess-mononoke_wundii.png"
+  },
+  {
+    "id": "e8e099728814",
+    "title": "Psychedelic eye",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 266867,
+    "sha256": "4e68d47c0683612cebb5fd8b277058ac1af2e0b3f811aa7fa22a9c4d8b7f1871",
+    "categories": [
+      "Abstract"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/psychedelic-eye_olivilo.png"
+  },
+  {
+    "id": "e1ded2fb01d4",
+    "title": "Psychedelic eyes",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 312499,
+    "sha256": "32da178b112dd5f8111a7641d617c57d41857034e6307b2a21d9044511079bc9",
+    "categories": [
+      "Abstract"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/psychedelic-eyes_olivilo.png"
+  },
+  {
+    "id": "c3df5ed3bb41",
+    "title": "Psychedelic figures",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 306649,
+    "sha256": "4b9720e08a448a2c24bda654e989dc2e7ddcbb2565e7707330b165c403ba51d4",
+    "categories": [
+      "Abstract"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/psychedelic-figures_olivilo.png"
+  },
+  {
+    "id": "30515830e109",
+    "title": "Psychedelic neon flames",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 289640,
+    "sha256": "6f6a423adbbbb3a4619d33c454a687115da3168f4072001ed914cb853385d748",
+    "categories": [
+      "Abstract"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/psychedelic-neon-flames_olivilo.png"
+  },
+  {
+    "id": "28e20daf1948",
+    "title": "Psychedelic spirals",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 325583,
+    "sha256": "e8d293251a5678bb82e47f67d572b6a2d6866987c4aeb56d061526bb48a4b060",
+    "categories": [
+      "Abstract"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/psychedelic-spirals_olivilo.png"
+  },
+  {
+    "id": "01334e56abc7",
+    "title": "Psychedelic symbols",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 301936,
+    "sha256": "519fe7e4a6d98aea5356051ceea184423934ec7284b1a8501c7748ffb9666653",
+    "categories": [
+      "Abstract"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/psychedelic-symbols_olivilo.png"
+  },
+  {
+    "id": "96d125cb48c3",
+    "title": "Psychedelic wings",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 246456,
+    "sha256": "6b5ecefa61e348a394cf633fc0e2aeb4c8e3e3c1b375ab8434a5fc78c2d95e55",
+    "categories": [
+      "Abstract"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/psychedelic-wings_olivilo.png"
+  },
+  {
+    "id": "7565e6877752",
+    "title": "Pulp Fiction",
+    "author": "PSYCHOPATHiO",
+    "animated": false,
+    "bytes": 25256,
+    "sha256": "f9c327c43fb9ebd357f22e9376fe44eba9342b7de8b70ad10aa2ea25bf1bb007",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/pulp-fiction_psychopathio.png"
+  },
+  {
+    "id": "9238a2843edb",
+    "title": "Purple horizon",
+    "author": "Jimmy90",
+    "animated": false,
+    "bytes": 183022,
+    "sha256": "ccaa0f14987403c30abbbcd4569450a4e66dc444d30c85243bf79b6476ae6bf9",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/purple-horizon_jimmy90.png"
+  },
+  {
+    "id": "65700eca298d",
+    "title": "Purple palm sunset",
+    "author": "Hoopster",
+    "animated": false,
+    "bytes": 229082,
+    "sha256": "72c8d83553f5720010d165c11383e2b44117b0422c8b5509845ad98b43c6d67f",
+    "categories": [
+      "Nature"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/purple-palm-sunset_hoopster.png"
+  },
+  {
+    "id": "9d89e3c494a2",
+    "title": "Purple space nebula",
+    "author": "niven",
+    "animated": false,
+    "bytes": 226463,
+    "sha256": "d12e5d854c8d4374a218334a97bb50a9325105fac69de1b8930db61cce60b6fe",
+    "categories": [
+      "Space"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/purple-space-nebula_niven.png"
+  },
+  {
+    "id": "18e5f9092960",
+    "title": "Purple waves sunset",
+    "author": "Hoopster",
+    "animated": false,
+    "bytes": 177799,
+    "sha256": "e0f6a5f6ea624528cfcd80fd67cbc51b1f4b9dff130db76fa4e4dd12d3d0a34c",
+    "categories": [
+      "Nature",
+      "Abstract"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/purple-waves-sunset_hoopster.png"
+  },
+  {
+    "id": "010a1f0d63b9",
+    "title": "Red geometric",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 97674,
+    "sha256": "a0cbc0a2ff02ff0e4cd9d4416b37ff446b8ef175ebfab4cf666e67d339510d1e",
+    "categories": [
+      "Abstract"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/red-geometric_olivilo.png"
+  },
+  {
+    "id": "eedb6c75bc79",
+    "title": "Red light bars",
+    "author": "vitaprimo",
+    "animated": false,
+    "bytes": 74871,
+    "sha256": "2cb30c9ad3630914f860db231cffdee3ba2e3f7f0ecd308bdc9abac54eb64d60",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/red-light-bars_vitaprimo.png"
+  },
+  {
+    "id": "3acfff503d5a",
+    "title": "Red media icons",
+    "author": "matto2494",
+    "animated": false,
+    "bytes": 21401,
+    "sha256": "a4b19aaf3c2ca3c05dc1f84b169e328e09aa5376446bb65596de80011f6ca8f5",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/red-media-icons_matto2494.png"
+  },
+  {
+    "id": "5f3295e86473",
+    "title": "Red smoke",
+    "author": "matto2494",
+    "animated": false,
+    "bytes": 187881,
+    "sha256": "648e8ba9067a37d73f773467022664ddbdef8d24c0b8f85b9863ded2f68bedde",
+    "categories": [
+      "Abstract"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/red-smoke_matto2494.png"
+  },
+  {
+    "id": "5a215e6f47a0",
+    "title": "Red sports car",
+    "author": "Jimmy90",
+    "animated": false,
+    "bytes": 196514,
+    "sha256": "5cfa157797040fea50c140004aa7e48ff3d0eed9a3be3527cf70b85e207007da",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/red-sports-car_jimmy90.png"
+  },
+  {
+    "id": "96f6238c09c2",
+    "title": "Red trees pathway",
+    "author": "archedraft",
+    "animated": false,
+    "bytes": 275357,
+    "sha256": "b3f70479097c008eebbb932de924c4d98389fc16e800d16485a37cba0637ec5a",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/red-trees-pathway_archedraft.png"
+  },
+  {
+    "id": "be3b95cf73fd",
+    "title": "Rick and Morty characters",
+    "author": "Mister",
+    "animated": false,
+    "bytes": 85087,
+    "sha256": "6e7a45d8652d4548deee6a899aa8cdfbfe638bc4be8bc6db52c34e9fcd745aea",
+    "categories": [
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/rick-and-morty-characters_mister.png"
+  },
+  {
+    "id": "af6563ffd746",
+    "title": "Rick and Morty garage still",
+    "author": "Mister",
+    "animated": false,
+    "bytes": 56974,
+    "sha256": "1a55ddad2f34a20bfa975857eed41c5d47ee7720b685103c4b86ed35578c8861",
+    "categories": [
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/rick-and-morty-garage-still_mister.png"
+  },
+  {
+    "id": "6e61a23b15d4",
+    "title": "Rick and Morty lightning still",
+    "author": "Mister",
+    "animated": false,
+    "bytes": 8865,
+    "sha256": "d34d730278a9e2a3377c513b6bbb5f691f9a083ba09e1f0d6c6f935db34b6545",
+    "categories": [
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/rick-and-morty-lightning-still_mister.png"
+  },
+  {
+    "id": "06acef6e799c",
+    "title": "Rick and Morty portal still",
+    "author": "Mister",
+    "animated": false,
+    "bytes": 52559,
+    "sha256": "b74506c4721bad3ebbfa5b1c03ebdc3be7797245176fa938b7d4b6d0d3567969",
+    "categories": [
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/rick-and-morty-portal-still_mister.png"
+  },
+  {
+    "id": "46ebedbb8480",
+    "title": "Rick and Morty starry night",
+    "author": "M3K",
+    "animated": false,
+    "bytes": 304903,
+    "sha256": "0515add1d3c6a4ab76e8e2a4ca6e71c1418287733aa2129de4456a09897abd69",
+    "categories": [
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/rick-and-morty-starry-night_m3k.png"
+  },
+  {
+    "id": "e97708cba846",
+    "title": "Rin red",
+    "author": "empiresfinest",
+    "animated": false,
+    "bytes": 19738,
+    "sha256": "259d04221618867439e8f9ab83cf65bc6acb6aadd8cadac6a263159dc85eec3e",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/rin-red_empiresfinest.png"
+  },
+  {
+    "id": "e4ca72bbdd78",
+    "title": "Road trip",
+    "author": "Jimmy90",
+    "animated": false,
+    "bytes": 290879,
+    "sha256": "e9c60e5907f399e2208e136d831114e02e168d684e5db35a8285a0e55570b672",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/road-trip_jimmy90.png"
+  },
+  {
+    "id": "26c316761d32",
+    "title": "ROG Strix",
+    "author": "Fiftykilowatt",
+    "animated": false,
+    "bytes": 123016,
+    "sha256": "1f64f3e8f07859f84f65ee1082d7d4ac46bee7f336cae37293b2155f4ff9223b",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/rog-strix_fiftykilowatt.png"
+  },
+  {
+    "id": "5fb208e77834",
+    "title": "Row of planets",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 173434,
+    "sha256": "6fe235a3407c349d845b4557d69b6d6fa078848141dd673f54d21e2c358ba22a",
+    "categories": [
+      "Space"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/row-of-planets_olivilo.png"
+  },
+  {
+    "id": "ed7091c18bb7",
+    "title": "Rush band",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 168846,
+    "sha256": "e739ed16a9e0c594eba5de00f196850af1575d857e81f5e4fad7d31e0709babb",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/rush-band_joseph.png"
+  },
+  {
+    "id": "328df3fd3b60",
+    "title": "Rush logo",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 192739,
+    "sha256": "468930bb44103fd46c2860743142449559af14a07e8d2afb0ceb2084b6f302ef",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/rush-logo_joseph.png"
+  },
+  {
+    "id": "55abd4d3d56b",
+    "title": "Ryzen orange waves",
+    "author": "Pauven",
+    "animated": false,
+    "bytes": 153508,
+    "sha256": "aac1bb2d331f287b872a08d7f6bd97c5c12e9f1193044fa74ce594642652a3eb",
+    "categories": [
+      "Technology",
+      "Abstract"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/ryzen-orange-waves_pauven.png"
+  },
+  {
+    "id": "306175d48735",
+    "title": "Scooby-Doo gang",
+    "author": "Gone Crazy",
+    "animated": false,
+    "bytes": 28743,
+    "sha256": "efdc3c7843ec3f2415dc8b5d00f28ed1e5b623fa736f7dccbb2c5e960d5415e7",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/scooby-doo-gang_gone-crazy.png"
+  },
+  {
+    "id": "e726062a5518",
+    "title": "Seagate IronWolf",
+    "author": "KB36",
+    "animated": false,
+    "bytes": 33330,
+    "sha256": "bb80e348369b1c51e39bba72ed59abacfd65650cfb151ff3a0c3bf25a2918619",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/seagate-ironwolf_kb36.png"
+  },
+  {
+    "id": "adc213add973",
+    "title": "Sedona red rocks",
+    "author": "Frank1940",
+    "animated": false,
+    "bytes": 335027,
+    "sha256": "9b66b65cc3cfff2e183f0a1793d6be0a7d0b77c90f6fbcddff2468feb67a4a7e",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/sedona-red-rocks_frank1940.png"
+  },
+  {
+    "id": "434be98b220d",
+    "title": "Server and network icons dark",
+    "author": "EUGENI_CAT",
+    "animated": false,
+    "bytes": 28862,
+    "sha256": "04d814684df9f322ab23e17e7599845af79cf31026b8986352da6894a858c173",
+    "categories": [
+      "Technology"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/server-and-network-icons-dark_eugeni-cat.png"
+  },
+  {
+    "id": "196111e9ce16",
+    "title": "Server bokeh blue",
+    "author": "sdiama",
+    "animated": false,
+    "bytes": 236795,
+    "sha256": "822ff150573120b78c6a91a99b2e16172800d52efcf350a2ddbd4ca511ab8354",
+    "categories": [
+      "Technology"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/server-bokeh-blue_sdiama.png"
+  },
+  {
+    "id": "ceb49c53ec5e",
+    "title": "Server panel lights",
+    "author": "Lassley7",
+    "animated": false,
+    "bytes": 233405,
+    "sha256": "689be195d426fec1361aeaf97e09f3efea62537e02505f33bae0fe0ff8363b2d",
+    "categories": [
+      "Technology"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/server-panel-lights_lassley7.png"
+  },
+  {
+    "id": "fd2a4dfe65b0",
+    "title": "Server room corridor",
+    "author": "-Daedalus",
+    "animated": false,
+    "bytes": 151403,
+    "sha256": "dfcabd99089dda85419c72d258c0f93f4ef23e8156a0c2ace220943349fac16b",
+    "categories": [
+      "Technology"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/server-room-corridor_daedalus.png"
+  },
+  {
+    "id": "d20724033648",
+    "title": "Shall we play a game blue",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 152107,
+    "sha256": "fc1a0f4258f56ee11b9c3762ee95a3fb4f7e80a3fe7756408460904b2cc4df51",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/shall-we-play-a-game-blue_joseph.png"
+  },
+  {
+    "id": "40ba43873378",
+    "title": "Shall we play a game",
+    "author": "DannyDonahue",
+    "animated": false,
+    "bytes": 100045,
+    "sha256": "2c90614997967fd12e977eb7a0583b9b7ed567984440b237ab02c83a33197798",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/shall-we-play-a-game_dannydonahue.png"
+  },
+  {
+    "id": "0391e90c53d9",
+    "title": "Shanghai rooftops",
+    "author": "Jimmy90",
+    "animated": false,
+    "bytes": 298765,
+    "sha256": "bc405b2da06159b0b9a4d0a0ea64906525e4cd9b4d1078e312fa23f83af0c8b5",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/shanghai-rooftops_jimmy90.png"
+  },
+  {
+    "id": "12e30fee05e7",
+    "title": "Shatter orange",
+    "author": "cybrnook",
+    "animated": false,
+    "bytes": 136691,
+    "sha256": "bdf9053746ab3eb2c26e20848b7c94c9618de96381d6934371bcdf4c8cb51d94",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/shatter-orange_cybrnook.png"
+  },
+  {
+    "id": "689934730102",
+    "title": "Shatter red",
+    "author": "cybrnook",
+    "animated": false,
+    "bytes": 84333,
+    "sha256": "90925c5ad373e0cf11e88d1dfc908447d0e534c29a7f559ab1eb5aa81eaa361a",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/shatter-red_cybrnook.png"
+  },
+  {
+    "id": "9477140059ae",
+    "title": "Shirakami Fubuki beach",
+    "author": "Antiq",
+    "animated": false,
+    "bytes": 161773,
+    "sha256": "47fbbbdf91fb8309d6fd38a0b46d0648a2003e65ca0e4f2cf11d1613ba20a6a4",
+    "categories": [
+      "Nature"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/shirakami-fubuki-beach_antiq.png"
+  },
+  {
+    "id": "5452c2e69b78",
+    "title": "Shirakami Fubuki sky",
+    "author": "Antiq",
+    "animated": false,
+    "bytes": 103449,
+    "sha256": "79f9e84d4280cbf6ab452a09a43ca245b4d8417ff761b0f29ca47fc232d3a720",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/shirakami-fubuki-sky_antiq.png"
+  },
+  {
+    "id": "b11f71469fb2",
+    "title": "Singapore skyline",
+    "author": "Jimmy90",
+    "animated": false,
+    "bytes": 308821,
+    "sha256": "c8d37d39c05dd008beedb52cb0878a80d2264b74a4d19aeed8b03d3d4d22235e",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/singapore-skyline_jimmy90.png"
+  },
+  {
+    "id": "f54b167ed597",
+    "title": "Skynet blue cube",
+    "author": "perhansen",
+    "animated": false,
+    "bytes": 58465,
+    "sha256": "ee8a108da07b0ea9a3caa93ac4684cf8c049836818988bc7283b51fbc83f3807",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/skynet-blue-cube_perhansen.png"
+  },
+  {
+    "id": "1bbc5dce33f6",
+    "title": "Skynet logo",
+    "author": "Hoopster",
+    "animated": false,
+    "bytes": 21673,
+    "sha256": "7d7794323f954dc8bb5ffb80fad122fc69de871f9e345048534af2fa6a843db3",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/skynet-logo_hoopster.png"
+  },
+  {
+    "id": "a6c290fd4031",
+    "title": "Skynet neural net",
+    "author": "digitalformula",
+    "animated": false,
+    "bytes": 8501,
+    "sha256": "21ee8073e13e37bc438b6d0d64cdb12f7dfe3dbefaa3ac867ef539362be0f167",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/skynet-neural-net_digitalformula.png"
+  },
+  {
+    "id": "614202b01c82",
+    "title": "Skynet red small",
+    "author": "Goldmaster",
+    "animated": false,
+    "bytes": 14584,
+    "sha256": "525710fd68cc726e40fdaad41d97b51646169c42f31f2e05139886c40103852b",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/skynet-red-small_goldmaster.png"
+  },
+  {
+    "id": "2db5fd328e12",
+    "title": "Snowy mountains",
+    "author": "Hoopster",
+    "animated": false,
+    "bytes": 225750,
+    "sha256": "2962af1d5434cf82e3e21c40401b8ba757e049cb3f5ce8aee58a9842fecd6659",
+    "categories": [
+      "Nature",
+      "Seasonal"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/snowy-mountains_hoopster.png"
+  },
+  {
+    "id": "8b6044b6221b",
+    "title": "Sound waves dots",
+    "author": "huntastikus",
+    "animated": false,
+    "bytes": 103256,
+    "sha256": "f7bf9f02f5260f6ee72707c297331ca66427bb13b8f52fa85e8ced378c109ada",
+    "categories": [
+      "Abstract"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/sound-waves-dots_huntastikus.png"
+  },
+  {
+    "id": "139e66c8ac05",
+    "title": "Sound waves mesh",
+    "author": "motodog",
+    "animated": false,
+    "bytes": 154617,
+    "sha256": "6f335735c8eacac36fce98ec5a7a3545562166cb8102850bbb29d31e2cc8b232",
+    "categories": [
+      "Abstract"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/sound-waves-mesh_motodog.png"
+  },
+  {
+    "id": "cff644286a04",
+    "title": "South Park",
+    "author": "Moose_Yooper",
+    "animated": false,
+    "bytes": 83417,
+    "sha256": "777a18ee35702a79b1c873c7dc44afea37a2e52ca12a6006a10dc23de294df79",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/south-park_moose-yooper.png"
+  },
+  {
+    "id": "55f94cacb1f8",
+    "title": "Space 1999 Eagle dark",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 157967,
+    "sha256": "e4abb2e53abe2c3f829d1dd402d39f3adbd99452815ee70606258eaf55cc03b6",
+    "categories": [
+      "Space"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/space-1999-eagle-dark_joseph.png"
+  },
+  {
+    "id": "891e95ccbc86",
+    "title": "Space 1999 Eagle",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 186894,
+    "sha256": "8c6e91efa2f08f18fa5e32b56f9db380e7714d5e80357fedd9a77ca65cb621dc",
+    "categories": [
+      "Space"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/space-1999-eagle_joseph.png"
+  },
+  {
+    "id": "fae21a474fef",
+    "title": "Space 1999 moonbase",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 146110,
+    "sha256": "cf26ab6e87a903bf4aa2b3d72f8f5eb0da885769ffb86ff22a307e3f1b4e2648",
+    "categories": [
+      "Space"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/space-1999-moonbase_joseph.png"
+  },
+  {
+    "id": "cb12e74c3b83",
+    "title": "Space moon",
+    "author": "Jimmy90",
+    "animated": false,
+    "bytes": 131048,
+    "sha256": "b3be53e6799af60512762575df31ed36ff1472f695a63fa5575308b21bce4ba1",
+    "categories": [
+      "Space"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/space-moon_jimmy90.png"
+  },
+  {
+    "id": "e8a483286549",
+    "title": "Space nebula sunrise",
+    "author": "truetype",
+    "animated": false,
+    "bytes": 177339,
+    "sha256": "93907ff4d13710b05603f8a6cd2e4c24ac34a42afb4f62509f965920a935816c",
+    "categories": [
+      "Space",
+      "Nature"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/space-nebula-sunrise_truetype.png"
+  },
+  {
+    "id": "62f2877641fb",
+    "title": "Star Trek Enterprise A",
+    "author": "joenuno1",
+    "animated": false,
+    "bytes": 21662,
+    "sha256": "8926549f0f542ccbbbf6b26d7afeeff2198d789e6763ccf27146ed626149a422",
+    "categories": [
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/star-trek-enterprise-a_joenuno1.png"
+  },
+  {
+    "id": "708085194b89",
+    "title": "Star Wars collage",
+    "author": "LmanTs",
+    "animated": false,
+    "bytes": 299108,
+    "sha256": "899a1e7eb431b75fb2bf11d6b1cd95d6b2a17009f315a2b97fd618436f1157f0",
+    "categories": [
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/star-wars-collage_lmants.png"
+  },
+  {
+    "id": "24a819c4603e",
+    "title": "Star Wars X-wing",
+    "author": "joenuno1",
+    "animated": false,
+    "bytes": 32298,
+    "sha256": "067a23ec042115b912a8b43f378c0d36c8e9c14e91258b14e82f512881da21a0",
+    "categories": [
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/star-wars-x-wing_joenuno1.png"
+  },
+  {
+    "id": "1fd7dd250d36",
+    "title": "Starfield galaxy",
+    "author": "emb531",
+    "animated": false,
+    "bytes": 304732,
+    "sha256": "f54bba1792700819537a755d24293b98f6e891a3fcf725b281aa69f85d0e22da",
+    "categories": [
+      "Space"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/starfield-galaxy_emb531.png"
+  },
+  {
+    "id": "f7f53ed852ab",
+    "title": "Starfleet LCARS",
+    "author": "dstanley",
+    "animated": false,
+    "bytes": 117634,
+    "sha256": "4fb0a83059981e565711613b7522ab9d713d13b3a496da2f272a6ab485b17e84",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/starfleet-lcars_dstanley.png"
+  },
+  {
+    "id": "71614787fcad",
+    "title": "Stark Industries",
+    "author": "Nomar1245",
+    "animated": false,
+    "bytes": 153094,
+    "sha256": "f0e441577cb2bfab54b3d902fe6d286d616b8a5cb4697a34c62c348a58f03ea5",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/stark-industries_nomar1245.png"
+  },
+  {
+    "id": "8632d87bfdd4",
+    "title": "Steampunk Unraid",
+    "author": "gsd2012",
+    "animated": false,
+    "bytes": 147692,
+    "sha256": "cfe5ff087996c82a5bd31f4ce872409c46f56fea2ba1fbd5db6f6e367542ee7f",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/steampunk-unraid_gsd2012.png"
+  },
+  {
+    "id": "29e2e942c85f",
+    "title": "Stream and grasses",
+    "author": "Hoopster",
+    "animated": false,
+    "bytes": 426622,
+    "sha256": "b2320d8b6dff9e2441ce434fb4827877a919e7f1dfebf4bb2b26d4bbaca95f47",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/stream-and-grasses_hoopster.png"
+  },
+  {
+    "id": "ee4c08a3ee71",
+    "title": "Sunset treeline",
+    "author": "Hoopster",
+    "animated": false,
+    "bytes": 314193,
+    "sha256": "0c226122fd16a4af4424168482e9cc1f80d59de0f25a8955ea774b3ed19a6ce3",
+    "categories": [
+      "Nature"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/sunset-treeline_hoopster.png"
+  },
+  {
+    "id": "c94e33f90c00",
+    "title": "Superman logo",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 107327,
+    "sha256": "c058ddc2ce37210351524e1769224623de6b648ec7273a6a483159aa368ffaa0",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/superman-logo_joseph.png"
+  },
+  {
+    "id": "3e30e280461a",
+    "title": "Supermicro chassis",
+    "author": "my.name.jeff",
+    "animated": false,
+    "bytes": 30484,
+    "sha256": "11df5e6781e45ab86fa34fe6520b71a3eca16be48adc44304157d9c14eb54098",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/supermicro-chassis_my-name-jeff.png"
+  },
+  {
+    "id": "171d8a681dcb",
+    "title": "Sykorp home server",
+    "author": "PSYCHOPATHiO",
+    "animated": false,
+    "bytes": 202776,
+    "sha256": "e0eaa25730d124ad63ae917646f6097db33ad38de5189814985a0f1d9120e820",
+    "categories": [
+      "Technology"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/sykorp-home-server_psychopathio.png"
+  },
+  {
+    "id": "5b81816305cf",
+    "title": "TARDIS",
+    "author": "Cromz522",
+    "animated": false,
+    "bytes": 111642,
+    "sha256": "42bb49ac50bcc73ba9cda11b16c79afa15139c15c8f58c72a2d9bf1bdde432f7",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/tardis_cromz522.png"
+  },
+  {
+    "id": "95b5c9038e4a",
+    "title": "Teal moon red glow",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 169021,
+    "sha256": "4c787a9ec89d619779c01e536a744ab53c0c0e1ec5b0dfe981849dd091125942",
+    "categories": [
+      "Space"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/teal-moon-red-glow_olivilo.png"
+  },
+  {
+    "id": "0109bc7850cf",
+    "title": "Teal mountains orange sun",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 169484,
+    "sha256": "0effd9fe9fd68c521bb7a1d56fbb6833449d5071dd98cd238dca9172319c6af9",
+    "categories": [
+      "Nature"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/teal-mountains-orange-sun_olivilo.png"
+  },
+  {
+    "id": "7162239fa625",
+    "title": "The Borg",
+    "author": "Ferret",
+    "animated": false,
+    "bytes": 115795,
+    "sha256": "57fab8a5022e2d0065a4fc1d2762c162098542aa325540a401dfb2d802032a64",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/the-borg_ferret.png"
+  },
+  {
+    "id": "20c7ec4bd97d",
+    "title": "The Cooking Lab",
+    "author": "SwedishCoder",
+    "animated": false,
+    "bytes": 194399,
+    "sha256": "59adf24ff52ebfb9d61f3119d46d1e5221dfcb8630b20b5f0c1d376d6c1b95d4",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/the-cooking-lab_swedishcoder.png"
+  },
+  {
+    "id": "12cb1e69ffd9",
+    "title": "The Trash Bin",
+    "author": "Harro",
+    "animated": false,
+    "bytes": 19323,
+    "sha256": "a91fb95d27ebe06a5f9b67adacd4ebb6da241e03338ac0b15d3c7bf53f5a8d43",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/the-trash-bin_harro.png"
+  },
+  {
+    "id": "465c1d028113",
+    "title": "ThunderCats server logo",
+    "author": "Melocco",
+    "animated": false,
+    "bytes": 25827,
+    "sha256": "5f7f63bf4391db47292407dc24fcf01f08eca9e25ad24938369b608caa02a226",
+    "categories": [
+      "Technology"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/thundercats-server-logo_melocco.png"
+  },
+  {
+    "id": "7cf144cf4fee",
+    "title": "Tron light cycle gold",
+    "author": "kdoubt",
+    "animated": false,
+    "bytes": 67170,
+    "sha256": "357cb1655e673df9bd2310ab3ca412da6086058a4756edf1d6f5af985d4c2250",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/tron-light-cycle-gold_kdoubt.png"
+  },
+  {
+    "id": "8c0218251bde",
+    "title": "Tron light cycles",
+    "author": "kjames2001",
+    "animated": false,
+    "bytes": 121489,
+    "sha256": "678715e48348fdc1b9a9a7c764db7001a17670ea3514f631b4f6454c45e0f18f",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/tron-light-cycles_kjames2001.png"
+  },
+  {
+    "id": "822605ba1940",
+    "title": "Unraid text pattern",
+    "author": "vitaprimo",
+    "animated": false,
+    "bytes": 234770,
+    "sha256": "e4e984055f13c28587f8d3008a206fa63de669ddade46719df51a3e4d124f5ce",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/unraid-text-pattern_vitaprimo.png"
+  },
+  {
+    "id": "f2246fec22b4",
+    "title": "Valhalla",
+    "author": "riveracm0",
+    "animated": false,
+    "bytes": 53293,
+    "sha256": "ca62a9e87c313d50c4ce067fcb349593868173c4a17f106b38c06a87379a6fc2",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/valhalla_riveracm0.png"
+  },
+  {
+    "id": "65a8872722bb",
+    "title": "Vault Intel Xeon",
+    "author": "sentein",
+    "animated": false,
+    "bytes": 118180,
+    "sha256": "378d735079ab3294eba22cee0737770d9753d6a1e5d96d69387b5a5789fe40f9",
+    "categories": [
+      "Technology"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/vault-intel-xeon_sentein.png"
+  },
+  {
+    "id": "fa7bde97db4e",
+    "title": "Water droplets on glass",
+    "author": "DC_Interstellar",
+    "animated": false,
+    "bytes": 161689,
+    "sha256": "52b872b5c39b5e48f06b31f60f82e97d74408fedb2be0cc649e20f2fdc73c3d4",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/water-droplets-on-glass_dc-interstellar.png"
+  },
+  {
+    "id": "ee218fd0860b",
+    "title": "White and cyan architecture",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 132581,
+    "sha256": "00e29fef4f661f9f67f18f7bcb4b070b1c74bb303beb739a425166ce06fc3f53",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/white-and-cyan-architecture_olivilo.png"
+  },
+  {
+    "id": "88d3a67036d9",
+    "title": "White ceiling panels",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 170623,
+    "sha256": "8208f0b5f7d85ca0bfb8ae813939457f5874de70e12b044eca55d063e7fc8d16",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/white-ceiling-panels_olivilo.png"
+  },
+  {
+    "id": "69c5c76c8e51",
+    "title": "White hallway black stripes",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 157744,
+    "sha256": "e5e629447b9d678131176526a8efd70fd681169f33d87c863c77dcb2303aab3a",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/white-hallway-black-stripes_olivilo.png"
+  },
+  {
+    "id": "37a0f0fb2536",
+    "title": "White platform dark room",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 144237,
+    "sha256": "0bb65c97e1ab628d4431735320332ed17a8a3c635537ad8e4e3ba5f53961e31c",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/white-platform-dark-room_olivilo.png"
+  },
+  {
+    "id": "890295800227",
+    "title": "White room black panel",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 144090,
+    "sha256": "064a78b0c7aae5e564a7c815990aa3c896503f68267069eb8629d89c758e8e71",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/white-room-black-panel_olivilo.png"
+  },
+  {
+    "id": "b9332ca55089",
+    "title": "White sci-fi interior",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 164702,
+    "sha256": "6ae34b19fd6ae4c34330b6e2b647e74790a5c73ed9d519a69f1398c8bda2b8d5",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/white-sci-fi-interior_olivilo.png"
+  },
+  {
+    "id": "b7a6dc63ac11",
+    "title": "White ship pink neon",
+    "author": "Olivilo",
+    "animated": false,
+    "bytes": 163226,
+    "sha256": "b3a5285a2eb8c0cbaf90085e982620cba5e47f4d088e06ccd922d8bfcc8a9e5c",
+    "categories": [
+      "Abstract"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/white-ship-pink-neon_olivilo.png"
+  },
+  {
+    "id": "6dd60aab7147",
+    "title": "Winter sunrise",
+    "author": "Jimmy90",
+    "animated": false,
+    "bytes": 295517,
+    "sha256": "20ee06f8dc8d220e6965c7e6151078d673ff512925fad8150d8315497cf101f8",
+    "categories": [
+      "Nature",
+      "Seasonal"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/winter-sunrise_jimmy90.png"
+  },
+  {
+    "id": "80c0e5fa9674",
+    "title": "Winter valley",
+    "author": "Jimmy90",
+    "animated": false,
+    "bytes": 284574,
+    "sha256": "073f598bbc6cb5b40dbda7ba0d71157bdf0d0cb93f5f2a4653cbc91117592872",
+    "categories": [
+      "Seasonal"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/winter-valley_jimmy90.png"
+  },
+  {
+    "id": "3b1c15a0193d",
+    "title": "WOPR left",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 186594,
+    "sha256": "c5033d29673719b465dc29e6704c349c0e1885a09e3df10741ee88adde8d0755",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/wopr-left_joseph.png"
+  },
+  {
+    "id": "874e20c671fb",
+    "title": "WOPR right",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 187205,
+    "sha256": "7b67580e5347e936919926a33350f34017dd6dcb747fd7fd623e3fcb5c01c05e",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/wopr-right_joseph.png"
+  },
+  {
+    "id": "b941a0eb40cd",
+    "title": "X-wing in fog",
+    "author": "crabsticks",
+    "animated": false,
+    "bytes": 67499,
+    "sha256": "bbc2be3b2bc81f39b7d2cc360f03bd1029586a62c5b2a90f50d4859c3fd1e1cc",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/x-wing-in-fog_crabsticks.png"
+  },
+  {
+    "id": "a9175a4a1436",
+    "title": "Xeon die",
+    "author": "dirtyofries",
+    "animated": false,
+    "bytes": 285034,
+    "sha256": "93f9c69d3b3265c5bdb39ad8cca27c31e86ae02e9105a5ff5339881369b8b017",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/xeon-die_dirtyofries.png"
+  },
+  {
+    "id": "5db5a54d6e6b",
+    "title": "Yankee Stadium",
+    "author": "drugdoctor",
+    "animated": false,
+    "bytes": 270622,
+    "sha256": "a6e99a022fc9f518fbe4352f1176103aef19d84732244ecfd1e17173a9a84655",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/yankee-stadium_drugdoctor.png"
+  },
+  {
+    "id": "18865eb1c81d",
+    "title": "Yosemite valley",
+    "author": "gulo",
+    "animated": false,
+    "bytes": 269089,
+    "sha256": "7b913b7f26fc98a94985d909409c80ceb715654c40439f94692d4bdec8fcc63b",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/yosemite-valley_gulo.png"
+  },
+  {
+    "id": "68b99e5b52f4",
+    "title": "Zeus lightning",
+    "author": "Joseph",
+    "animated": false,
+    "bytes": 260967,
+    "sha256": "4493d2ddaaafe25c28084fb2b8df2de86fa35ff57aecd29ffb9d956c04bdb86d",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/zeus-lightning_joseph.png"
+  },
+  {
+    "id": "1510a9da63a1",
+    "title": "AT-AT walker",
+    "author": "SpaceInvaderOne",
+    "animated": true,
+    "bytes": 554257,
+    "sha256": "70199f7abb2c4d47385caa795df52b2de8a9b5a176e9d089885110677d99a2df",
+    "categories": [
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/animated/at-at-walker_spaceinvaderone.png"
+  },
+  {
+    "id": "b57682fb0b06",
+    "title": "Blade Runner city",
+    "author": "SpaceInvaderOne",
+    "animated": true,
+    "bytes": 803784,
+    "sha256": "8bcf564f8d4b8e93caeedac6d3a68cf32d21de624351d11e6ea625c80ba481fd",
+    "categories": [
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/animated/blade-runner-city_spaceinvaderone.png"
+  },
+  {
+    "id": "cc0b663a289e",
+    "title": "Christmas snowflakes",
+    "author": "KECreations",
+    "animated": true,
+    "bytes": 99785,
+    "sha256": "8eba2fa7ebc7d0082db0a4d8adb4b2966dea5106eb0b5f0bfd4c381296407820",
+    "categories": [
+      "Seasonal"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/animated/christmas-snowflakes_kecreations.png"
+  },
+  {
+    "id": "f65fc058b0ea",
+    "title": "Digital Icarus",
+    "author": "pyrater",
+    "animated": true,
+    "bytes": 1336361,
+    "sha256": "2be574b5d81222886754f7946ddeb294df0b1178b559b6418ed9faf9749b767f",
+    "categories": [
+      "Other"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/animated/digital-icarus_pyrater.png"
+  },
+  {
+    "id": "599c4711070a",
+    "title": "HAL 9000 Pac-Man",
+    "author": "SpaceInvaderOne",
+    "animated": true,
+    "bytes": 708248,
+    "sha256": "59420b1d8e985ff898740b22de29959177f6fb0dcb1e2c3ebe1a91dc1a610394",
+    "categories": [
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/animated/hal-9000-pac-man_spaceinvaderone.png"
+  },
+  {
+    "id": "be8aab83ad2d",
+    "title": "Halloween pumpkin and spider",
+    "author": "KECreations",
+    "animated": true,
+    "bytes": 361865,
+    "sha256": "a63756f595e7a46e50b59e2cd59c8c0786f2439dcd42cc15c3a7a1c1062c558f",
+    "categories": [
+      "Seasonal"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/animated/halloween-pumpkin-and-spider_kecreations.png"
+  },
+  {
+    "id": "00e942d2ad99",
+    "title": "Matrix code rain",
+    "author": "dopeytree",
+    "animated": true,
+    "bytes": 460852,
+    "sha256": "83346317b339777c62c0c07286e2a20cd1b3889b3e8fd5021174093e411e3f0a",
+    "categories": [
+      "Sci-fi",
+      "Technology"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/animated/matrix-code-rain_dopeytree.png"
+  },
+  {
+    "id": "307371efb30a",
+    "title": "R2-D2",
+    "author": "SpaceInvaderOne",
+    "animated": true,
+    "bytes": 90731,
+    "sha256": "9d7c88898401b0cbb6cf9e25593e4fe04e260462888cccd1569ce2da1c86659a",
+    "categories": [
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/animated/r2-d2_spaceinvaderone.png"
+  },
+  {
+    "id": "a568ec1f224d",
+    "title": "Rick and Morty lightning",
+    "author": "Mister",
+    "animated": true,
+    "bytes": 375366,
+    "sha256": "031f2161eeca5cb331ab26e8880e4d80c21389a6d7f6a34018e2de71fe65da45",
+    "categories": [
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/animated/rick-and-morty-lightning_mister.png"
+  },
+  {
+    "id": "6dc8bd5328a6",
+    "title": "Rick and Morty on the moon",
+    "author": "Mister",
+    "animated": true,
+    "bytes": 376160,
+    "sha256": "5f349e5dbfa53b8d6c51828976ba35845c4788a73fce7c148ffdf068cbd732ac",
+    "categories": [
+      "Space",
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/animated/rick-and-morty-on-the-moon_mister.png"
+  },
+  {
+    "id": "43b4e1d73f77",
+    "title": "Rick and Morty portal",
+    "author": "Mister",
+    "animated": true,
+    "bytes": 429638,
+    "sha256": "8cf7d2ff0985d594b7d471f07fc2a6edc683b9ec993461615521ec4fe203f621",
+    "categories": [
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/animated/rick-and-morty-portal_mister.png"
+  },
+  {
+    "id": "ac60837439ac",
+    "title": "Ryzen logo",
+    "author": "KECreations",
+    "animated": true,
+    "bytes": 697203,
+    "sha256": "3e584f020e52a67e1e9c80658d1f889416bf92dacfcbe90c27245975411c137d",
+    "categories": [
+      "Technology"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/animated/ryzen-logo_kecreations.png"
+  },
+  {
+    "id": "3c671947d818",
+    "title": "The Terminator title",
+    "author": "SpaceInvaderOne",
+    "animated": true,
+    "bytes": 1156974,
+    "sha256": "b8d32ea066a54f49a8736cc3685c5c4da3b003a087d1647b0644f719d9b24c6f",
+    "categories": [
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/animated/the-terminator-title_spaceinvaderone.png"
+  },
+  {
+    "id": "2cf07a9318ec",
+    "title": "Andromeda Ascendant",
+    "author": "SpaceInvaderOne",
+    "animated": false,
+    "bytes": 260514,
+    "sha256": "f4f1b5f9c215180b61bb4be3fcafd3a81d027189f106f16100a99831517f249f",
+    "categories": [
+      "Space",
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/andromeda-ascendant_spaceinvaderone.png"
+  },
+  {
+    "id": "527cc8d50dcc",
+    "title": "Eureka Maru",
+    "author": "SpaceInvaderOne",
+    "animated": false,
+    "bytes": 293901,
+    "sha256": "54a9f70b1f4d4b6886f2976cbfdacabd399c93b556ab1adc4f0bccf5c347a7e9",
+    "categories": [
+      "Space",
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/eureka-maru_spaceinvaderone.png"
+  },
+  {
+    "id": "e45f0904bf00",
+    "title": "Firefly Serenity",
+    "author": "SpaceInvaderOne",
+    "animated": false,
+    "bytes": 161895,
+    "sha256": "d0078dd63e4edb85b8f750ab30aac38e75f18e49c63cdb4300cbedd0a4b9624d",
+    "categories": [
+      "Space",
+      "Sci-fi"
+    ],
+    "origin": "collection",
+    "download": "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main/banners/regular/firefly-serenity_spaceinvaderone.png"
+  }
+]
