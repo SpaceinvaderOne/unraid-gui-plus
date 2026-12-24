@@ -28,12 +28,15 @@ function gp_usage_policy_read(string $path): ?string {
     throw new RuntimeException('Couldn’t read the share calculation settings.');
   return $data;
 }
-function gp_usage_policy(): array {
+// Accept files from older and newer versions. A damaged file means nothing is
+// scheduled, and the settings page can replace it.
+function gp_usage_policy(?bool &$damaged=null): array {
+  $damaged=false;
   $raw=gp_usage_policy_read(gp_usage_policy_file());
   if($raw===null)return GP_USAGE_DEFAULTS;
   $p=json_decode($raw,true,8);
-  if(is_array($p))try{return gp_usage_validate_policy($p);}catch(InvalidArgumentException $e){}
-  throw new RuntimeException('The saved share calculation settings are invalid. Check your backup.');
+  if(is_array($p))try{return gp_usage_validate_policy(array_replace(GP_USAGE_DEFAULTS,array_intersect_key($p,GP_USAGE_DEFAULTS)));}catch(InvalidArgumentException $e){}
+  $damaged=true;return GP_USAGE_DEFAULTS;
 }
 function gp_usage_policy_lock(){
   gp_private_dir(gp_control_dir());
@@ -146,10 +149,10 @@ function gp_usage_cron_remove(): void {
 }
 function gp_usage_policy_apply(array $data,string $revision): array {
   $policy=gp_usage_validate_policy($data);
-  $lock=gp_usage_policy_lock();$before=gp_usage_policy_state(gp_usage_policy());
+  $lock=gp_usage_policy_lock();$before=gp_usage_policy_state(gp_usage_policy($damaged));
   if(!hash_equals($before['revision'],$revision))throw new RuntimeException('The schedule changed in another window. Reload it before applying your changes.',409);
   $file=gp_usage_policy_file();$saved=gp_usage_policy_read($file);
-  if($before['policy']!==$policy)gp_usage_policy_write($file,json_encode($policy,JSON_THROW_ON_ERROR)."\n");
+  if($damaged||$before['policy']!==$policy)gp_usage_policy_write($file,json_encode($policy,JSON_THROW_ON_ERROR)."\n");
   try{gp_usage_cron_reconcile(gp_master_enabled()?gp_usage_cron_lines($policy):[]);}
   catch(Throwable $e){gp_usage_policy_write($file,$saved);throw $e;}
   return gp_usage_policy_state($policy);

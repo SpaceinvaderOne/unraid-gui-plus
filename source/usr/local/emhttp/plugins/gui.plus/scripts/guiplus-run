@@ -61,7 +61,7 @@ $work = cts_paths()['work'];
 if (!is_dir($work)) @mkdir($work, 0700, true);
 if(PHP_SAPI!=='cli'||empty($tab['show'])||!gp_master_enabled()){out("Command unavailable.\n");finish(2);}
 try{gp_command_ticket($tab,$args[1]??'');}catch(Throwable $e){out("Launch expired or changed. Reload the page.\n");finish(2);}
-$guard=@fopen($work.'/command-'.$tabId.'.lock','c');
+$guard=@fopen($work.'/command-'.$tabId.'.lock','ce');
 if(!$guard||!flock($guard,LOCK_EX|LOCK_NB)){out("This command is already running.\n");finish(2);}
 $script=$work.'/run-'.$tabId.'-'.bin2hex(random_bytes(12)).'.sh';
 register_shutdown_function(static function()use($script){@unlink($script);});

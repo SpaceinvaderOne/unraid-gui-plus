@@ -48,7 +48,7 @@ function gb_fetch(string $url,int $limit): string {
   $host=parse_url($url,PHP_URL_HOST);
   if(!in_array($host,['api.github.com','raw.githubusercontent.com'],true)||parse_url($url,PHP_URL_SCHEME)!=='https')throw new InvalidArgumentException('Only public GitHub collections are supported.');
   $c=curl_init($url);$data='';
-  curl_setopt_array($c,[CURLOPT_RETURNTRANSFER=>false,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT=>8,CURLOPT_TIMEOUT=>45,CURLOPT_PROTOCOLS=>CURLPROTO_HTTPS,CURLOPT_USERAGENT=>'GUI-Plus-Banners',CURLOPT_PROXY=>'',CURLOPT_WRITEFUNCTION=>function($ch,$chunk)use(&$data,$limit){if(strlen($data)+strlen($chunk)>$limit)return 0;$data.=$chunk;return strlen($chunk);}]);
+  curl_setopt_array($c,[CURLOPT_RETURNTRANSFER=>false,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT=>8,CURLOPT_TIMEOUT=>45,CURLOPT_PROTOCOLS=>CURLPROTO_HTTPS,CURLOPT_USERAGENT=>'GUI-Plus-Banners',CURLOPT_WRITEFUNCTION=>function($ch,$chunk)use(&$data,$limit){if(strlen($data)+strlen($chunk)>$limit)return 0;$data.=$chunk;return strlen($chunk);}]);
   $ok=curl_exec($c);$code=(int)curl_getinfo($c,CURLINFO_RESPONSE_CODE);
   if($ok===false||$code!==200)throw new RuntimeException('GitHub download failed. The previous collection is unchanged.');return $data;
 }
@@ -86,7 +86,8 @@ function gb_items(): array {
   $library=gb_read('library');$catalogue=gb_catalogue();$records=[];
   foreach($catalogue as $b)if(gb_id($b['id']??null))$records[$b['id']]=$b;
   foreach($library as $id=>$b){
-    if(!gb_id($id))continue;
+    // PHP turns an all-digit array key into an integer.
+    $id=(string)$id;if(!gb_id($id)||!is_array($b))continue;
     // Keep the installed revision addressable by its existing ID until the
     // user explicitly removes it. A new catalogue cannot replace it silently.
     $current=$records[$id]??null;
@@ -97,6 +98,7 @@ function gb_items(): array {
   }
   $out=[];
   foreach($records as $id=>$b){
+    $id=(string)$id;
     $local=is_file(gb_root().'/images/'.$id.'/banner.png');
     $b['checked']=($b['checked']??false)===true;
     $b['cached']=$local;$b['origin']=$b['origin']??'collection';unset($b['download']);
@@ -120,7 +122,7 @@ function gb_library_settings(array $patch): void {
   gb_save_settings($patch);
 }
 function gb_save_settings(array $in): void {
-  $s=gb_settings();$ids=array_column(gb_items(),'id');
+  $s=gb_settings();$ids=array_column(gb_items(),'id');$before=array_merge([$s['selected']],$s['favourites']);
   foreach(['enabled','shuffle','reducedMotion'] as $k)if(array_key_exists($k,$in))$s[$k]=!empty($in[$k]);
   if(isset($in['header'])&&is_array($in['header'])){
     $h=$in['header'];$s['header']=['branding'=>in_array($h['branding']??'', ['standard','compact','hidden'],true)?$h['branding']:'standard',
@@ -144,7 +146,13 @@ function gb_save_settings(array $in): void {
   }
   if(isset($in['rotation']))$s['rotation']=in_array($in['rotation'],['off','click','page','timed'],true)?$in['rotation']:'off';
   if(isset($in['interval']))$s['interval']=max(30,min(86400,(int)$in['interval']));
-  foreach(array_unique(array_merge([$s['selected']],$s['favourites'])) as $id)if($id&&!is_file(gb_root().'/images/'.$id.'/banner.png'))throw new RuntimeException('Download selected and favourite banners before saving.');
+  // A saved choice whose image has gone must not block unrelated settings.
+  foreach(array_unique(array_merge([$s['selected']],$s['favourites'])) as $id){
+    if($id===''||is_file(gb_root().'/images/'.$id.'/banner.png'))continue;
+    if(!in_array($id,$before,true))throw new RuntimeException('Download selected and favourite banners before saving.');
+    if($s['selected']===$id)$s['selected']='';
+    $s['favourites']=array_values(array_diff($s['favourites'],[$id]));
+  }
   if(count($s['favourites'])<2)$s['rotation']='off';
   gb_write('settings',$s);
 }

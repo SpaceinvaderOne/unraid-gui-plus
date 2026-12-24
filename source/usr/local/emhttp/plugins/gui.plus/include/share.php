@@ -77,13 +77,14 @@ function cts_import(array $cfg, array $in, string $mode): array {
   $hasBar = isset($in['bar']);
   [$in, $errors] = cts_validate($in);
   if (isset($errors[0]) && strpos($errors[0], 'newer version') !== false) return [$cfg, $errors];
-  // Only an identical, locally visible command can retain menu access.
-  // New commands and changes to any command field need local review.
+  // Only a command that is otherwise identical keeps its local visibility.
+  // New commands and changes to any command field need local review. Direct
+  // sync always sends commands hidden, so compare without that field.
   $local = array_column($cfg['tabs'], null, 'id');
   foreach ($in['tabs'] as $i => $tab) {
     $existing=$local[$tab['id']]??null;
     $in['tabs'][$i]['show']=$tab['type']==='command'
-      ? $tab['show'] && $existing===$tab
+      ? $existing!==null && $existing['show'] && array_replace($existing,['show'=>false])===array_replace($tab,['show'=>false])
       : ($existing['show']??$tab['show']);
   }
   // A file without a bar layout leaves this server's layout alone, in either

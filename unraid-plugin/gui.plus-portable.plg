@@ -154,9 +154,9 @@ echo ""
     removal gate     /run/gui.plus/removing            retained until reinstall
     share usage job  stopped before removal; system share measurements retained
     working files    /tmp/&name;                             deleted
-    a running command started from a tab                     left to finish; its
-                                                             staged script is in
-                                                             /tmp/&name; and goes
+    a running command started from a tab                     removal waits 15 seconds,
+                                                             then stops and asks you
+                                                             to retry when it ends
 
   Only the active plugin cron fragment is registered. Removal clears it.
 -->
@@ -215,7 +215,9 @@ if ! removepkg &name;; then
   if [ -f "$accounting" ]; then /usr/bin/php "$accounting" install || echo "Check the share schedule."; fi
   fail "Package removal failed. Saved settings have not been deleted."
 fi
-rm -f -- "$control/accounting-install"
+# Only the array start event clears the stop flag. Leaving it behind would
+# block calculations after a reinstall on a running array.
+rm -f -- "$control/accounting-install" "$control/accounting-stop"
 trap - EXIT
 rm -rf -- /usr/local/emhttp/plugins/&name;.tabs /usr/local/emhttp/plugins/&name;.tabs.new /usr/local/emhttp/plugins/&name;.tabs.old || fail "Could not remove generated menu pages."
 rm -rf -- /tmp/&name; || fail "Could not clear temporary files."

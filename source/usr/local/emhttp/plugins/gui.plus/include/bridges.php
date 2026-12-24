@@ -84,22 +84,24 @@ function gp_bridge_compare(array $templates,array $networks,array $containers,in
       if($network===''||strtolower($network)==='none')continue;
       $main=$network===$primary;$exists=isset($networks[$network]);
       $wg=gp_wg_name($network);
+      // An incomplete check must not flag a container that is attached correctly.
+      $unverified=($conflicts[$network]??'')===GP_BRIDGE_UNKNOWN;$clash=!$unverified&&!empty($conflicts[$network]);
       if(!$wg&&gp_bridge_reason($network)!=='')continue;
       if(!empty($live['compose'])||!empty($networks[$network]['compose']))continue;
       if($exists&&($networks[$network]['driver']??'bridge')!=='bridge')continue;
       $mismatch=$live&&$main&&$live['mode']==='none';
       $extraMissing=$live&&!$main&&!in_array($network,$live['attached'],true);
       $stale=$exists&&$live&&gp_bridge_stale($live['ids'][$network]??'',$networks[$network]['id']??'');
-      if(empty($conflicts[$network])&&!$mismatch&&!$extraMissing&&!$stale&&($exists||in_array(strtolower($network),['bridge','host','default'],true)||str_starts_with($network,'container:')))continue;
+      if(!$clash&&!$mismatch&&!$extraMissing&&!$stale&&($exists||in_array(strtolower($network),['bridge','host','default'],true)||str_starts_with($network,'container:')))continue;
       $reason='';
       if($counts[$name]>1)$reason='Multiple templates use this container name. Review them manually.';
       elseif($t['override'])$reason='Extra parameters control networking. Review the template manually.';
       elseif($t['fixed']&&$main)$reason='Static address configured. Restore the correct subnet manually.';
       elseif($main&&$live&&!in_array($live['mode'],['none',$network],true))$reason='Container has another network configuration. Review it manually.';
 
-      if(!isset($groups[$network]))$groups[$network]=['name'=>$network,'conflict'=>$conflicts[$network]??'','exists'=>$exists,'wireguard'=>$wg,'reason'=>'','references'=>[]];
+      if(!isset($groups[$network]))$groups[$network]=['name'=>$network,'conflict'=>$conflicts[$network]??'','unverified'=>$unverified,'exists'=>$exists,'wireguard'=>$wg,'reason'=>'','references'=>[]];
       if($reason!=='')$groups[$network]['reason']=$reason;
-      $groups[$network]['references'][]=['name'=>$name,'role'=>$main?'Primary':'Additional','stopId'=>($main&&$mismatch&&$reason===''&&!empty($live['running']))?($live['stopId']??''):'','installed'=>$live!==null,'running'=>!empty($live['running']),'current'=>$live['mode']??'Not installed','stale'=>$stale,'warn'=>$live&&(!empty($conflicts[$network])||!$exists||$mismatch||$extraMissing||$stale),'editable'=>$live&&!$live['compose']&&$counts[$name]===1];
+      $groups[$network]['references'][]=['name'=>$name,'role'=>$main?'Primary':'Additional','stopId'=>($main&&$mismatch&&$reason===''&&!empty($live['running']))?($live['stopId']??''):'','installed'=>$live!==null,'running'=>!empty($live['running']),'current'=>$live['mode']??'Not installed','stale'=>$stale,'warn'=>$live&&($clash||!$exists||$mismatch||$extraMissing||$stale),'editable'=>$live&&!$live['compose']&&$counts[$name]===1];
     }
   }
   return ['checked'=>count($templates),'skipped'=>$skipped,'groups'=>array_values($groups)];
@@ -143,6 +145,9 @@ function gp_bridge_scan(): array {
     }
   }
   $result=gp_bridge_compare($templates,$networks,$containers,$skipped,$conflicts);
+  // Attached containers are not flagged for an incomplete check. List the names
+  // so a recovery never reports an unchecked network as working.
+  $result['unverified']=array_map('strval',array_keys($conflicts,GP_BRIDGE_UNKNOWN,true));
   foreach($result['groups'] as &$group){
     if(!$group['wireguard'])continue;
     $group['vpnStatus']=gp_wg_status($group['name'],$group['exists']);

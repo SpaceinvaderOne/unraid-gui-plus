@@ -242,7 +242,7 @@
       message:force?'This cuts power to the VM. Unsaved work will be lost.':'Request a clean shutdown.'});
   }
   function trayStop(menu, row, act) {
-    var name = row.data('name'), key = row.data('key');
+    var name = row.attr('data-name'), key = row.data('key');
     if (!key || typeof createTask !== 'function') { quickAct(openMenu ? openMenu.box : $(), menu, row, act); return; }
     closeQuick();
     var title = (act === 'kill' ? 'Force stop ' : 'Stop ') + name;
@@ -250,7 +250,7 @@
   }
 
   function quickAct(box, menu, row, act) {
-    var name = row.data('name'), links = row.find('.cts-quick-acts a').addClass('cts-busy');
+    var name = row.attr('data-name'), links = row.find('.cts-quick-acts a').addClass('cts-busy');
     row.find('.cts-quick-state').attr('class', 'cts-quick-state').html('<i class="fa fa-circle-o-notch fa-spin" style="font-size:9px"></i>');
     post({action: 'quickact', menu: menu, name: name, act: act}).done(function (r) {
       var it = {name: name, state: r.state || 'stopped'};
@@ -262,7 +262,7 @@
             e.preventDefault();
             confirmStop(name,'kill').then(ok=>{
               if(!ok)return;
-              msg.hide();trayStop(menu,box.find('.cts-quick-row').filter(function(){return $(this).data('name')===name;}),'kill');
+              msg.hide();trayStop(menu,box.find('.cts-quick-row').filter(function(){return $(this).attr('data-name')===name;}),'kill');
             });
           });
           msg.append(force);
@@ -301,7 +301,7 @@
     });
     box.on('click', '[data-act]', function (e) {
       e.preventDefault();
-      var a = $(this).data('act'), row = $(this).closest('.cts-quick-row'), name = row.data('name');
+      var a = $(this).data('act'), row = $(this).closest('.cts-quick-row'), name = row.attr('data-name');
       if (a==='stop'||a==='kill') {
         confirmStop(name,a).then(ok=>{if(ok)trayStop(menu,row,a);});
       } else quickAct(box, menu, row, a);

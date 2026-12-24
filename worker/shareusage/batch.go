@@ -13,6 +13,7 @@ type batchValue struct {
 	Space     int64  `json:"space"`
 	Snapshots int64  `json:"snapshots"`
 	GUID      string `json:"guid"`
+	Hidden    bool   `json:"hidden,omitempty"`
 }
 type batchResults map[string]batchValue
 
@@ -102,7 +103,7 @@ func batchTotals(raw []byte, table mounts, root string) (batchResults, error) {
 		if err != nil {
 			continue
 		}
-		out[key] = batchValue{Method: r.Method, Space: *r.Space, Snapshots: *r.Snapshots, GUID: r.GUID}
+		out[key] = batchValue{Method: r.Method, Space: *r.Space, Snapshots: *r.Snapshots, GUID: r.GUID, Hidden: r.Hidden}
 	}
 	return out, nil
 }

@@ -33,6 +33,12 @@ function gp_usage_preflight(string $token,string $epoch,array $roots,string $key
   $live=$all[$key]??null;
   if(!$live||!$live['mounted']||$live['generation']!==$roots[$key]['generation']||(!$wake&&!$live['awake'])||($persist&&!$live['persistent']))throw new RuntimeException('Storage has changed. Previous results retained.');
 }
+// Stop the job if it was cancelled. Return null if only this location changed.
+function gp_usage_live(string $token,string $epoch,array $roots,string $key): ?array {
+  if(gp_usage_cancelled($token)||gp_usage_epoch()!==$epoch)throw new RuntimeException('Calculation stopped. Previous results retained.');
+  $live=gp_usage_roots()[$key]??null;
+  return $live&&$live['mounted']&&$live['generation']===$roots[$key]['generation']?$live:null;
+}
 // A separate process group prevents a blocked pipe or a surviving ZFS child
 // from holding the lifecycle lock. Bound both streams and drain while running.
 function gp_usage_exec(array $args,string $token,string $epoch,int $timeout,string $input='',?callable $check=null,?callable $progress=null): array {
@@ -94,7 +100,7 @@ function gp_usage_validate_cache(array $cache,int $now): array {
       }
       if(!isset($record['space'])&&!isset($record['size']))throw new UnexpectedValueException();
       if(!empty($record['absent'])&&(($record['space']??null)!==0||($record['size']??null)!==0))throw new UnexpectedValueException();
-      foreach(['absent','stale','sizeStale','spaceStale','historical'] as $k)if(isset($record[$k])&&!is_bool($record[$k]))throw new UnexpectedValueException();
+      foreach(['absent','stale','sizeStale','spaceStale','historical','hidden'] as $k)if(isset($record[$k])&&!is_bool($record[$k]))throw new UnexpectedValueException();
       if(isset($record['snapshots'])&&(!is_int($record['snapshots'])||$record['snapshots']<0))throw new UnexpectedValueException();
       if(isset($record['guid'])&&(!is_string($record['guid'])||!preg_match('/^[0-9]{1,20}$/D',$record['guid'])))throw new UnexpectedValueException();
       if(array_key_exists('beforeMove',$record)){
@@ -103,7 +109,7 @@ function gp_usage_validate_cache(array $cache,int $now): array {
             count($base)!==2||!is_int($base['size']??null)||$base['size']<0||
             !is_int($base['sizeAt']??null)||$base['sizeAt']<=0||$base['sizeAt']>$now)))throw new UnexpectedValueException();
       }
-      $cache[$name][$root]=array_intersect_key($record,array_flip(['beforeMove','identity','method','absent','space','size','spaceAt','sizeAt','snapshots','guid','spaceStale','sizeStale','stale']));
+      $cache[$name][$root]=array_intersect_key($record,array_flip(['beforeMove','identity','method','absent','space','size','spaceAt','sizeAt','snapshots','guid','spaceStale','sizeStale','stale','hidden']));
     }
   }
   return $cache;

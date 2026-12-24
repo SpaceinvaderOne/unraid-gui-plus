@@ -84,12 +84,14 @@
   }
   function networkSummary(groups,found){
     const absent=groups.filter(g=>!g.exists&&!g.conflict).map(g=>g.name);
-    const conflicts=groups.filter(g=>g.conflict).map(g=>g.name);
+    const conflicts=groups.filter(g=>g.conflict&&!g.unverified).map(g=>g.name);
+    const unverified=groups.filter(g=>g.unverified).map(g=>g.name);
     const detached=groups.filter(g=>g.exists&&!g.conflict);
     const count=found.size===1?'1 container':found.size+' containers';
     const missing=absent.length===1?'1 Docker network is missing':absent.length+' Docker networks are missing';
     const text=absent.length?missing+' ('+absent.join(', ')+'). ':'';
     if(conflicts.length)return text+'Network conflict ('+conflicts.join(', ')+'). '+count+(found.size===1?' is':' are')+' affected.';
+    if(unverified.length)return text+'Couldn’t check '+unverified.join(', ')+'. '+count+(found.size===1?' is':' are')+' affected.';
     return text+count+(detached.length?(found.size===1?' needs':' need')+' to reconnect.':(found.size===1?' is':' are')+' affected.');
   }
   function rows(){return [...document.querySelectorAll('#docker_list tr.sortable')].filter(r=>r.parentElement.id==='docker_list'||r.parentElement.classList.contains('folder-storage'));}
@@ -105,7 +107,7 @@
       const groups=found.get(rowName(row)),cell=row.cells[2];if(!cell)continue;
       const prev=cell.querySelector('.gp-net-alert');if(!groups){prev?.remove();continue;}
       const first=groups.find(g=>g.conflict)||groups[0];
-      const label=(first.conflict?'Network conflict: ':first.exists?'Reconnect to ':'Missing: ')+first.name+(groups.length>1?' +'+(groups.length-1):'');
+      const label=(first.unverified?'Check network: ':first.conflict?'Network conflict: ':first.exists?'Reconnect to ':'Missing: ')+first.name+(groups.length>1?' +'+(groups.length-1):'');
       if(prev?.textContent===label){prev.onclick=()=>review(latest,groups);continue;}prev?.remove();
       const b=button(label,()=>review(latest,groups),'gp-net-alert');b.title='Review network '+first.name;b.prepend(el('i',null,'fa fa-exclamation-triangle'));cell.append(b);
     }
@@ -159,7 +161,7 @@
         }
       },'gp-net-primary');
       const buttons=el('div',null,'gp-net-footer');buttons.append(cancel,ok);
-      confirm.append(el('p','You may lose unsaved work. '+(group.conflict?'Stopping '+ref.name+' won’t resolve the network conflict.':'You can then reconnect '+ref.name+' to '+group.name+'.')),buttons);cancel.focus();
+      confirm.append(el('p','You may lose unsaved work. '+(group.conflict?'Stopping '+ref.name+(group.unverified?' won’t fix the network check.':' won’t resolve the network conflict.'):'You can then reconnect '+ref.name+' to '+group.name+'.')),buttons);cancel.focus();
     }
     function startTunnel(group){
       if(working||loading||rechecking)return;
@@ -186,7 +188,7 @@
     const eligible=g=>!data.review&&!g.conflict&&!g.reason&&(!g.wireguard||g.vpnStatus==='ready');
     const single=groups.filter(eligible).length===1;
     const resumed=plan=>!!(plan.resume||plan.stageId);
-    const defaultChoice=j=>!j.plan.download&&!j.plan.reuse&&(j.network?j.network.box.checked:single);
+    const defaultChoice=j=>!j.plan.download&&(j.network?j.network.box.checked:single);
     const progress=el('div',null,'gp-net-progress');progress.setAttribute('role','status');
     const details=el('details');details.append(el('summary','Details'));
     function sync(){
@@ -194,14 +196,13 @@
       for(const j of jobs){
         j.box.disabled=!j.plan||!!(j.network&&!j.network.box.checked);
         if(j.box.disabled)j.box.checked=false;
-        if(j.plan)j.state.textContent=j.box.disabled?'Tick '+j.group.name+' to reconnect.':j.plan.download?'Download required':j.plan.reuse?'Downloaded image':resumed(j.plan)?'Ready to resume the previous recovery.':'Ready';
+        if(j.plan)j.state.textContent=j.box.disabled?'Tick '+j.group.name+' to reconnect.':j.plan.download?'Download required':resumed(j.plan)?'Ready to resume the previous recovery.':'Ready';
         if(j.detail)j.detail.hidden=!j.box.checked;
       }
       const selected=jobs.filter(j=>j.plan&&j.box.checked&&!j.box.disabled),count=selected.length;
       const missing=networks.filter(n=>n.box.checked&&!n.group.exists).length;
       const pulls=new Set(jobs.filter(j=>j.plan?.download&&j.box.checked&&!j.box.disabled).map(j=>j.plan.repository));
-      const reuse=jobs.some(j=>j.plan?.reuse&&j.box.checked&&!j.box.disabled);
-      downloads.textContent=pulls.size?(pulls.size===1?'1 image':pulls.size+' images')+' will be downloaded. This may update the application.':reuse?'Using a recently downloaded image may update the application.':'';
+      downloads.textContent=pulls.size?(pulls.size===1?'1 image':pulls.size+' images')+' will be downloaded. If the image has changed since the container was created, nothing is replaced.':'';
       warning.hidden=!count;details.hidden=!count;
       submit.hidden=!networks.length&&!jobs.some(j=>j.plan)&&!loading;submit.disabled=loading||(!count&&!missing)||missing>25;
       if(!data.review&&groups.length)msg.textContent=missing>25?'Choose up to 25 networks at a time.':'';
@@ -215,13 +216,13 @@
       if(!blocked&&!group.exists){
         const box=el('input');box.type='checkbox';if(group.wireguard)box.setAttribute('aria-label','Select '+group.name);box.checked=!!group.wireguard&&groups.length===1;
         network={box,group};networks.push(network);heading.append(box);
-        box.onchange=()=>{for(const j of jobs)if(j.group===group&&j.plan)j.box.checked=box.checked&&!j.plan.download&&!j.plan.reuse;sync();};
+        box.onchange=()=>{for(const j of jobs)if(j.group===group&&j.plan)j.box.checked=box.checked&&!j.plan.download;sync();};
       }
       if(network){
         network.box.id='gp-net-pick-'+networks.length;
         const label=el('label',group.wireguard?group.name:'Create '+group.name+' as a standard Docker bridge');label.htmlFor=network.box.id;heading.append(label);
       }else heading.append(el('strong',group.name));
-      heading.append(el('span',group.conflict?'Network conflict':group.exists?'Available':'Missing'));card.append(heading);
+      heading.append(el('span',group.unverified?'Not verified':group.conflict?'Network conflict':group.exists?'Available':'Missing'));card.append(heading);
       if(group.conflict){card.classList.add('gp-net-blocked');card.append(el('p',group.conflict));}
       if(group.reason)card.append(el('p',group.reason));
       if(group.wireguard&&!group.conflict){
@@ -246,12 +247,12 @@
         if(!ref.installed){state.textContent='Not installed';continue;}
         if(ref.running){
           if(!data.review&&ref.warn&&ref.current==='none'&&/^[a-f0-9]{64}$/.test(ref.stopId||'')){
-            state.textContent=group.conflict?'Running. The network conflict also needs resolving. ':'Stop before reconnecting. ';
+            state.textContent=group.conflict?(group.unverified?'Running. The network couldn’t be checked. ':'Running. The network conflict also needs resolving. '):'Stop before reconnecting. ';
             const stop=button('Stop '+ref.name,()=>stopApp(ref,group),'gp-net-stop');stop.disabled=true;state.append(stop);
           }else state.textContent='Stop this container on the Docker page first, then select Check again.';
           continue;
         }
-        if(blocked){state.textContent=group.conflict?'Blocked by network conflict':group.vpnStatus==='inactive'?'Tunnel inactive':'Check the network settings above.';continue;}
+        if(blocked){state.textContent=group.conflict?(group.unverified?'Network couldn’t be checked':'Blocked by network conflict'):group.vpnStatus==='inactive'?'Tunnel inactive':'Check the network settings above.';continue;}
         if(!ref.editable||ref.role!=='Primary'||(!ref.stale&&ref.current!=='none'&&group.exists)){
           state.textContent=ref.role!=='Primary'?'Check Additional Networks in the Docker template.':'Check Network Type in the Docker template.';continue;
         }
@@ -312,13 +313,13 @@
           if(!j.group.exists||shared){
             const fresh=await request('bridgeplan',{container:j.ref.name});
             const sameImage=shared?!fresh.download&&fresh.imageId===pulled.get(plan.repository):
-              !!fresh.download===!!plan.download&&!!fresh.reuse===!!plan.reuse&&fresh.imageId===plan.imageId;
+              !!fresh.download===!!plan.download&&fresh.imageId===plan.imageId;
             const expectedId=plan.missing?created.get(j.group.name):plan.networkId;
             if(!sameImage||fresh.stageId!==plan.stageId||fresh.networkId!==expectedId||fresh.repository!==plan.repository||fresh.missing||fresh.name!==plan.name||fresh.network!==plan.network||!plan.fingerprint||fresh.fingerprint!==plan.fingerprint)throw Error('Configuration changed. Review again.');
             plan=fresh;
           }
           if(plan.download)j.state.textContent='Downloading…';
-          const result=await request('bridgerepair',{container:j.ref.name,token:plan.token,confirm:'replace-and-retire',download:(j.plan.download||j.plan.reuse)?'approved':'no'});
+          const result=await request('bridgerepair',{container:j.ref.name,token:plan.token,confirm:'replace-and-retire',download:j.plan.download?'approved':'no'});
           if(!result.retired)throw Error('Check the replacement in Docker.');
           if(plan.download&&result.imageId)pulled.set(plan.repository,result.imageId);
           j.state.textContent='Reconnected';done.push(j);
@@ -333,11 +334,13 @@
       for(const name of created.keys()){
         const checked=fresh?.groups.find(g=>g.name===name);
         if(checked&&(!checked.exists||checked.conflict))errors.push(name+' still needs attention. Select Check again.');
+        else if(fresh?.unverified?.includes(name))errors.push(name+' was restored but couldn’t be checked. Select Check again.');
         else results.append(el('p',name+' restored.'));
       }
       for(const j of done){
         const stillFlagged=fresh?.groups.some(g=>g.name===j.group.name&&(g.conflict||g.references.some(r=>r.name===j.ref.name&&r.warn)));
         if(stillFlagged)errors.push(j.ref.name+' still needs attention. Check the network before starting it.');
+        else if(fresh?.unverified?.includes(j.group.name))errors.push(j.ref.name+' was reconnected, but '+j.group.name+' couldn’t be checked. Check it before starting the container.');
         else results.append(el('p',j.ref.name+' reconnected to '+j.group.name+' and left stopped.'));
       }
       if(fresh&&!fresh.review)for(const group of groups){
@@ -352,7 +355,7 @@
       const remaining=fresh?.groups.filter(g=>g.references.some(r=>r.warn))||[];
       for(const group of remaining){
         const names=group.references.filter(r=>r.warn).map(r=>r.name).join(', ');
-        results.append(el('p',group.name+(group.conflict?' has a network conflict. ':group.exists?' still needs attention. ':' is missing. ')+'Affected: '+names+'.'));
+        results.append(el('p',group.name+(group.unverified?' couldn’t be checked. ':group.conflict?' has a network conflict. ':group.exists?' still needs attention. ':' is missing. ')+'Affected: '+names+'.'));
       }
       for(const text of errors)results.append(el('p',text,'gp-net-warning'));
       const title=errors.length?'Check the recovery result':done.length?'Recovery complete':created.size===1?'Network restored':'Networks restored';

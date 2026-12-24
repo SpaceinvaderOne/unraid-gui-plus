@@ -19,7 +19,7 @@
   function reviewText(cfg,pick,sync){
     const commands=cfg.tabs.filter(t=>t.type==='command'&&pick.tabs.includes(t.id));
     if(!commands.length)return '';
-    const rule=sync?'All selected command tabs will be hidden on the receiving server.':'New or modified command tabs will be hidden.';
+    const rule=sync?'Selected command tabs will be hidden on the receiving server, unless it already shows an identical one.':'New or modified command tabs will be hidden.';
     return '\n\nCommands run as root. '+rule+' Review them in Custom tabs before showing them in Menu bar.'+
       commands.map(t=>'\n\n'+t.label+'\n'+commandInfo(t)).join('');
   }
@@ -73,7 +73,7 @@
     var h = '';
     h += '<p id="gp-copy-pending" class="cts-warn"'+(changed?'':' hidden')+'>Save or discard changes before copying settings.</p>';
 
-    h += '<div class="gui-card"><h3>Export or sync</h3><p class="cts-help">Server shortcuts include the server’s connection details. Synced commands stay hidden until you enable them on the receiving server.</p>' + '<div id="cts-pick">' + tree(JSON.parse(saved || '{"servers":[],"tabs":[]}')) + '</div>';
+    h += '<div class="gui-card"><h3>Export or sync</h3><p class="cts-help">Server shortcuts include the server’s connection details. New or changed commands stay hidden until you enable them on the receiving server.</p>' + '<div id="cts-pick">' + tree(JSON.parse(saved || '{"servers":[],"tabs":[]}')) + '</div>';
 
     h += '<input type="button" id="cts-export" value="Download export"' + (changed ? ' disabled' : '') + '></div>';
     h += '<div class="gui-card"><h3>Sync to other servers</h3>';

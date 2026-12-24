@@ -35,7 +35,9 @@ function gp_lifecycle(){
   $control=gp_control_dir();gp_private_dir($control);
   $path=$control.'/lifecycle.lock';
   if(is_link($path))throw new RuntimeException('Invalid lifecycle lock.');
-  $lock=@fopen($path,'c');
+  // Close on exec: a command must not pass this lock to processes it leaves
+  // running, or updates and removal stay blocked until they end.
+  $lock=@fopen($path,'ce');
   if(!$lock||!flock($lock,LOCK_SH|LOCK_NB))throw new RuntimeException('GUI Plus is being updated. Retry shortly.');
   clearstatcache();
   if(file_exists(gp_removal_gate())||(!getenv('CTS_WORK')&&!is_file(dirname(__DIR__).'/VERSION')))throw new RuntimeException('GUI Plus is being removed.');
@@ -353,10 +355,25 @@ function cts_write_file(string $file, string $data, int $mode = 0600): bool {
   $dir = dirname($file);
   if (!is_dir($dir) && !@mkdir($dir, 0700, true)) return false;
   $tmp = $dir . '/.' . basename($file) . '.' . getmypid() . '.tmp';
-  if (@file_put_contents($tmp, $data) !== strlen($data)) { @unlink($tmp); return false; }
+  // Flush before the rename. Otherwise a power cut can leave the new name
+  // pointing at an empty file on the boot device.
+  $fh = @fopen($tmp, 'wb');
+  $ok = $fh && @fwrite($fh, $data) === strlen($data) && @fsync($fh);
+  if ($fh) $ok = fclose($fh) && $ok;
+  if (!$ok) { @unlink($tmp); return false; }
   @chmod($tmp, $mode);
   if (!@rename($tmp, $file)) { @unlink($tmp); return false; }
+  cts_sync($dir);
   return true;
+}
+
+// Flush a file or directory entry. Best effort: some filesystems refuse it.
+function cts_sync(string $path): bool {
+  $fh = @fopen($path, 'r');
+  if (!$fh) return false;
+  $ok = @fsync($fh);
+  fclose($fh);
+  return $ok;
 }
 
 function cts_save(array $cfg): bool {
@@ -423,9 +440,10 @@ function cts_icon_code(string $icon): string {
   return cts_icon_map()[$icon] ?? 'f111';
 }
 
-// Text safe inside a single-quoted INI value of a .page header.
+// Text safe inside a single-quoted INI value of a .page header. Drop what could
+// be read as a variable or an escape, and anything that could end the line.
 function cts_ini_value(string $v): string {
-  return str_replace(["<", ">", "'", '"', '\\', ';', '=', '[', ']', '{', '}', '|', '&', '~', '!', '(', ')', '^', '$'], '', $v);
+  return str_replace("'", '’', preg_replace('/[\\\\$`{}\x00-\x1f\x7f]/', '', $v));
 }
 
 /*
@@ -436,8 +454,10 @@ function cts_ini_value(string $v): string {
 function cts_tab_pages(array $tab, int $rank, array $cfg, ?array $self = null): array {
   $page = cts_page_name($tab['id']);
   $label = cts_ini_value($tab['label']);
+  if (trim($label) === '') $label = 'Tab';
   $code = cts_icon_code($tab['icon']);
-  $holder = "Menu='Tasks:$rank'\nName='$label'\nType='xmenu'\nTabs='false'\nCode='$code'\n";
+  // Unraid prints Name as HTML in the menu, but escapes Title itself.
+  $holder = "Menu='Tasks:$rank'\nName='" . htmlspecialchars($label, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . "'\nType='xmenu'\nTabs='false'\nCode='$code'\n";
 
   $title = $label;
   $body = "<?php require_once '/usr/local/emhttp/plugins/" . CTS_NAME . "/include/tabpage.php'; cts_tab_page('" . $tab['id'] . "'); ?>\n";
@@ -461,7 +481,8 @@ function cts_generate_pages(array $cfg, ?string $dir = null, ?array $self = null
   if (!cts_legacy_installed()) {
     foreach ($cfg['tabs'] as $tab) {
       if (empty($tab['show'])) continue;
-      if ($tab['type'] === 'page' && cts_page_target($tab) === '') continue;
+      // Write page tabs even when their target is missing. At boot, plugins that
+      // sort after this one are not installed yet. tabs.js hides a missing page.
       [$holder, $child] = cts_tab_pages($tab, CTS_RANK_BASE + $n, $cfg, $self);
       $page = cts_page_name($tab['id']);
       if(!cts_write_file("$new/$page.page",$holder,0644)||!cts_write_file("$new/{$page}_open.page",$child,0644)){
@@ -704,7 +725,8 @@ function gp_native_tasks(array $pages): array {
   });
 }
 
-// A task tray launch is a single-use, short-lived approval for one saved command.
+// A task tray launch is a single-use approval for one saved command. It can
+// wait behind another task in Unraid's queue, so do not expire it early.
 function gp_command_revision(array $tab): string {return hash('sha256',serialize($tab));}
 function gp_command_ticket(array $tab,?string $token=null): string {
   $id=$tab['id']??'';
@@ -717,7 +739,7 @@ function gp_command_ticket(array $tab,?string $token=null): string {
     $revision=gp_command_revision($tab);
     if($token===null){
       $token=bin2hex(random_bytes(24));
-      if(!cts_write_file($file,json_encode(['expires'=>time()+90,'revision'=>$revision,'token'=>hash('sha256',$token)])))throw new RuntimeException('Cannot prepare command.');
+      if(!cts_write_file($file,json_encode(['expires'=>time()+3600,'revision'=>$revision,'token'=>hash('sha256',$token)])))throw new RuntimeException('Cannot prepare command.');
       return $token;
     }
     $saved=json_decode((string)@file_get_contents($file),true);

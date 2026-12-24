@@ -5,7 +5,8 @@ function cts_storage_totals(array $disks, string $scope = ""): array {
   $total = 0; $used = 0; $free = 0; $count = 0; $missing = 0;
   foreach ($disks as $name => $d) {
     $type = $d['type'] ?? '';
-    if (!in_array($type, ['Data', 'Cache'], true)) continue;
+    // ZFS subpools (tank~special) are part of their pool, not storage of their own.
+    if (!in_array($type, ['Data', 'Cache'], true) || str_contains((string)$name, '~')) continue;
     if ($scope === 'Array' && $type !== 'Data') continue;
     if ($scope !== '' && $scope !== 'Array' && ($type !== 'Cache' || $name !== $scope)) continue;
     // Secondary pool members have no filesystem summary; the pool's first
