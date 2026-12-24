@@ -42,7 +42,15 @@ If you’re looking for the same group of containers quite often, give them a ta
 
 With **Make Docker details clickable** enabled, hover over a network name, an IP address or a path. Click the network to open it in Explore, the IP address to copy it or the folder on your server to browse it.
 
-If you connect to Unraid through Tailscale, try **Use Tailscale for Docker WebUI links** under **Docker → General** in GUI Plus. Supported links then use your server’s Tailscale address. Containers with their own LAN address keep it.
+## Open container WebUIs over Tailscale
+
+Have you ever connected to your Unraid server over Tailscale, clicked **WebUI** on a container and wondered why it won’t open? Have a look at the address in your browser. You might find it’s trying to connect to your server’s LAN address, just as it would if you were at home.
+
+In **Settings → GUI Plus → Docker → General**, switch on **Use Tailscale for Docker WebUI links**.
+
+Say you’ve got Jellyfin on port `8096`. Open Unraid using your server’s Tailscale IP or its full MagicDNS name. Now when you click **WebUI** for Jellyfin, GUI Plus uses your server’s Tailscale IP and keeps port `8096`. There’s no need to edit the container template or keep a separate bookmark for when you’re away.
+
+Open Unraid using its LAN address and you’ll get your usual links. Containers with their own LAN IP or Tailscale address keep their own links too. Your Tailscale access rules still need to allow the connection to that port.
 
 ## Which path do I put in the application?
 
