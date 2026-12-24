@@ -3,7 +3,7 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name      "gui.plus">
 <!ENTITY author    "SpaceinvaderOne">
-<!ENTITY version   "2026.12.23.2355">
+<!ENTITY version   "2026.12.24.0024">
 <!ENTITY launch    "Settings/GUIPlus">
 <!-- Base URL for plugin updates and package downloads. -->
 <!ENTITY repo      "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main">
@@ -11,18 +11,18 @@
 <!ENTITY packURL   "&repo;/packages/pluginmain/&name;-&version;-x86_64.txz">
 <!ENTITY source    "/boot/config/plugins/&name;/&name;">
 <!-- Version and checksum must describe the package named by this manifest. -->
-<!ENTITY MD5       "36f37b3adf65d8cb71c966e195c3a092">
+<!ENTITY MD5       "c177fb0a2c5e4299e6bad59f452db350">
 <!ENTITY here    "/boot/gui.plus-install">
 ]>
 
-<PLUGIN name="&name;" author="&author;" version="&version;" launch="&launch;" pluginURL="&pluginURL;" min="7.4.0" icon="icon-u-tab">
+<PLUGIN name="&name;" author="&author;" version="&version;" launch="&launch;" pluginURL="&pluginURL;" min="7.4.0" icon="gui-plus.png" support="https://github.com/SpaceinvaderOne/unraid-gui-plus/issues">
 
 <!--
   Install without downloading anything.
     1. mkdir -p /boot/gui.plus-install
     2. copy both files into it:
          gui.plus-portable.plg
-         gui.plus-2026.12.23.2355-x86_64.txz
+         gui.plus-2026.12.24.0024-x86_64.txz
     3. plugin install /boot/gui.plus-install/gui.plus.plg
   For an existing installation, use the current registered filename throughout.
   Both files can be deleted afterwards. Everything else behaves exactly as a
@@ -49,7 +49,7 @@ Released under the GPL-3.0.
 
 <!-- SOURCE PACKAGE: separate paths keep the working boot package during staging. -->
 <FILE Name="/boot/config/plugins/&name;/packages/&version;/&name;.txz">
-<LOCAL>&here;/gui.plus-2026.12.23.2355-x86_64.txz</LOCAL>
+<LOCAL>&here;/gui.plus-2026.12.24.0024-x86_64.txz</LOCAL>
 </FILE>
 
 <!-- POST-INSTALL SCRIPT: runs at install, update, and every boot -->

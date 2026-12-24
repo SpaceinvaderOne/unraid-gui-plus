@@ -3,7 +3,7 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name      "gui.plus">
 <!ENTITY author    "SpaceinvaderOne">
-<!ENTITY version   "2026.12.23.2355">
+<!ENTITY version   "2026.12.24.0024">
 <!ENTITY launch    "Settings/GUIPlus">
 <!-- Base URL for plugin updates and package downloads. -->
 <!ENTITY repo      "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main">
@@ -11,10 +11,10 @@
 <!ENTITY packURL   "&repo;/packages/pluginmain/&name;-&version;-x86_64.txz">
 <!ENTITY source    "/boot/config/plugins/&name;/&name;">
 <!-- Version and checksum must describe the package named by this manifest. -->
-<!ENTITY MD5       "36f37b3adf65d8cb71c966e195c3a092">
+<!ENTITY MD5       "c177fb0a2c5e4299e6bad59f452db350">
 ]>
 
-<PLUGIN name="&name;" author="&author;" version="&version;" launch="&launch;" pluginURL="&pluginURL;" min="7.4.0" icon="icon-u-tab">
+<PLUGIN name="&name;" author="&author;" version="&version;" launch="&launch;" pluginURL="&pluginURL;" min="7.4.0" icon="gui-plus.png" support="https://github.com/SpaceinvaderOne/unraid-gui-plus/issues">
 
 <CHANGES>
 ##GUI Plus
