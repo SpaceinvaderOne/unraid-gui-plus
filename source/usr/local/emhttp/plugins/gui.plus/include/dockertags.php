@@ -98,6 +98,9 @@ function cts_tags_state(bool $manager=false,bool $catalogue=false): array {
   if($manager)$state['palette']=cts_tags_palette();
   return $state;
 }
+function cts_tag_fold(string $value): string {
+  return function_exists('mb_strtolower')?mb_strtolower(trim($value),'UTF-8'):strtolower(trim($value));
+}
 function cts_tags_new(array &$d,string $name): string {
  $name=cts_tags_name($name);
  foreach($d['tags'] as $id=>$t)if(strcasecmp($t['name'],$name)===0)return $id;
@@ -192,7 +195,31 @@ function cts_tags_action(string $op,array $p): array {
  $file=cts_tags_path();if(!is_dir(dirname($file)))mkdir(dirname($file),0700,true);$lock=fopen($file.'.lock','c');if(!$lock||!flock($lock,LOCK_EX))throw new RuntimeException('Could not lock tag settings.');
  try{$d=cts_tags_load();$rows=cts_tags_current();$current=[];foreach($rows as $r){$key=$r['key']??$r['name'];$current[$key]=cts_tags_scope()==='docker'?cts_tags_repo($r['repository']):$r['repository'];$display[$key]=$r['name'];}$id=(string)($p['id']??'');
  switch($op){
- case 'manage':cts_tags_manage($d,$p);break;
+   case 'addTags':
+    if(!gp_master_enabled())throw new RuntimeException('GUI Plus is switched off.');
+    if(($p['revision']??null)!==cts_tags_revision($d))throw new RuntimeException('Tags changed elsewhere. Refresh the page and try again.');
+    $names=$p['names']??[];$ids=$p['tags']??[];$create=$p['create']??[];$remove=$p['remove']??[];
+    foreach([[$names,500],[$ids,100],[$create,100],[$remove,100]] as [$values,$limit]){
+      if(!is_array($values)||!array_is_list($values)||count($values)>$limit||array_filter($values,static fn($v)=>!is_string($v)))throw new InvalidArgumentException('Check the selected items and tags.');
+    }
+    if(!$names||(!$ids&&!$create&&!$remove))throw new InvalidArgumentException('Choose an item and at least one tag.');
+    if($remove&&(cts_tags_scope()!=='shares'||count($names)!==1))throw new InvalidArgumentException('Remove tags from one share at a time.');
+    foreach($names as $name){
+      if(!isset($current[$name]))throw new RuntimeException('A selected item is no longer available.');
+      if(cts_tags_scope()==='docker'&&isset($d['assignments'][$name])&&$d['assignments'][$name]['repository']!==$current[$name])throw new RuntimeException('The image has changed. Review the container’s tags first.');
+    }
+    foreach(array_merge($ids,$remove) as $tag)if(!isset($d['tags'][$tag]))throw new RuntimeException('A tag is no longer available.');
+    foreach($create as $value)$ids[]=cts_tags_new($d,$value);
+    if(array_intersect($ids,$remove))throw new InvalidArgumentException('Check the tags to add and remove.');
+    foreach(array_unique($names) as $name){
+      $a=$d['assignments'][$name]??['tags'=>[]];$a['repository']=$current[$name];
+      $a['tags']=array_values(array_unique(array_merge(array_diff($a['tags'],$remove),$ids)));
+      foreach($remove as $tag)$d['rejected'][$name][]=strtolower($d['tags'][$tag]['name']);
+      foreach($ids as $tag)if(isset($d['rejected'][$name]))$d['rejected'][$name]=array_values(array_diff($d['rejected'][$name],[strtolower($d['tags'][$tag]['name'])]));
+      $d['assignments'][$name]=$a;
+    }
+    break;
+  case 'manage':cts_tags_manage($d,$p);break;
  case 'create':
   $id=cts_tags_new($d,(string)($p['name']??''));
   if(isset($p['nameFor'])){

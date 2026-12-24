@@ -1,8 +1,10 @@
 # GUI Plus for Unraid
 
-GUI Plus adds search, filters and shortcuts to the Unraid web interface. Open a share in **Explore** to see which containers and VMs use it, then follow the links to their folders, networks and storage.
+GUI Plus adds search, filters and shortcuts to the Unraid web interface. You can see which containers use a share, compare their path mappings and check which public IP address they’re using.
 
-I wanted to be able to click a network name on the Docker page and see which containers were using it. And if it’s a VPN, check which public IP they’re getting without opening a console.
+I’ve got quite a few containers on my server. If I want to update Emby, I’d much rather type `emby` than scroll through the whole lot looking for it. And once I’ve found it, why not click the network name to see what else is connected to it?
+
+That’s where **Explore** comes in.
 
 ![Explore showing storage by share and links between items on the server](assets/screenshots/explore.png)
 
@@ -26,32 +28,89 @@ You can use the rest of GUI Plus with Custom Tab installed. To use **Custom tabs
 
 Removing Custom Tab deletes its settings. When you’re ready, remove it yourself on the **Plugins** page. Refresh GUI Plus and recreate your tabs under **Custom tabs**.
 
-## Find things on your server
+## Find a container on the Docker page
 
-Open **Settings → GUI Plus → Explore** and click **Open Explore**. If you haven’t already got an Explore tab, click **Add to menu bar**. You can search for a setting by name or pick an item and see what’s connected to it.
+Here I’ve got 63 containers. Typing `emby` narrows the list down to one. I can see it’s running, which network it’s on and that there’s an update available.
 
-- On **Docker**, search by name or LAN port. With **Make Docker details clickable** enabled, click a network name to open it in Explore or hover over a path to see where it takes you.
-- Give related items a tag, then choose **Quick filters** to put your favourite tags above the list. Docker, VMs, shares and plugins each have their own tags.
-- On **VMs**, check which machines have a graphics card assigned, even when they’re stopped. Add the ones you use most to **Favourites** for quick access to their consoles.
-- On **Shares**, filter by storage location or see which shares you’ve exported over SMB or NFS. On **Plugins**, filter by author or see which plugins had updates available when Unraid last checked.
+![Searching for Emby on the Docker page, with one result out of 63 containers](assets/screenshots/docker-search.png)
 
-![Docker page with tags and quick filters above the container list](assets/screenshots/docker.png)
+One thing to bear in mind. Filtering only changes what you see. **Start All** and **Stop All** still affect every container.
 
-Filtering only changes what you see. **Start All** and **Stop All** still affect every container.
+If you’re looking for the same group of containers quite often, give them a tag. Under **Quick filters**, choose which tags you want as buttons above the list. Here I’ve clicked **Services** to show just the three containers with that tag.
+
+![The Services quick filter showing PostgreSQL, Redis and MariaDB](assets/screenshots/docker.png)
+
+With **Make Docker details clickable** enabled, hover over a network name, an IP address or a path. Click the network to open it in Explore, the IP address to copy it or the folder on your server to browse it.
 
 If you connect to Unraid through Tailscale, try **Use Tailscale for Docker WebUI links** under **Docker → General** in GUI Plus. Supported links then use your server’s Tailscale address. Containers with their own LAN address keep it.
 
-### Compare paths and application relationships
+## Which path do I put in the application?
 
-Say you’ve mapped the same folder to `/media` in Jellyfin and `/input` in HandBrake. **Compare mappings** shows the path on your server alongside the name each container uses.
+Say you’ve mapped `/mnt/user/Media` to `/media` in Jellyfin. When you add a library in Jellyfin, it’s `/media` you need to browse to.
 
-![Container paths compared with the folders on the server](assets/screenshots/mappings.png)
+In **Explore → Path mappings**, select the container. You can paste a full path into **Translate a path** to see what the same file would be called inside the container.
 
-If an application needs a separate database, open **Application relationships** in Explore. Review the suggestions from your saved templates or add the connection yourself. Click the chain beside the application on the Docker page to find the related containers.
+![Jellyfin sees the Films folder under /media rather than /mnt/user/Media](assets/screenshots/mappings.png)
+
+### Compare containers
+
+What happens when one application tells another where it’s put a file?
+
+Click **Compare containers** and choose the applications you want to check. You can also open **Compare mappings** directly from the Docker page.
+
+![Jellyfin, Emby, NZBGet, Another App One and Another App Two compared by server path](assets/screenshots/compare-containers.png)
+
+Look at the first row. NZBGet saves a file as `/downloads/Example.mkv`. Another App Two can use that exact path. Another App One can see the same file, but it knows it as `/incoming/Example.mkv`. If you pass it the path NZBGet reported, it won’t find the file there.
+
+Different paths aren’t necessarily a problem. Jellyfin calls the Films folder `/media/films` and Emby calls it `/movies`. Both can play the same films. The `RO` beside each path tells you that neither can write to that folder through that mapping.
+
+## Give each server its own banner
+
+If you’ve got more than one Unraid server open, it’s quite easy to end up looking at the wrong one. I like to give each server a different banner so I can tell at a glance which one I’m on.
+
+Go to **Settings → GUI Plus → Banners**. You can upload and crop your own image or open **Browse collection** to choose from the [community banners](banners/README.md). There are animated ones as well. Loading previews contacts GitHub. Download the ones you want to keep and they’ll appear in **My banners**.
+
+![My banners with local artwork, favourite stars and a Play preview button for animated banners](assets/screenshots/banners.png)
+
+Star a couple of banners and open **Rotation**. I quite like **On click**. Click the banner at the top of the page and it changes to the next one. You can also have it change as you move between pages or set a timer.
+
+### Adjust the fade on each side
+
+Have you ever found a banner you really like, only to find you can hardly read the server name once you’ve applied it?
+
+Open **Header layout**. Under **Banner fade**, choose **Left**, **Right** or **Both sides**. Each side has its own colour, strength and width. Turn up **Strength** to show less of the picture behind the text, then adjust **Width** to change how far the fade reaches towards the middle.
+
+![Header layout showing the banner above separate controls for the left and right fades](assets/screenshots/header-layout.png)
+
+Here I’ve got a light background behind the Unraid logo on the left and a dark one behind the server name on the right. If it’s only the server name that’s hard to read, I’d start with a narrow fade on that side and leave the rest of the picture alone.
+
+You can swap the logo and server name around, change the text colour on either side and add a shadow. Watch the header as you move the sliders. When you’re happy with it, click **Apply**. Switching off GUI Plus banners brings back your original Unraid header.
+
+## See how your applications are connected
+
+Open **Settings → GUI Plus → Explore** and click **Open Explore**. If you haven’t already got an Explore tab, click **Add to menu bar**.
+
+If you’re about to stop a database, which applications might that affect? Open **Application relationships** in Explore. Check the suggestions from your saved templates or add a connection yourself. The chain beside a container on the Docker page lets you find the related applications.
 
 ![Application relationships showing which containers depend on each other](assets/screenshots/relationships.png)
 
-These links tell you how things are set up. A mapped folder doesn’t tell you whether an application’s writing to it right now.
+You can also open a share to see which containers and VMs have a path mapped to it. That tells you which applications have access, not whether they’re using it at the time.
+
+### VMs, shares and plugins
+
+- On **VMs**, find machines with a graphics card assigned, even when they’re stopped. Add the ones you use most to **Favourites** for quick access to their consoles.
+- On **Shares**, filter by storage location or see which shares you’ve exported over SMB or NFS.
+- On **Plugins**, filter by author or see which plugins had updates available when Unraid last checked.
+
+### Tag several items at once
+
+Say you want a `Media` tag on both your Films and TV shares. Go to **Settings → GUI Plus → Shares → Share tags**, select both shares and click **Add tags**. Type `Media` and press Enter. If the tag already exists, GUI Plus uses it. Otherwise it creates the tag and adds it to both shares.
+
+You can do the same with containers, VMs and plugins. Each page has its own tags and quick filters.
+
+If you’re already adding or editing a share in Unraid, you’ll find **Tags** just below **Comments**. On an existing share the tags save straight away. On a new one, GUI Plus waits until Unraid creates the share.
+
+Click the Explore shortcut beside a share to open its details with **Shares** already selected. You can go straight to the next share without searching the whole server again.
 
 ## Check where your space has gone
 
@@ -83,13 +142,11 @@ The check contacts IPinfo from your server and the selected network. If you choo
 
 The result shows which public IP each connection used at the time. It won’t tell you whether traffic would stop if the VPN went down. An application with its own proxy settings may also use a different address. Select **Hide IP details** before sharing a screenshot.
 
-## Personalise the menu and header
+## Customise the menu bar
 
 Use **Menu bar** to move tabs, add dividers or combine Settings and Tools under **Management**. Under **Custom tabs** you can add an Unraid page, a website or a shortcut to another server. With Wake-on-LAN set up, you can wake a sleeping server from its shortcut.
 
 Command tabs run as root on your server. Check the full command before enabling one. With no countdown, clicking the tab runs it straight away.
-
-Banners are optional. Under **Banners** you can upload your own image or choose to preview and download artwork from the [banner collection](banners/README.md). The collection uses GitHub. Only use images from sources you trust. Star two or more local banners to rotate them. Switching banners off brings back your original Unraid header.
 
 ## Copy settings to another server
 

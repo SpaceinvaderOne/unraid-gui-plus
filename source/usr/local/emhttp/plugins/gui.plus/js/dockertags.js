@@ -85,8 +85,8 @@
   }
   function manage(){
     if(stale)return run(null,null,'',manage);
-    const d=modal('Manage tags'),msg=d.querySelector('[role=status]');
-    d.classList.add('ctt-library');d.setAttribute('aria-label','Manage tags');
+    const d=modal('Create and manage tags'),msg=d.querySelector('[role=status]');
+    d.classList.add('ctt-library');d.setAttribute('aria-label','Create and manage tags');
     const live=state.containers.filter(c=>!c.missing),counts=new Map();
     live.forEach(c=>c.tags.forEach(id=>counts.set(id,(counts.get(id)||0)+1)));
     const count=id=>counts.get(id)||0;
@@ -175,19 +175,74 @@
     reset();add.focus();
   }
   function picker(names,remove){
-    const single=names.length===1&&!remove;
-    const d=modal((remove?'Remove tags from ':'Add tags to ')+(single?titleFor(names[0]):names.length+' selected'));
-    const q=input('search','Search tags');q.placeholder='Search tags';d.append(q);
-    const choices=el('div',undefined,'ctt-choices'),ids=new Set();
+    const subject=names.length===1?titleFor(names[0]):names.length+' selected '+plural;
+    const d=modal((remove?'Remove tags from ':'Add tags to ')+subject);
+    d.classList.add('ctt-assign');
+    const prompt=remove?'Search tags':'Search or create a tag';
+    const q=input('search',prompt);q.placeholder=prompt;q.autocomplete='off';
+    const choices=el('div',undefined,'ctt-choices'),ids=new Set(),options=new Map();
     const rows=state.containers.filter(c=>names.includes(c.key));
-    state.tags.filter(t=>rows.some(c=>c.tags.includes(t.id)===remove)).forEach(t=>{
-      const l=label(check(t.name,false,on=>on?ids.add(t.id):ids.delete(t.id)),t.name);l.firstChild.after(swatch(t.color));choices.append(l);
-    });
-    q.oninput=()=>Array.from(choices.children).forEach(l=>l.hidden=!l.textContent.toLowerCase().includes(q.value.toLowerCase()));
-    if(!choices.children.length)choices.append(el('p',remove?'No tags to remove.':'No more tags to add.'));
-    d.append(choices,btn(remove?'Remove tags':'Add tags',()=>{if(ids.size)run('assign',{names,tags:[...ids],mode:remove?'remove':'add'},'Tags saved.');else d.querySelector('[role=status]').textContent='Select a tag first.';},'ctt-primary'));
-    if(single){const create=input('text','New tag');create.placeholder='New tag';create.maxLength=40;const line=el('div',undefined,'ctt-line');line.append(create,btn('Create and add',()=>run('create',{name:create.value,nameFor:names[0]},'Tag added.')));d.append(line);}
-    q.focus();
+    const note=el('p'),msg=d.querySelector('[role=status]');note.setAttribute('aria-live','polite');
+    const revision=state.revision;
+    const byName=value=>state.tags.find(t=>t.name.toLowerCase()===value.toLowerCase());
+    for(const t of state.tags){
+      if(!rows.some(c=>c.tags.includes(t.id)===remove))continue;
+      const checkbox=check(t.name,false,on=>{
+        if(on){ids.add(t.id);q.value='';}else ids.delete(t.id);
+        drawPicker();
+      });
+      const l=label(checkbox,t.name);checkbox.after(swatch(t.color));choices.append(l);options.set(t.id,l);
+    }
+    const create=btn('',()=>submit(true),'ctt-primary ctt-create');
+    const save=btn('',()=>submit(false),'ctt-primary');
+    const footer=el('div',undefined,'ctt-line');footer.append(save,create);
+    d.append(q,note,choices,footer);
+    function selection(){
+      const value=q.value.trim(),exact=byName(value),picked=new Set(ids);
+      if(!remove&&exact&&options.has(exact.id))picked.add(exact.id);
+      return {value,exact,picked};
+    }
+    function drawPicker(){
+      const {value,exact,picked}=selection();msg.textContent='';
+      let matches=0;
+      for(const [id,row] of options){
+        const match=tag(id).name.toLowerCase().includes(value.toLowerCase());
+        if(match)matches++;
+        row.hidden=!match&&!ids.has(id);
+      }
+      const invalid=[...value].length>40||/[\x00-\x1f]/.test(value);
+      const full=state.tags.length>=100;
+      create.hidden=remove||!value||!!exact||invalid||full;
+      create.textContent=create.hidden?'':'Create “'+value+'” and add'+(ids.size?' with selected tags':'');
+      save.textContent=remove?'Remove tags':exact&&options.has(exact.id)&&!ids.has(exact.id)?'Add “'+exact.name+'”'+(ids.size?' with selected tags':''):'Add tags';
+      save.disabled=!picked.size;save.hidden=!picked.size&&!create.hidden;
+      note.textContent=!remove&&value&&!exact&&invalid?'Use up to 40 characters for a tag name.':
+        !remove&&value&&!exact&&full?'You have 100 tags. Remove one before creating another.':
+        !remove&&exact&&!options.has(exact.id)?'Already assigned to '+subject+'.':
+        !options.size?(remove?'No tags to remove.':value?'':!state.tags.length?'Type a name to create your first tag.':'All existing tags are assigned. Type a new name to create another.'):
+        !matches?'No matching tags.':'';
+      note.hidden=!note.textContent;
+    }
+    async function submit(make){
+      if(busy||!d.open||(make?create.hidden:save.disabled))return;
+      const {value,exact,picked}=selection();
+      if(make&&(remove||!value||exact))return;
+      if(!picked.size&&!make)return;
+      d.inert=true;
+      try{
+        if(remove)await run('assign',{names,tags:[...picked],mode:'remove'},'Tags removed.');
+        else await run('addTags',{names,tags:[...picked],create:make?[value]:[],revision},'Tags saved.');
+      }finally{d.inert=false;}
+    }
+    q.oninput=drawPicker;
+    q.onkeydown=e=>{
+      if(e.key!=='Enter'||e.isComposing)return;
+      e.preventDefault();if(e.repeat)return;
+      const {value,exact}=selection();
+      if(!remove&&value&&!exact){if(!create.hidden)submit(true);return;}
+      if(!save.disabled)submit(false);
+    };
+    drawPicker();q.focus();
   }
   async function fromCA(review){
     if(busy)return;
@@ -268,7 +323,7 @@
     pager.append(el('span',rows.length?`${(page-1)*size+1}–${(page-1)*size+visible.length} of ${rows.length}`:'0 '+plural),select('Rows per page',[10,20,50].map(n=>[n,n+' per page']),size,v=>{size=Number(v);page=1;draw();}),prev,el('span',`Page ${page} of ${pages}`),next);results.append(pager);selection();
   }
   function render(){
-    const line=el('div',undefined,'ctt-line');line.append(el('h3',item+' tags'),btn('Add tags from '+source,fromCA,'ctt-primary'),btn('Manage tags',manage));
+    const line=el('div',undefined,'ctt-line');line.append(el('h3',item+' tags'),btn('Add tags from '+source,fromCA,'ctt-primary'),btn('Create and manage tags',manage));
     status=el('div');status.setAttribute('role','status');root.replaceChildren(line,el('p','Tag assignments save immediately on this server.'),status);
     const missing=state.containers.filter(c=>c.missing).length,views=[['all','All installed'],['tagged','Tagged'],['empty','Untagged']];if(missing)views.push(['missing','Missing ('+missing+')']);else if(mode==='missing')mode='all';
     if(!tag(filter))filter='';const search=input('search','Search '+plural);search.placeholder='Search '+plural+' or tags';search.value=query;

@@ -1,0 +1,9 @@
+.gp-share-tags{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;max-width:100%;padding:3px 0;line-height:1.5}
+.gp-share-tags :is(.gp-st-line,.gp-st-chips,.gp-st-choices){display:flex;align-items:center;gap:5px;flex-wrap:wrap;max-width:100%}
+.gp-share-tags .gp-st-choices{flex-basis:100%;max-height:150px;overflow:auto}
+#displaybox .gp-share-tags button{font:inherit;letter-spacing:normal;text-transform:none;box-shadow:none;cursor:pointer;border:1px solid #8887;color:inherit;background:transparent;border-radius:6px;margin:0;padding:4px 9px;max-width:100%;overflow-wrap:anywhere;min-width:0}
+#displaybox .gp-share-tags .gp-st-chips button{border-radius:15px;background:#8881}
+#displaybox .gp-share-tags button:is(:hover,:focus-visible):not(:disabled){border-color:var(--orange-500,#ed8625)}
+#displaybox .gp-share-tags button:disabled{opacity:.55;cursor:default}
+#displaybox .gp-share-tags input{width:210px;max-width:100%;margin:0}
+.gp-share-tags :is(div,small):empty{display:none}

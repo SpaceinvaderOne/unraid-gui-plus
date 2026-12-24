@@ -12,7 +12,7 @@
 #gp-explore .gpe-disk-link:hover { background:var(--soft); color:var(--accent); }
 #gp-explore .gpe-disk-link:focus-visible { outline:2px solid var(--accent); }
 #gp-explore .gpe-disk-extra { max-height:260px; overflow:auto; margin-bottom:10px; }
-#gp-explore .gpe-disk-scroll { max-height:420px; overflow:auto; overscroll-behavior:contain; border:1px solid var(--edge); border-radius:8px; margin:12px 0; }
+#gp-explore .gpe-disk-scroll { max-height:420px; overflow:auto; overscroll-behavior-x:contain; overscroll-behavior-y:auto; border:1px solid var(--edge); border-radius:8px; margin:12px 0; }
 #gp-explore .gpe-disk-scroll table { width:100%; margin:0; border-collapse:separate; border-spacing:0; color:inherit; font:inherit; font-variant-numeric:tabular-nums; }
 #gp-explore .gpe-disk-scroll :is(th,td) { padding:6px 9px; border:0; border-bottom:1px solid var(--edge); background:transparent; text-align:right; color:inherit; white-space:nowrap; text-transform:none; letter-spacing:normal; }
 #gp-explore .gpe-disk-scroll th { position:sticky; left:0; z-index:1; text-align:left; background:var(--disk-surface); min-width:105px; border-right:1px solid var(--edge); }

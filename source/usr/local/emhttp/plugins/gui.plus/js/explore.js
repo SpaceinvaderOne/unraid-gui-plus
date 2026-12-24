@@ -796,7 +796,7 @@
   function returnView(){
     const v=historyViews.pop();if(!v){overviewButton.click();return;}
     ({scope,tag,trail,position,list,pane,highlight}=v);search.value=v.query;content.className=v.classes;
-    content.replaceChildren(...v.nodes);v.controls.forEach(([n,hidden,disabled])=>{n.hidden=hidden;n.disabled=disabled;});
+    content.replaceChildren(...v.nodes);scheduleFit();v.controls.forEach(([n,hidden,disabled])=>{n.hidden=hidden;n.disabled=disabled;});
     v.scroll.forEach(([n,x,y])=>{n.scrollLeft=x;n.scrollTop=y;});setHash();window.scrollTo(0,v.top);
     if(!filters.hidden)updateCounts();
     refreshViews(v.usageRevision!==usageRevision);
@@ -839,6 +839,29 @@
     });
     return {candidates,counts};
   }
+  // Measure on layout changes, not on every scroll. Changing a pane’s height
+  // while scrolling the page would move the boundary under the pointer.
+  let resizeFrame=0;
+  function fitPanes(){
+    const split=content?.querySelector('.gpe-split');if(!split)return;
+    const viewport=window.visualViewport;
+    let bottom=viewport?viewport.offsetTop+viewport.height:innerHeight;
+    const footer=document.getElementById('footer');
+    if(footer&&getComputedStyle(footer).position==='fixed'&&footer.offsetHeight)bottom=Math.min(bottom,footer.getBoundingClientRect().top);
+    const top=Math.max(0,split.getBoundingClientRect().top+window.scrollY);
+    const room=Math.max(260,Math.floor(bottom-top-40));
+    split.style.setProperty('--gpe-pane-height',room+'px');
+  }
+  function scheduleFit(){
+    if(!resizeFrame)resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;fitPanes();});
+  }
+  function watchLayout(bar){
+    window.addEventListener('resize',scheduleFit);
+    window.visualViewport?.addEventListener('resize',scheduleFit);
+    if(!window.ResizeObserver)return;
+    const observer=new ResizeObserver(scheduleFit);
+    for(const node of [bar,filters,report,...document.querySelectorAll('#header,#menu,#footer,#gp-explore>.gpe-sub')])if(node)observer.observe(node);
+  }
   function render(force=false){
     const q=search.value.trim(), browsing=!!(force||scope||tag||q);
     overviewButton.hidden=!browsing;
@@ -864,7 +887,7 @@
       list.append(el('h3','',(type==='docker'?'Docker containers':types[type][0])+' ('+rows.length+')'));
       for(const item of rows){const b=itemButton(item);b.dataset.gpeId=item.id;list.append(b);}
     }
-    split.append(list,pane);content.replaceChildren(split);details();
+    split.append(list,pane);content.replaceChildren(split);fitPanes();details();
     if(matches.some(i=>i.type==='docker'))updateChains(list);
   }
   function reset(browsing=true){historyViews.length=0;highlight=null;trail=[];position=-1;report.textContent='';setHash();render(browsing);}
@@ -890,7 +913,19 @@
       tool('mappings',action==='compare'?{ids,compare:true}:{containerId:ids[0]});return;
     }
     if(action==='disks'&&items.some(i=>i.diskName===params.get('disk'))){showDisk(params.get('disk'));return;}
-    render(!!id||params.has('q'));if(id){if(index.has(id))open(id);else report.textContent='This item is no longer in the catalogue.';}
+    const target=id&&index.get(id);
+    // Direct links start in the item's own category. In-page selections keep the current search.
+    if(target&&!search.value&&Object.hasOwn(types,target.type))scope=target.type;
+    render(!!id||params.has('q'));
+    if(!id)return;
+    if(!target){report.textContent='This item is no longer in the catalogue.';return;}
+    open(id);
+    const row=list.querySelector('[aria-current="true"][data-gpe-id]');
+    const scroller=row?.closest('.gpe-local-rows');
+    if(scroller&&scroller.clientHeight){
+      const bounds=row.getBoundingClientRect(),view=scroller.getBoundingClientRect();
+      if(bounds.bottom>view.bottom||bounds.top<view.top)scroller.scrollTop+=bounds.top-view.top-(view.height-bounds.height)/2;
+    }
   }
   async function load(){
     root.replaceChildren(el('p','sub','Loading the local catalogue…'));
@@ -929,7 +964,7 @@
       for(const notice of data.notices||[])root.append(el('p','sub',notice));
       content=el('div','content');root.append(content);
       favourites=ids('favourites');remember=read('remember',false)===true;recent=remember?ids('recent'):[];
-      ready=true;route();if(window.gpUsage)usageRequest('status');
+      watchLayout(bar);ready=true;route();if(window.gpUsage)usageRequest('status');
     }catch(_){ready=false;root.replaceChildren(el('p','','Could not load Explore. Check the server connection and try again.'),button('Retry',load));}
   }
   document.addEventListener('visibilitychange',()=>{

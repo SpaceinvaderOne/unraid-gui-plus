@@ -133,6 +133,10 @@ if ($ctsBarCss):
 window.CTS_BAR = <?=json_encode($ctsBar, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT)?>;</script>
 <script src="<?php autov('/plugins/gui.plus/js/tabs.js'); ?>"></script>
 <?php endif; ?>
+<?php if(in_array($task??'',['Share','ShareEdit','Shares'],true)): ?>
+<link rel="stylesheet" href="<?php autov('/plugins/gui.plus/css/share-tags.css'); ?>">
+<script src="<?php autov('/plugins/gui.plus/js/share-tags.js'); ?>"></script>
+<?php endif; ?>
 <?php if (($task ?? '') === 'Main' && !empty($ctsCfg['bar']['serverStorage'])): ?>
 <script src="<?php autov('/plugins/gui.plus/js/storage.js'); ?>"></script>
 <?php endif; ?>

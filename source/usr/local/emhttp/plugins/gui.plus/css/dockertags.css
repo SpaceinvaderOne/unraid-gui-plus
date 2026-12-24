@@ -51,7 +51,7 @@ html:is(.dark,.Theme--black,.Theme--gray) .ctt-manager{color-scheme:dark;--ctt-s
 
 .ctt-manager dialog .ctt-line label{flex:1}
 
-/* Tag names and colours belong in Manage tags. Ordering belongs in Quick filters. */
+/* Tag names and colours belong in Create and manage tags. Ordering belongs in Quick filters. */
 #cts .ctt-library .ctt-tag-row{grid-template-columns:minmax(110px,1fr) 6em 13em auto;grid-template-areas:'name usage colour delete' 'palette palette palette palette'}
 #cts .ctt-pin-picker .ctt-preview{padding:10px;border-radius:8px;background:var(--gui-soft)}
 #cts .ctt-pin-picker .ctt-preview:empty{display:none}
@@ -82,3 +82,12 @@ html:is(.dark,.Theme--black,.Theme--gray) .ctt-manager{color-scheme:dark;--ctt-s
  #cts .ctt-tabs button:nth-child(n+3){border-top:1px solid #8886}
  #cts .ctt-tabs button:nth-child(3):last-child{grid-column:1/-1}
 }
+
+#cts .ctt-assign input[type=search]{width:100%;height:38px}
+#cts .ctt-assign .ctt-choices{max-height:36vh;overflow:auto;gap:8px}
+#cts .ctt-assign .ctt-choices:empty{display:none}
+#cts .ctt-assign .ctt-choices label{cursor:pointer;overflow-wrap:anywhere;white-space:normal;min-width:0;padding:4px}
+#cts .ctt-assign input[type=checkbox]{accent-color:var(--gui-accent);flex:none}
+#cts .ctt-assign :is(h3,p,button){overflow-wrap:anywhere;white-space:normal;text-align:left}
+#cts .ctt-assign .ctt-line:last-child{justify-content:flex-end;margin-bottom:0}
+#cts .ctt-assign [role=status]{text-align:left;overflow-wrap:anywhere}
