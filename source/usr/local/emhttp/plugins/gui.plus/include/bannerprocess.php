@@ -55,7 +55,7 @@ function gb_decode(string $job,string $worker,string $input,array $request): arr
   if($rc!==0){throw new RuntimeException('Image processing rejected the upload: '.substr(trim($stderr),0,250));}
   // The unprivileged decoder's output is untrusted even after a clean exit.
   // Never let root follow a path the decoder supplied outside its output.
-  $allowed=['meta.json','image.png','still.png','thumbnail.png','source.png','first.png'];
+  $allowed=['meta.json','image.png','still.png','thumbnail.png','first.png'];
   foreach(scandir($job.'/output') as $f){
     if($f==='.'||$f==='..')continue;
     $path=$job.'/output/'.$f;$st=lstat($path);
@@ -70,6 +70,9 @@ function gb_decode(string $job,string $worker,string $input,array $request): arr
   }
   // Normalize names used by the serving layer.
   foreach(['image.png'=>'banner.png','thumbnail.png'=>'thumb.png'] as $from=>$to)if(is_file($job.'/output/'.$from))rename($job.'/output/'.$from,$job.'/output/'.$to);
+  // Crop from the original upload. A lossless copy of a photo can be many
+  // times larger. The final pass decodes it in the same sandbox.
+  if(($request['mode']??'')==='inspect'&&(!rename($job.'/input',$job.'/output/source.png')||!chmod($job.'/output/source.png',0600)))throw new RuntimeException('Could not keep the uploaded image.');
   return $meta;
 }
 function gb_install_output(array $processed,array $item): array {

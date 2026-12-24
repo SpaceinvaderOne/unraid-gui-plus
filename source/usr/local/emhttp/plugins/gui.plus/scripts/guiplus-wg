@@ -9,7 +9,7 @@ $_POST=[];$_GET=[];$_REQUEST=[];
 $helper=$docroot.'/webGui/include/update.wireguard.php';
 if(!is_file($helper)||!is_file('/etc/wireguard/'.$tunnel.'.conf'))exit(3);
 ob_start();require $helper;ob_end_clean();
-if(empty($dockerd)||!function_exists('newNet')||!function_exists('addDocker')||!function_exists('isNet')||!function_exists('dockerNet'))exit(4);
+if(empty($dockerd)||!function_exists('newNet')||!function_exists('addDocker')||!function_exists('isNet'))exit(4);
 [$table,$subnet]=newNet($tunnel);
 if($table!==200+(int)substr($tunnel,2)||$subnet!=='172.31.'.$table.'.0/24')exit(5);
 function gp_wg_ready(string $tunnel,string $subnet,int $table): bool {
@@ -26,13 +26,17 @@ function gp_wg_ready(string $tunnel,string $subnet,int $table): bool {
   return !preg_match('/linkdown|dead|unreachable|prohibit|blackhole/',$route)&&!str_contains($route,"\n")&&preg_match('/^default (?:via [0-9.]+ )?dev '.preg_quote($tunnel,'/').'(?: |$)/D',$route)===1;
 }
 if(!gp_wg_ready($tunnel,$subnet,$table))exit(6);
+// Stock dockerNet() filters by substring, so wg10 would hide a missing wg1.
+function gp_wg_absent(string $tunnel): bool {
+  return !array_filter(gp_bridge_docker('networks'),static fn($n)=>($n['Name']??'')===$tunnel);
+}
 if($operation==='preview'){
-  if(!dockerNet($tunnel))exit(7);
+  if(!gp_wg_absent($tunnel))exit(7);
   // The Docker bridge does not exist yet. Check forwarding after creation.
   echo 'verified';exit(0);
 }
 if($operation==='restore'){
-  if(!dockerNet($tunnel)||!gp_wg_ready($tunnel,$subnet,$table)||gp_bridge_conflict($tunnel,null)!=='')exit(7);
+  if(!gp_wg_absent($tunnel)||!gp_wg_ready($tunnel,$subnet,$table)||gp_bridge_conflict($tunnel,null)!=='')exit(7);
   // Native addDocker discards the created ID. Use its subnet and MTU but
   // retain the engine receipt. Never add routes or fall back to a plain bridge.
   $created=gp_bridge_docker('networks/create',$tunnel,$subnet);

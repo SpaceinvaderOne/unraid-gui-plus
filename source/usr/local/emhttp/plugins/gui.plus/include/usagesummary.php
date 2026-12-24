@@ -18,6 +18,7 @@ function gp_usage_summary(array $cache,array $names,array $roots): array {
       $absent=!empty($record['absent']);
       $mounted=!empty($meta['mounted']);
       $loc=['name'=>(string)$root,'mounted'=>$mounted];
+      if(!empty($record['hidden']))$loc['hidden']=true;
       if(!empty($record['historical']))$loc['historical']=true;
       if(!empty($record['dirtySince']))$loc['dirtySince']=$record['dirtySince'];
       $loc['method']=in_array($record['method']??null,['du','zfs','absent'],true)?$record['method']:'';
@@ -30,10 +31,11 @@ function gp_usage_summary(array $cache,array $names,array $roots): array {
         // measured value, including a confirmed absence. Failures stay partial.
         $stale=$held||!$mounted||!$valid||($record[$field.'Stale']??!empty($record['stale']));
         $refresh=$valid&&($record[$field.'Refresh']??(!empty($loc['historical'])||!empty($loc['dirtySince'])));
-        $loc[$field.'Stale']=$stale;
+        // The walk could not reach every child dataset, so the size is too low.
+        $loc[$field.'Stale']=$stale||($field==='size'&&!empty($record['hidden']));
         $loc[$field.'Refresh']=$refresh;
         if($refresh)$u[$field.'Refresh']=true;
-        if($stale)$u[$field.'Partial']=true;
+        if($loc[$field.'Stale'])$u[$field.'Partial']=true;
         if(!$valid||($absent&&$stale&&!$held))continue;
         // A former directory can contribute to the historical total, not
         // to a current absence or an addressable folder.
@@ -45,7 +47,7 @@ function gp_usage_summary(array $cache,array $names,array $roots): array {
           continue;
         }
         $u[$field]=($u[$field]??0)+$n;
-        if(!$stale&&!$refresh)$u[$field.'Fresh']=($u[$field.'Fresh']??0)+$n;
+        if(!$loc[$field.'Stale']&&!$refresh)$u[$field.'Fresh']=($u[$field.'Fresh']??0)+$n;
         $u[$field.'At']=max($u[$field.'At']??0,$at);
         $u[$field.'Oldest']=min($u[$field.'Oldest']??$at,$at);
       }

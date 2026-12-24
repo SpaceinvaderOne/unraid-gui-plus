@@ -18,4 +18,4 @@ $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 http_response_code($code);
 header('Content-Type: application/json');
 header('Cache-Control: no-store');
-echo json_encode($body, JSON_UNESCAPED_SLASHES);
+echo json_encode($body, JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);

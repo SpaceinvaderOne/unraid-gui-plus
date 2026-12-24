@@ -435,7 +435,7 @@
           const cell=row.insertCell();cell.textContent=key==='snapshots'&&!known(loc[key])?'—':amount(loc[key]);
           const field=key==='snapshots'?'space':key;
           if(known(loc[key])&&loc[field+'At'])cell.append(el('small','',when(loc[field+'At'])));
-          if(known(loc[key])&&staleFor(loc,field))cell.append(el('small','',loc.historical?'Historical':'Previous measurement'));
+          if(known(loc[key])&&staleFor(loc,field))cell.append(el('small','',loc.historical?'Historical':key==='size'&&loc.hidden?'Incomplete: a child dataset can’t be read':'Previous measurement'));
           else if(known(loc[key])&&loc[field+'Refresh']&&key!=='snapshots')cell.title='This location may have changed since it was measured.';
         }
       }

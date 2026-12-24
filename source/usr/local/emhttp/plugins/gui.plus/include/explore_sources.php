@@ -1,7 +1,7 @@
 <?php
 /* Native service metadata only. No searches or file probes under /mnt. GPL-3.0. */
 function cts_explore_engine(string $resource): array {
-  if (!in_array($resource,['containers/json?all=1','networks'],true)) throw new InvalidArgumentException();
+  if (!in_array($resource,['containers/json?all=1','networks'],true)&&!preg_match('~^containers/[a-f0-9]{64}/json$~D',$resource)) throw new InvalidArgumentException();
   $client=curl_init('http://localhost/'.$resource);$json='';
   curl_setopt_array($client,[CURLOPT_UNIX_SOCKET_PATH=>'/var/run/docker.sock',CURLOPT_PROXY=>'',CURLOPT_FOLLOWLOCATION=>false,
     CURLOPT_CONNECTTIMEOUT=>2,CURLOPT_TIMEOUT=>6,CURLOPT_WRITEFUNCTION=>function($c,$bytes)use(&$json){

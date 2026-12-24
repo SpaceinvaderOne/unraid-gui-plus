@@ -294,6 +294,21 @@ func encodePNG(im image.Image) ([]byte, error) {
 	err := png.Encode(&b, im)
 	return b.Bytes(), err
 }
+
+// encodePreview is only shown in the crop dialog, so shrink it rather than
+// reject a photo whose lossless copy is larger than the upload.
+func encodePreview(im image.Image) ([]byte, error) {
+	enc, err := encodePNG(im)
+	size := im.Bounds()
+	w, h := size.Dx(), size.Dy()
+	for limit := 2048; err != nil && limit >= 256; limit /= 2 {
+		ratio := math.Min(1, float64(limit)/float64(max(w, h)))
+		small := image.NewRGBA(image.Rect(0, 0, max(1, int(float64(w)*ratio)), max(1, int(float64(h)*ratio))))
+		scaleInto(small, im, Crop{0, 0, float64(w), float64(h)}, small.Bounds())
+		enc, err = encodePNG(small)
+	}
+	return enc, err
+}
 func rgbaStream(im image.Image) ([]byte, error) {
 	var out boundedBuffer
 	z := zlib.NewWriter(&out)
@@ -470,7 +485,6 @@ func Process(raw []byte, r Request) (map[string][]byte, Result, error) {
 	}
 	canvas := image.NewRGBA(image.Rect(0, 0, a.Width, a.Height))
 	var output bytes.Buffer
-	var source bytes.Buffer
 	var seq uint32
 	if a.Animated {
 		output.Write(signature)
@@ -482,21 +496,6 @@ func Process(raw []byte, r Request) (map[string][]byte, Result, error) {
 		put32(act, uint32(len(a.Frames)))
 		put32(act[4:], a.Plays)
 		_ = appendChunk(&output, "acTL", act)
-	}
-	if r.Mode == "inspect" && a.Animated {
-		source.Write(signature)
-		h := []byte{0, 0, 0, 0, 0, 0, 0, 0, 8, 6, 0, 0, 0}
-		put32(h, uint32(a.Width))
-		put32(h[4:], uint32(a.Height))
-		if err = appendChunk(&source, "IHDR", h); err != nil {
-			return nil, result, err
-		}
-		act := make([]byte, 8)
-		put32(act, uint32(len(a.Frames)))
-		put32(act[4:], a.Plays)
-		if err = appendChunk(&source, "acTL", act); err != nil {
-			return nil, result, err
-		}
 	}
 	for i, f := range a.Frames {
 		var img image.Image = static
@@ -517,44 +516,10 @@ func Process(raw []byte, r Request) (map[string][]byte, Result, error) {
 			op = draw.Over
 		}
 		draw.Draw(canvas, rect, img, img.Bounds().Min, op)
-		if r.Mode == "inspect" {
-			enc, e := encodePNG(canvas)
-			if e != nil {
-				return nil, result, e
-			}
-			if i == 0 {
-				files["first.png"] = enc
-			}
-			if !a.Animated {
-				files["source.png"] = enc
-			} else {
-				ctl := make([]byte, 26)
-				put32(ctl, uint32(i*2))
-				if i > 0 {
-					put32(ctl, uint32(i*2-1))
-				}
-				put32(ctl[4:], uint32(a.Width))
-				put32(ctl[8:], uint32(a.Height))
-				binary.BigEndian.PutUint16(ctl[20:], f.C.Num)
-				binary.BigEndian.PutUint16(ctl[22:], f.C.Den)
-				if e = appendChunk(&source, "fcTL", ctl); e != nil {
-					return nil, result, e
-				}
-				data, e := rgbaStream(canvas)
-				if e != nil {
-					return nil, result, e
-				}
-				if i == 0 {
-					e = appendChunk(&source, "IDAT", data)
-				} else {
-					fd := make([]byte, 4, len(data)+4)
-					put32(fd, uint32(i*2))
-					fd = append(fd, data...)
-					e = appendChunk(&source, "fdAT", fd)
-				}
-				if e != nil {
-					return nil, result, e
-				}
+		if r.Mode == "inspect" && i == 0 {
+			files["first.png"], err = encodePreview(canvas)
+			if err != nil {
+				return nil, result, err
 			}
 		}
 		renderRequest := r
@@ -629,12 +594,6 @@ func Process(raw []byte, r Request) (map[string][]byte, Result, error) {
 			return nil, result, err
 		}
 		files["image.png"] = output.Bytes()
-	}
-	if r.Mode == "inspect" && a.Animated {
-		if err = appendChunk(&source, "IEND", nil); err != nil {
-			return nil, result, err
-		}
-		files["source.png"] = source.Bytes()
 	}
 	return files, result, nil
 }

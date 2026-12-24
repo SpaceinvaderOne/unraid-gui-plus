@@ -29,6 +29,8 @@ type result struct {
 	Method    string `json:"method"`
 	Absent    bool   `json:"absent"`
 	GUID      string `json:"guid,omitempty"`
+	// Space counts a child filesystem that a walk of the share cannot reach.
+	Hidden bool `json:"hidden,omitempty"`
 }
 type mount struct{ ID, FS, Source, Root, Device string }
 type mounts map[string]mount
@@ -119,6 +121,9 @@ func add(a *int64, b int64) error {
 	*a += b
 	return nil
 }
+
+// Check every mounted child against the mount table. Volumes, unmounted and
+// legacy children have no path here, but still count in their parent's used.
 func zfsTotals(raw []byte, table mounts, dir string, withGUID ...bool) (result, error) {
 	var guid string
 	fields := 6
@@ -126,41 +131,60 @@ func zfsTotals(raw []byte, table mounts, dir string, withGUID ...bool) (result, 
 		fields = 7
 	}
 	seen := map[string]bool{}
+	source := table[dir].Source
+	found, hidden := false, false
 	var snapshots, used int64
 	for _, line := range strings.Split(strings.TrimSuffix(string(raw), "\n"), "\n") {
 		cols := strings.Split(line, "\t")
-		if len(cols) != fields || cols[1] != "filesystem" || cols[4] != "yes" {
+		if len(cols) != fields || seen[cols[0]] || (cols[1] != "filesystem" && cols[1] != "volume") {
 			return result{}, invalid
 		}
-		path := cols[5]
+		name, path, mounted := cols[0], cols[5], cols[1] == "filesystem" && cols[4] == "yes"
+		if name == source {
+			if !mounted || path != dir {
+				return result{}, invalid
+			}
+			found = true
+		} else if !strings.HasPrefix(name, source+"/") {
+			return result{}, invalid
+		}
 		if fields == 7 {
 			id, err := strconv.ParseUint(cols[6], 10, 64)
 			if err != nil || id == 0 {
 				return result{}, invalid
 			}
-			if path == dir {
+			if name == source {
 				guid = cols[6]
 			}
 		}
-		m, ok := table[path]
-		if !ok || seen[path] || cols[0] != m.Source || !(path == dir || strings.HasPrefix(path, dir+"/")) {
-			return result{}, invalid
+		if mounted && (path == dir || strings.HasPrefix(path, dir+"/")) {
+			if m, ok := table[path]; !ok || name != m.Source {
+				return result{}, invalid
+			}
+		} else if cols[1] == "filesystem" {
+			hidden = true
 		}
-		seen[path] = true
+		seen[name] = true
 		u, e := strconv.ParseInt(cols[2], 10, 64)
 		ss, e2 := strconv.ParseInt(cols[3], 10, 64)
 		if e != nil || e2 != nil || u < 0 || ss > u || add(&snapshots, ss) != nil {
 			return result{}, invalid
 		}
 		// Parent used already includes descendants, snapshots and reservations.
-		if path == dir {
+		if name == source {
 			used = u
 		}
 	}
-	if !seen[dir] || len(seen) != len(table)-1 || snapshots > used {
+	if !found || snapshots > used {
 		return result{}, invalid
 	}
-	return result{Space: &used, Snapshots: &snapshots, Method: "zfs", GUID: guid}, nil
+	// Every mount below the share must belong to a dataset that was listed.
+	for path, m := range table {
+		if strings.HasPrefix(path+"/", dir+"/") && !seen[m.Source] {
+			return result{}, invalid
+		}
+	}
+	return result{Space: &used, Snapshots: &snapshots, Method: "zfs", GUID: guid, Hidden: hidden}, nil
 }
 
 const maxZFSOutput = 8 << 20
@@ -273,14 +297,20 @@ func (c *counter) walk(f *os.File, info os.FileInfo, dir string, table mounts, d
 	}
 	for {
 		names, err := f.Readdirnames(256)
-		if err == io.EOF {
+		// Linux returns ENOENT when the open directory itself has been deleted.
+		if err == io.EOF || (depth > 0 && errors.Is(err, os.ErrNotExist)) {
 			return nil
 		}
 		if err != nil {
 			return err
 		}
 		for _, name := range names {
+			// A busy share deletes files while it is being counted. Like du,
+			// carry on without an entry that has gone.
 			child, err := statAt(f, name)
+			if errors.Is(err, os.ErrNotExist) {
+				continue
+			}
 			if err != nil {
 				return err
 			}
@@ -295,6 +325,9 @@ func (c *counter) walk(f *os.File, info os.FileInfo, dir string, table mounts, d
 				continue
 			}
 			sub, err := openAt(f, name)
+			if errors.Is(err, os.ErrNotExist) {
+				continue
+			}
 			if err != nil {
 				return err
 			}

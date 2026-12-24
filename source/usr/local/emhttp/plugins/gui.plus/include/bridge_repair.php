@@ -22,7 +22,7 @@ function gp_repair_api(string $op,string $id,string $name='',?object $body=null)
   if($op==='create'||$op==='rename')curl_setopt_array($c,[CURLOPT_POST=>true,CURLOPT_HTTPHEADER=>['Content-Type: application/json'],CURLOPT_POSTFIELDS=>$body?json_encode($body,JSON_THROW_ON_ERROR):'']);
   $ok=curl_exec($c);$code=curl_getinfo($c,CURLINFO_RESPONSE_CODE);
   if($op==='image'&&$ok&&$code===404)throw new GpMissingImage('Image missing. Restore the image in Docker, then recheck.');
-  if(!$ok||$code!==match($op){'create'=>201,'rename','retire'=>204,default=>200})throw new RuntimeException('Docker did not confirm '.$op.' (HTTP '.$code.').');
+  if(!$ok||$code!==match($op){'create'=>201,'rename','retire'=>204,default=>200})throw new RuntimeException('Docker did not confirm '.$op.' (HTTP '.$code.').',$ok?$code:0);
   if(in_array($op,['rename','retire'],true))return (object)[];
   $out=json_decode($raw);if(!is_object($out))throw new RuntimeException('Docker returned an incomplete response.');return $out;
 }
@@ -45,30 +45,9 @@ function gp_repair_pull(string $ref): void {
     [0=>['file','/dev/null','r'],1=>['file','/dev/null','w'],2=>['file','/dev/null','w']],$pipes);
   if(!is_resource($proc)||proc_close($proc)!==0)throw new RuntimeException('Download failed. The original container was not changed.');
 }
-// Short-lived, server-side evidence of a completed GUI Plus pull. It is not
-// approval to update any container. Each new ID needs explicit consent.
-function gp_image_receipt(string $ref,?string $save=null): ?string {
-  $file=cts_paths()['work'].'/pull-'.hash('sha256',$ref).'.json';
-  if($save!==null){
-    if(!cts_write_file($file,json_encode(['id'=>$save,'expires'=>time()+3600])))throw new RuntimeException('Could not record the downloaded image. Review in Docker.');
-    return $save;
-  }
-  $record=json_decode((string)@file_get_contents($file),true);
-  return ($record['expires']??0)>time()?($record['id']??null):null;
-}
-function gp_repair_resolve_image(object $c,callable $api): array {
-  try{return [gp_repair_image_state($c,$api),null];}
-  catch(RuntimeException $e){
-    $id=gp_image_receipt($c->Config->Image);
-    if(!$id||$api('image',$c->Config->Image)->Id!==$id)throw $e;
-    try{$api('image',$c->Image);}catch(GpMissingImage $missing){return [false,$id];}
-    throw $e;
-  }
-}
 function gp_repair_confirmed(array $plan,string $token,bool $consent,callable $api,callable $pull,callable $refresh): array {
   $p=$plan['public'];
   if(!$token||!hash_equals($p['token'],$token)||$p['missing'])throw new RuntimeException('Configuration changed. Recheck before restoring.');
-  if(!empty($p['reuse'])&&!$consent)throw new RuntimeException('Select the downloaded image to confirm the change.');
   if(!$p['download'])return gp_repair_execute($plan,$token,$api);
   if(!$consent||isset($plan['resumeId']))throw new RuntimeException('Select the missing image to approve its download.');
   $ref=$plan['original']->Config->Image;
@@ -76,8 +55,10 @@ function gp_repair_confirmed(array $plan,string $token,bool $consent,callable $a
   $pull($ref);
   $image=$api('image',$ref);
   if(!preg_match('/^sha256:[a-f0-9]{64}$/D',$image->Id??''))throw new RuntimeException('Download could not be verified.');
-  gp_image_receipt($ref,$image->Id);
-  $fresh=$refresh($p['name'],false,$image->Id);
+  // The saved container settings include defaults from the image it was created
+  // with (PATH, entrypoint, command). They can break a different version.
+  if($image->Id!==$plan['original']->Image)throw new RuntimeException('The download is a different version of the image, so nothing was replaced. In Docker, edit '.$p['name'].' and select Apply to rebuild it.');
+  $fresh=$refresh($p['name']);
   if($fresh['public']['fingerprint']!==$p['fingerprint']||$fresh['body']->NetworkingConfig!=$plan['body']->NetworkingConfig||isset($fresh['resumeId']))throw new RuntimeException('Configuration changed during download. Recheck before restoring.');
   return gp_repair_execute($fresh,$fresh['public']['token'],$api);
 }
@@ -156,7 +137,7 @@ function gp_repair_template(string $name): array {
   if(count($found)!==1)throw new RuntimeException('A single matching saved template is required.');
   return $found[0];
 }
-function gp_repair_plan(string $name,bool $preview=false,?string $downloadedId=null): array {
+function gp_repair_plan(string $name,bool $preview=false): array {
   if($notice=gp_bridge_review())throw new RuntimeException($notice);
   if(!cts_valid_container_name($name))throw new RuntimeException('Invalid container name.');
   [$xml,$hash]=gp_repair_template($name);[$networks,$containers]=gp_bridge_inventory();$net=gp_reapply_network($xml);
@@ -177,12 +158,7 @@ function gp_repair_plan(string $name,bool $preview=false,?string $downloadedId=n
     $networks[$net]['wgVerified']=true;
   }
   $plan=gp_reapply_prepare($c,$xml,$networks[$net],$name);
-  $download=false;
-  if($downloadedId===null)[$download,$downloadedId]=gp_repair_resolve_image($c,'gp_repair_api');
-  if($downloadedId!==null){
-    if(gp_repair_api('image',$c->Config->Image)->Id!==$downloadedId)throw new RuntimeException('Downloaded image changed. Recheck before restoring.');
-    $plan['expectedImage']=$downloadedId;
-  }
+  $download=gp_repair_image_state($c,'gp_repair_api');
   $rollback=$name.'-gp-rollback-'.substr($c->Id,0,10);$stage=$name.'-gp-stage-'.substr($c->Id,0,10);
   if(isset($containers[$rollback]))throw new RuntimeException('A previous recovery container needs review.');
   $plan+=['original'=>$c,'stage'=>$stage,'templateHash'=>$hash];
@@ -194,8 +170,8 @@ function gp_repair_plan(string $name,bool $preview=false,?string $downloadedId=n
   }
   $portList=[];foreach($plan['ports'] as $target=>$bindings)foreach($bindings as $bind)$portList[]=$bind->HostPort.' → '.$target;
   $fingerprint=hash('sha256',json_encode([$hash,$c->Id,$c->Image,$c->State->FinishedAt,$c->HostConfig,$c->Config,$c->NetworkSettings->Networks],JSON_THROW_ON_ERROR));
-  $token=hash('sha256','retire-v3:'.($download?'download':($downloadedId??'local')).':'.$fingerprint.':'.$networks[$net]['id'].':'.($plan['resumeId']??'new'));
-  return $plan+['public'=>['name'=>$name,'network'=>$net,'networkId'=>$networks[$net]['id'],'stageId'=>$plan['resumeId']??null,'stale'=>$c->HostConfig->NetworkMode===$net,'ports'=>$portList,'download'=>$download,'reuse'=>$downloadedId!==null&&$downloadedId!==$c->Image,'imageId'=>$downloadedId??$c->Image,'repository'=>$c->Config->Image,'image'=>substr($downloadedId??$c->Image,7,12),'rollback'=>$rollback,'token'=>$token,'fingerprint'=>$fingerprint,'missing'=>$missing,'resume'=>isset($plan['resumeId'])]];
+  $token=hash('sha256','retire-v3:'.($download?'download':'local').':'.$fingerprint.':'.$networks[$net]['id'].':'.($plan['resumeId']??'new'));
+  return $plan+['public'=>['name'=>$name,'network'=>$net,'networkId'=>$networks[$net]['id'],'stageId'=>$plan['resumeId']??null,'stale'=>$c->HostConfig->NetworkMode===$net,'ports'=>$portList,'download'=>$download,'imageId'=>$c->Image,'repository'=>$c->Config->Image,'image'=>substr($c->Image,7,12),'rollback'=>$rollback,'token'=>$token,'fingerprint'=>$fingerprint,'missing'=>$missing,'resume'=>isset($plan['resumeId'])]];
 }
 // Docker omits false ReadOnly values on inspect. Do not change the request
 // object or normalise other flags (particularly NoCopy and read-only mounts).
@@ -248,7 +224,7 @@ function gp_repair_full_config(object $candidate,array $plan): void {
 }
 function gp_repair_check(object $candidate,array $plan): void {
   $body=$plan['body'];$original=$plan['original'];$net=$plan['network'];
-  if($candidate->Image!==($plan['expectedImage']??$original->Image)||$candidate->State->Running||$candidate->State->Status!=='created'||$candidate->HostConfig->NetworkMode!==$net||!isset($candidate->NetworkSettings->Networks->{$net}))throw new RuntimeException('Image, state or bridge verification failed.');
+  if($candidate->Image!==$original->Image||$candidate->State->Running||$candidate->State->Status!=='created'||$candidate->HostConfig->NetworkMode!==$net||!isset($candidate->NetworkSettings->Networks->{$net}))throw new RuntimeException('Image, state or bridge verification failed.');
   $endpoint=$candidate->NetworkSettings->Networks->{$net};
   if(!empty($endpoint->EndpointID)||!empty((array)($endpoint->IPAMConfig??[]))||!empty($endpoint->Links)||!empty((array)($endpoint->DriverOpts??[]))||!empty($endpoint->GwPriority))throw new RuntimeException('Unexpected network endpoint settings.');
   $expectedId=$body->NetworkingConfig->EndpointsConfig->{$net}->NetworkID;
@@ -310,7 +286,7 @@ function gp_repair_discard_new(array $plan,string $id,callable $api): bool {
   try{
     gp_repair_original($api('container',$plan['public']['name']),$plan['original'],$plan['public']['name']);
     $c=$api('container',$id);
-    if($c->Id!==$id||$c->Name!=='/'.$plan['stage']||$c->Image!==($plan['expectedImage']??$plan['original']->Image)||
+    if($c->Id!==$id||$c->Name!=='/'.$plan['stage']||$c->Image!==$plan['original']->Image||
       $c->State->Status!=='created'||$c->State->Running!==false||$c->State->Paused!==false||
       !str_starts_with($c->State->StartedAt??'','0001-01-01T00:00:00'))return false;
     $api('retire',$id);return true;
@@ -343,8 +319,9 @@ function gp_repair_execute(array $plan,string $token,callable $api,?callable $co
     if(isset($created->Id)&&gp_repair_discard_new($plan,$created->Id,$api))throw new RuntimeException($why.' The original is unchanged. The temporary container has been removed.');
     throw new RuntimeException($why.' The original hasn’t been replaced. Check for '.$stage.' in Docker before retrying.');
   }
+  $swapped=false;
   try{
-    $api('rename',$old->Id,$rollback);
+    $api('rename',$old->Id,$rollback);$swapped=true;
     $api('rename',$candidate->Id,$name);
     $final=$api('container',$name);$backup=$api('container',$rollback);
     if($final->Id!==$candidate->Id||$final->Name!=='/'.$name||$backup->Id!==$old->Id||$backup->Name!=='/'.$rollback||$backup->State->Running||$backup->State->Status!==$old->State->Status||$backup->State->FinishedAt!==$old->State->FinishedAt)throw new RuntimeException('Name verification failed.');
@@ -355,13 +332,24 @@ function gp_repair_execute(array $plan,string $token,callable $api,?callable $co
     if($verified->Name!=='/'.$name||$verified->Id!==$candidate->Id)throw new RuntimeException('Replacement changed.');
     gp_repair_check($verified,$plan);
   }catch(Throwable $e){
+    $restored=false;
     try{
       $original=$api('container',$old->Id);$replacement=$api('container',$candidate->Id);
       if($original->Name==='/'.$rollback&&!$original->State->Running&&!$replacement->State->Running){
         if($replacement->Name==='/'.$name)$api('rename',$candidate->Id,$stage);
         $api('rename',$old->Id,$name);
       }
+      // Clear the record only when both containers are proved to be back where
+      // they started. If the first rename gave no clear answer, Docker could
+      // still finish it, so keep the record for a manual review. A 4xx reply
+      // is a clear refusal.
+      if(!$swapped&&($e->getCode()<400||$e->getCode()>499))throw new RuntimeException('Rename not confirmed.');
+      gp_repair_original($api('container',$name),$old,$name);
+      $staged=$api('container',$candidate->Id);
+      if($staged->Name!=='/'.$stage||$staged->State->Running)throw new RuntimeException('Staged container needs review.');
+      $restored=@unlink(gp_bridge_journal_path());
     }catch(Throwable $ignored){}
+    if($restored)throw new RuntimeException(($e instanceof RuntimeException?$e->getMessage():'Docker couldn’t verify the replacement.').' The original has been put back. The temporary container '.$stage.' remains for the next attempt. Select Check again to retry.');
     throw new RuntimeException('Name swap could not be verified. Check '.$name.', '.$rollback.' and '.$stage.'. Neither container was deleted.');
   }
   // Never roll back a swap on an ambiguous DELETE response. Docker refuses

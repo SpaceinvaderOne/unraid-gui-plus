@@ -79,7 +79,7 @@
     const rows=present.filter(r=>r.value>0).sort((a,b)=>b.value-a.value);
     const total=rows.reduce((sum,r)=>sum+r.value,0), times=measurements.map(r=>r.time).filter(t=>t>0);
     const stale=present.some(r=>r.stale);
-    if(stale)host.append(element('p','sub','Some figures are from an earlier calculation and need checking.'));
+    if(stale)host.append(element('p','sub','Some figures are incomplete or from an earlier calculation.'));
     if (!total) {
       const empty=missing.length?'Calculate share sizes on the Shares page to check how much space these shares use.':'No space recorded for these shares on this disk.';
       host.append(element('p','empty-usage',empty));
@@ -102,7 +102,7 @@
         }
         if(other)key.setAttribute('aria-expanded','false');
         key.style.setProperty('--gpe-tone',tone);key.classList.add('gpe-size-key');
-        key.append(element('span','dot'),element('strong','',name+(row.stale?' (earlier)':'')),element('span','',bytes(row.value)),element('small','',fraction<.1?'<0.1%':Number(fraction.toFixed(1))+'%'));
+        key.append(element('span','dot'),element('strong','',name+(row.stale?(metric==='size'&&row.loc?.hidden?' (incomplete)':' (earlier)'):'')),element('span','',bytes(row.value)),element('small','',fraction<.1?'<0.1%':Number(fraction.toFixed(1))+'%'));
         if(row.time)key.title='Calculated '+date(row.time);
         wrap.append(key);const a=folder(row.loc,row.share);if(a)wrap.append(a);
         (expanded?extra:legend).append(wrap);

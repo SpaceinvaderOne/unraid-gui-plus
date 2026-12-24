@@ -1,5 +1,7 @@
 <?php
 /* Check local IPv4 routing without sending traffic or changing interfaces. GPL-3.0. */
+// The check itself failed. This blocks changes but is not evidence of a conflict.
+const GP_BRIDGE_UNKNOWN='Couldn’t verify the Docker bridge. Check your network settings and try again.';
 
 // Share only within one read-only scan. Never reuse this after changing Docker.
 function gp_bridge_snapshot(): callable {
@@ -52,7 +54,7 @@ function gp_bridge_conflict(string $name,?array $network,?callable $query=null,b
   if(!$wg&&preg_match('/^wg(?:$|[0-9])/iD',$name))return 'Check this tunnel in VPN Manager.';
   // Docker chooses the address pool for new ordinary bridges. Check it after creation.
   if(!$wg&&$network===null)return '';
-  $unknown='Couldn’t verify the Docker bridge. Check your network settings and try again.';
+  $unknown=GP_BRIDGE_UNKNOWN;
   try{
     $device='';$gateway='';$cidr=$wg?'172.31.'.(200+(int)substr($name,2)).'.0/24':'';
     if($network!==null){
@@ -92,13 +94,14 @@ function gp_bridge_conflict(string $name,?array $network,?callable $query=null,b
       $dst=$r['dst']??'';if($dst==='default'||$dst==='0.0.0.0/0')continue;
       [$low,$high]=gp_bridge_range(str_contains($dst,'/')?$dst:$dst.'/32');
       if($low>$last||$high<$first)continue;
-      // A less specific remote route needn't own this subnet. Linked prefixes do.
-      if(($low<$first||$high>$last)&&($r['scope']??'')!=='link')continue;
+      // The bridge's own prefix wins over any broader route, including the
+      // link-scope routes a VPN adds. The lookups below prove the result.
+      if($low<=$first&&$high>=$last&&($low<$first||$high>$last))continue;
       if($device===''||($r['dev']??'')!==$device||isset($r['gateway'])||isset($r['multipath'])||isset($r['nexthops'])||($r['type']??'unicast')!=='unicast')return $conflict;
       if($low===$first&&$high===$last&&($r['scope']??'')==='link')$connected=true;
     }
     if($network===null)return '';
-    if(!$owned||!$connected)return $unknown;
+    if(!$owned||!$connected)return 'The Docker bridge has lost its address or route. Restart Docker, then check again.';
     // An inactive tunnel has no input interface for a simulated reply. Only
     // defer the live lookups; subnet ownership must pass before activation.
     if($wg&&$beforeStart)return '';
