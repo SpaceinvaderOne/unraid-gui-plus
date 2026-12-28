@@ -186,7 +186,7 @@
     const eligible=g=>!data.review&&!g.conflict&&!g.reason&&(!g.wireguard||g.vpnStatus==='ready');
     const single=groups.filter(eligible).length===1;
     const resumed=plan=>!!(plan.resume||plan.stageId);
-    const defaultChoice=j=>!j.plan.download&&!j.plan.reuse&&(j.network?j.network.box.checked:single);
+    const defaultChoice=j=>!j.plan.download&&(j.network?j.network.box.checked:single);
     const progress=el('div',null,'gp-net-progress');progress.setAttribute('role','status');
     const details=el('details');details.append(el('summary','Details'));
     function sync(){
@@ -194,14 +194,13 @@
       for(const j of jobs){
         j.box.disabled=!j.plan||!!(j.network&&!j.network.box.checked);
         if(j.box.disabled)j.box.checked=false;
-        if(j.plan)j.state.textContent=j.box.disabled?'Tick '+j.group.name+' to reconnect.':j.plan.download?'Download required':j.plan.reuse?'Downloaded image':resumed(j.plan)?'Ready to resume the previous recovery.':'Ready';
+        if(j.plan)j.state.textContent=j.box.disabled?'Tick '+j.group.name+' to reconnect.':j.plan.download?'Download required':resumed(j.plan)?'Ready to resume the previous recovery.':'Ready';
         if(j.detail)j.detail.hidden=!j.box.checked;
       }
       const selected=jobs.filter(j=>j.plan&&j.box.checked&&!j.box.disabled),count=selected.length;
       const missing=networks.filter(n=>n.box.checked&&!n.group.exists).length;
       const pulls=new Set(jobs.filter(j=>j.plan?.download&&j.box.checked&&!j.box.disabled).map(j=>j.plan.repository));
-      const reuse=jobs.some(j=>j.plan?.reuse&&j.box.checked&&!j.box.disabled);
-      downloads.textContent=pulls.size?(pulls.size===1?'1 image':pulls.size+' images')+' will be downloaded. This may update the application.':reuse?'Using a recently downloaded image may update the application.':'';
+      downloads.textContent=pulls.size?(pulls.size===1?'1 image':pulls.size+' images')+' will be downloaded. GUI Plus will only reconnect a container if its image matches the original.':'';
       warning.hidden=!count;details.hidden=!count;
       submit.hidden=!networks.length&&!jobs.some(j=>j.plan)&&!loading;submit.disabled=loading||(!count&&!missing)||missing>25;
       if(!data.review&&groups.length)msg.textContent=missing>25?'Choose up to 25 networks at a time.':'';
@@ -215,7 +214,7 @@
       if(!blocked&&!group.exists){
         const box=el('input');box.type='checkbox';if(group.wireguard)box.setAttribute('aria-label','Select '+group.name);box.checked=!!group.wireguard&&groups.length===1;
         network={box,group};networks.push(network);heading.append(box);
-        box.onchange=()=>{for(const j of jobs)if(j.group===group&&j.plan)j.box.checked=box.checked&&!j.plan.download&&!j.plan.reuse;sync();};
+        box.onchange=()=>{for(const j of jobs)if(j.group===group&&j.plan)j.box.checked=box.checked&&!j.plan.download;sync();};
       }
       if(network){
         network.box.id='gp-net-pick-'+networks.length;
@@ -311,14 +310,14 @@
           const shared=plan.download&&pulled.has(plan.repository);
           if(!j.group.exists||shared){
             const fresh=await request('bridgeplan',{container:j.ref.name});
-            const sameImage=shared?!fresh.download&&fresh.imageId===pulled.get(plan.repository):
-              !!fresh.download===!!plan.download&&!!fresh.reuse===!!plan.reuse&&fresh.imageId===plan.imageId;
+            const sameImage=shared?!fresh.download&&fresh.imageId===plan.imageId&&fresh.imageId===pulled.get(plan.repository):
+              !!fresh.download===!!plan.download&&fresh.imageId===plan.imageId;
             const expectedId=plan.missing?created.get(j.group.name):plan.networkId;
             if(!sameImage||fresh.stageId!==plan.stageId||fresh.networkId!==expectedId||fresh.repository!==plan.repository||fresh.missing||fresh.name!==plan.name||fresh.network!==plan.network||!plan.fingerprint||fresh.fingerprint!==plan.fingerprint)throw Error('Configuration changed. Review again.');
             plan=fresh;
           }
           if(plan.download)j.state.textContent='Downloading…';
-          const result=await request('bridgerepair',{container:j.ref.name,token:plan.token,confirm:'replace-and-retire',download:(j.plan.download||j.plan.reuse)?'approved':'no'});
+          const result=await request('bridgerepair',{container:j.ref.name,token:plan.token,confirm:'replace-and-retire',download:j.plan.download?'approved':'no'});
           if(!result.retired)throw Error('Check the replacement in Docker.');
           if(plan.download&&result.imageId)pulled.set(plan.repository,result.imageId);
           j.state.textContent='Reconnected';done.push(j);

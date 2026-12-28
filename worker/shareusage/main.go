@@ -256,6 +256,20 @@ func (c *counter) count(info os.FileInfo) error {
 	return add(&c.space, st.Blocks*512)
 }
 
+// An ordinary entry can vanish between readdir, lstat and open. A missing
+// mount point or its parent means the storage view is no longer reliable.
+func vanishedChild(err error, path string, table mounts) bool {
+	if !errors.Is(err, syscall.ENOENT) {
+		return false
+	}
+	for target := range table {
+		if target == path || strings.HasPrefix(target, path+"/") {
+			return false
+		}
+	}
+	return true
+}
+
 // Hold a directory descriptor across each operation. Never open data files,
 // follow symlinks or rely on an untrusted entry's declared directory type.
 func (c *counter) walk(f *os.File, info os.FileInfo, dir string, table mounts, depth int, expected mount) error {
@@ -280,11 +294,14 @@ func (c *counter) walk(f *os.File, info os.FileInfo, dir string, table mounts, d
 			return err
 		}
 		for _, name := range names {
+			path := dir + "/" + name
 			child, err := statAt(f, name)
 			if err != nil {
+				if vanishedChild(err, path, table) {
+					continue
+				}
 				return err
 			}
-			path := dir + "/" + name
 			if _, mounted := table[path]; !mounted && !(expected.FS == "btrfs" && child.IsDir()) && child.Sys().(*syscall.Stat_t).Dev != info.Sys().(*syscall.Stat_t).Dev {
 				return invalid
 			}
@@ -296,6 +313,9 @@ func (c *counter) walk(f *os.File, info os.FileInfo, dir string, table mounts, d
 			}
 			sub, err := openAt(f, name)
 			if err != nil {
+				if vanishedChild(err, path, table) {
+					continue
+				}
 				return err
 			}
 			actual, err := sub.Stat()
@@ -353,6 +373,11 @@ func measureWithProgress(root, share, mode string, table mounts, zfs func(mounts
 	c := counter{seen: map[inode]bool{}, limit: maxLinkedInodes, progress: progress}
 	if err = c.walk(f, info, dir, table, 0, table[root]); err != nil {
 		return result{}, err
+	}
+	// A descriptor stays valid even if the share is renamed during the walk.
+	current, err := statAt(base, share)
+	if err != nil || !os.SameFile(info, current) {
+		return result{}, invalid
 	}
 	out.Size = &c.size
 	if !dataset {

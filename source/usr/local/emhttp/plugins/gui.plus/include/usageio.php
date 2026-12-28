@@ -23,15 +23,20 @@ function gp_usage_cancelled(string $token): bool {
   return !gp_usage_safe()||($token!==''&&(gp_usage_read(gp_usage_work().'/cancel.json')['token']??'')===$token);
 }
 function gp_usage_roots(): array {return gp_usage_guard_roots(gp_usage_inventory()[1]);}
-function gp_usage_preflight(string $token,string $epoch,array $roots,string $key,bool $wake,bool $persist=false): void {
+// A missing location only defers that location. Cancellation, maintenance and
+// lifecycle changes still stop the whole job, including any staged results.
+function gp_usage_preflight(string $token,string $epoch,array $roots,string $key,bool $wake,bool $persist=false): string {
   if(gp_usage_cancelled($token)||gp_usage_epoch()!==$epoch)throw new RuntimeException('Calculation stopped. Previous results retained.');
   $all=gp_usage_roots();
   if($persist&&$key==='user'){
     if(gp_usage_target($all)!=='user'||gp_usage_store_generation($all,$key)!==gp_usage_store_generation($roots,$key))throw new RuntimeException('Storage has changed.');
-    return;
+    return '';
   }
   $live=$all[$key]??null;
-  if(!$live||!$live['mounted']||$live['generation']!==$roots[$key]['generation']||(!$wake&&!$live['awake'])||($persist&&!$live['persistent']))throw new RuntimeException('Storage has changed. Previous results retained.');
+  $valid=$live&&$live['mounted']&&$live['generation']===$roots[$key]['generation'];
+  if($persist&&(!$valid||!$live['awake']||!$live['persistent']))throw new RuntimeException('Storage has changed. Previous results retained.');
+  if(!$valid)return 'changed';
+  return !$wake&&!$live['awake']?'sleeping':'';
 }
 // A separate process group prevents a blocked pipe or a surviving ZFS child
 // from holding the lifecycle lock. Bound both streams and drain while running.

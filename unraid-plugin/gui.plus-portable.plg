@@ -3,7 +3,7 @@
 <!DOCTYPE PLUGIN [
 <!ENTITY name      "gui.plus">
 <!ENTITY author    "SpaceinvaderOne">
-<!ENTITY version   "2026.12.24.1042">
+<!ENTITY version   "2026.12.27.1529">
 <!ENTITY launch    "Settings/GUIPlus">
 <!-- Base URL for plugin updates and package downloads. -->
 <!ENTITY repo      "https://raw.githubusercontent.com/SpaceinvaderOne/unraid-gui-plus/main">
@@ -11,7 +11,7 @@
 <!ENTITY packURL   "&repo;/packages/pluginmain/&name;-&version;-x86_64.txz">
 <!ENTITY source    "/boot/config/plugins/&name;/&name;">
 <!-- Version and checksum must describe the package named by this manifest. -->
-<!ENTITY MD5       "8aef8ca1cd418ccd851198fa520ecb36">
+<!ENTITY MD5       "9782fc77ca97230a5444f7771404b963">
 <!ENTITY here    "/boot/gui.plus-install">
 ]>
 
@@ -22,7 +22,7 @@
     1. mkdir -p /boot/gui.plus-install
     2. copy both files into it:
          gui.plus-portable.plg (save as gui.plus.plg)
-         gui.plus-2026.12.24.1042-x86_64.txz
+         gui.plus-2026.12.27.1529-x86_64.txz
     3. plugin install /boot/gui.plus-install/gui.plus.plg
   For an existing installation, use the current registered filename throughout.
   Both files can be deleted afterwards. Everything else behaves exactly as a
@@ -31,6 +31,16 @@
 -->
 <CHANGES>
 ##GUI Plus
+
+###2026.12.27.1529
+- Leave dedicated internal boot pools out of storage totals, Explore and share calculations. Data pools on the same drives still count.
+
+###2026.12.25.1707
+- Keep measurements from other disks if one becomes unavailable. Skip temporary files that disappear during a calculation.
+- Review and save a damaged schedule with automatic calculations switched off.
+- Crop large photos from the original upload. Keep banner settings usable if an image is missing and check interrupted updates before showing the artwork.
+- Match WireGuard network names exactly. Reconnect a container only with its original image and allow another attempt after a verified rollback.
+- Keep numeric favourites and banner IDs as text. Release command locks when the command finishes, even if a background process continues.
 
 ###2026.12.24.1042
 - Create a tag and add it to several containers, VMs, shares or plugins in one go.
@@ -58,7 +68,7 @@ Released under the GPL-3.0.
 
 <!-- SOURCE PACKAGE: separate paths keep the working boot package during staging. -->
 <FILE Name="/boot/config/plugins/&name;/packages/&version;/&name;.txz">
-<LOCAL>&here;/gui.plus-2026.12.24.1042-x86_64.txz</LOCAL>
+<LOCAL>&here;/gui.plus-2026.12.27.1529-x86_64.txz</LOCAL>
 </FILE>
 
 <!-- POST-INSTALL SCRIPT: runs at install, update, and every boot -->

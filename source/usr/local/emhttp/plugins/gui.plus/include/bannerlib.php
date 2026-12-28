@@ -86,7 +86,7 @@ function gb_items(): array {
   $library=gb_read('library');$catalogue=gb_catalogue();$records=[];
   foreach($catalogue as $b)if(gb_id($b['id']??null))$records[$b['id']]=$b;
   foreach($library as $id=>$b){
-    if(!gb_id($id))continue;
+    $id=(string)$id;if(!gb_id($id)||!is_array($b))continue;
     // Keep the installed revision addressable by its existing ID until the
     // user explicitly removes it. A new catalogue cannot replace it silently.
     $current=$records[$id]??null;
@@ -95,9 +95,10 @@ function gb_items(): array {
       $records[$id]=$b;
     }elseif(!$current||($b['origin']??'')==='upload')$records[$id]=$b;
   }
-  $out=[];
+  $out=[];$ready=!gb_hide_unverified();
   foreach($records as $id=>$b){
-    $local=is_file(gb_root().'/images/'.$id.'/banner.png');
+    $id=(string)$id;$b['id']=$id;
+    $local=$ready&&is_file(gb_root().'/images/'.$id.'/banner.png');
     $b['checked']=($b['checked']??false)===true;
     $b['cached']=$local;$b['origin']=$b['origin']??'collection';unset($b['download']);
     if($local&&isset($library[$id]['animated']))$b['animated']=$library[$id]['animated'];
@@ -112,15 +113,17 @@ function gb_items(): array {
   }
   return $out;
 }
-function gb_state(): array {return ['settings'=>gb_settings(),'items'=>gb_items(),'libraryBytes'=>gb_usage(),'limitBytes'=>GUI_BANNER_LIMIT,'processingAvailable'=>is_executable(dirname(__DIR__).'/scripts/banner-worker')];}
-function gb_library_settings(array $patch): void {
+function gb_state(string $warning=''): array {return ['warning'=>trim(gb_banner_warning().' '.$warning),'settings'=>gb_settings(),'items'=>gb_items(),'libraryBytes'=>gb_usage(),'limitBytes'=>GUI_BANNER_LIMIT,'processingAvailable'=>is_executable(dirname(__DIR__).'/scripts/banner-worker')];}
+function gb_library_settings(array $patch): string {
   // Explicit choices, including the native banner, take precedence over rotation.
   $patch=array_intersect_key($patch,array_flip(['selected','favourites','enabled']));
   if(isset($patch['selected']))$patch['rotation']='off';
-  gb_save_settings($patch);
+  return gb_save_settings($patch);
 }
-function gb_save_settings(array $in): void {
-  $s=gb_settings();$ids=array_column(gb_items(),'id');
+function gb_save_settings(array $in): string {
+  $s=gb_settings();$ids=array_column(gb_items(),'id');$warning='';
+  $before=array_unique(array_merge([$s['selected']],$s['favourites']));
+  if(gb_needs_review()&&array_intersect(['selected','favourites'],array_keys($in)))throw new RuntimeException(gb_banner_warning());
   foreach(['enabled','shuffle','reducedMotion'] as $k)if(array_key_exists($k,$in))$s[$k]=!empty($in[$k]);
   if(isset($in['header'])&&is_array($in['header'])){
     $h=$in['header'];$s['header']=['branding'=>in_array($h['branding']??'', ['standard','compact','hidden'],true)?$h['branding']:'standard',
@@ -144,9 +147,15 @@ function gb_save_settings(array $in): void {
   }
   if(isset($in['rotation']))$s['rotation']=in_array($in['rotation'],['off','click','page','timed'],true)?$in['rotation']:'off';
   if(isset($in['interval']))$s['interval']=max(30,min(86400,(int)$in['interval']));
-  foreach(array_unique(array_merge([$s['selected']],$s['favourites'])) as $id)if($id&&!is_file(gb_root().'/images/'.$id.'/banner.png'))throw new RuntimeException('Download selected and favourite banners before saving.');
+  if(!gb_needs_review())foreach(array_unique(array_merge([$s['selected']],$s['favourites'])) as $id){
+    if($id===''||(gb_id($id)&&is_file(gb_root().'/images/'.$id.'/banner.png')))continue;
+    if(!in_array($id,$before,true))throw new RuntimeException('Download selected and favourite banners before saving.');
+    if($s['selected']===$id)$s['selected']='';
+    $s['favourites']=array_values(array_diff($s['favourites'],[$id]));
+    $warning='A saved banner is missing. It’s been removed from your selection and favourites. Check My banners.';
+  }
   if(count($s['favourites'])<2)$s['rotation']='off';
-  gb_write('settings',$s);
+  gb_write('settings',$s);return $warning;
 }
 
 // Remove only this server's copy; remote collection records stay available.

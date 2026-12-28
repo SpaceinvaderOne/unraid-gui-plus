@@ -517,7 +517,21 @@ func Process(raw []byte, r Request) (map[string][]byte, Result, error) {
 			op = draw.Over
 		}
 		draw.Draw(canvas, rect, img, img.Bounds().Min, op)
-		if r.Mode == "inspect" {
+		if r.Mode == "inspect" && !a.Animated && a.Width*a.Height > 1920*1024 {
+			// A compressed upload can expand beyond the output ceiling when
+			// re-encoded as RGBA. Only the crop UI needs a reduced image.
+			scale := math.Min(1920/float64(a.Width), 1024/float64(a.Height))
+			w := max(1, int(math.Round(scale*float64(a.Width))))
+			h := max(1, int(math.Round(scale*float64(a.Height))))
+			preview := image.NewRGBA(image.Rect(0, 0, w, h))
+			scaleInto(preview, canvas, Crop{0, 0, float64(a.Width), float64(a.Height)}, preview.Bounds())
+			files["first.png"], err = encodePNG(preview)
+			if err != nil {
+				return nil, result, err
+			}
+			// Never serve or publish this file. Decode it again for the crop.
+			files["source.bin"] = raw
+		} else if r.Mode == "inspect" {
 			enc, e := encodePNG(canvas)
 			if e != nil {
 				return nil, result, e

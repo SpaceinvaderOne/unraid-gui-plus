@@ -1,6 +1,7 @@
 <?php
 /* GUI Plus storage accounting. Only the CLI job probes mounted shares. GPL-3.0. */
 require_once __DIR__.'/discovery.php';
+require_once __DIR__.'/storage.php';
 function gp_usage_work(): string {return cts_paths()['work'].'/share-usage';}
 foreach(['usageguard','usageplan','usagesummary','usageio','usagepolicy'] as $module)require_once __DIR__.'/'.$module.'.php';
 function gp_usage_file(): string {return gp_usage_work().'/measurements.json';}
@@ -22,6 +23,7 @@ function gp_usage_inventory(): array {
     if($name!==''&&!in_array($name,['.','..','.zfs'],true)&&!preg_match('~[/\x00-\x1f]~',$name))$names[]=$name;
   }
   foreach($disks as $key=>$d){
+    if(gp_dedicated_boot($disks,(string)$key))continue;
     $name=(string)($d['name']??$key);
     if(!in_array($d['type']??'',['Data','Cache'],true)||!preg_match('/^[a-zA-Z0-9][a-zA-Z0-9_.-]*$/D',$name))continue;
     if(($d['size']??0)<=0&&empty($d['devices']))continue;
@@ -82,7 +84,7 @@ function gp_usage_state(): array {
 }
 function gp_usage_status(): array {
   $s=gp_usage_read(gp_usage_meta());$cache=gp_usage_read(gp_usage_file());
-  $refresh=[];$queue=[];$policy=gp_usage_policy();$auto=$policy['auto']&&gp_master_enabled();
+  $refresh=[];$queue=[];$policy=gp_usage_policy($damaged);$auto=$policy['auto']&&gp_master_enabled();
   foreach($s['dirty']??[] as $key=>$names)foreach($names as $name=>$_){
     if(!empty($cache[$name][$key]['absent'])&&empty($s['present'][$key][$name]))continue;
     $refresh[$name]=true;
@@ -93,11 +95,12 @@ function gp_usage_status(): array {
   foreach($cache as $name=>$slots)foreach($slots as $row)if(isset($row['beforeMove'])){$manual[$name]=true;break;}
   unset($pending['system']);
   $sleeping=0;
-  foreach(gp_usage_guard_ini('disks.ini') as $row)if(in_array($row['type']??'',['Data','Cache'],true)&&($row['spundown']??'')==='1')$sleeping++;
+  $disks=gp_usage_guard_ini('disks.ini');
+  foreach($disks as $key=>$row)if(!gp_dedicated_boot($disks,(string)$key)&&in_array($row['type']??'',['Data','Cache'],true)&&($row['spundown']??'')==='1')$sleeping++;
   return ['lastFull'=>$s['lastFull']??null,'lastDuration'=>$s['lastDuration']??null,'lastAttempt'=>$s['lastAttempt']??null,
     'lastTick'=>$s['lastTick']??null,'auto'=>$auto,'next'=>gp_usage_policy_state($policy)['next'],'sleeping'=>$sleeping,
     'storage'=>$s['storage']??'Memory only','failed'=>array_sum(array_map('count',$s['failed']??[])),
-    'reason'=>gp_usage_started()?($s['reason']??''):'Waiting for the array to start.',
+    'reason'=>$damaged?GP_USAGE_POLICY_WARNING:(gp_usage_started()?($s['reason']??''):'Waiting for the array to start.'),
     'waiting'=>$auto?count($pending):0,'manual'=>count($manual),'refresh'=>count($refresh),'generation'=>$s['generation']??''];
 }
 function gp_usage_request(string $action,array $args): array {
@@ -167,7 +170,7 @@ function gp_usage_job(string $token,?callable $measure=null): void {
   try{
     if(gp_usage_cancelled($token)||gp_usage_epoch()!==$epoch)throw new RuntimeException('Calculation stopped. Previous results retained.');
     [$names,$inventory]=gp_usage_inventory();$roots=gp_usage_guard_roots($inventory);
-    if(!$names||!$roots||in_array(false,array_column($roots,'mounted'),true))throw new RuntimeException('Waiting for all storage to be mounted.');
+    if(!$names||!in_array(true,array_column($roots,'mounted'),true))throw new RuntimeException('Waiting for supported storage to be mounted.');
     $policy=gp_usage_policy();
     if($origin==='scheduled'&&(!gp_usage_due($policy,$job['due'])||($s['revision']??'')!==hash('sha256',json_encode($policy))))throw new RuntimeException('The schedule changed.');
     if($origin==='manual'&&$measure==='gp_usage_measure')gp_usage_restore($roots,$s,$epoch);
@@ -210,15 +213,17 @@ function gp_usage_job(string $token,?callable $measure=null): void {
         }
       }
     }
-    $beforeSamples=[];$fingerprints=[];
+    $beforeSamples=[];$fingerprints=[];$skipped=[];
     foreach($roots as $key=>$r){
       $beforeSamples[$key]=gp_usage_sample($r);$fingerprints[$key]=$beforeSamples[$key]===null?null:hash('sha256',serialize($beforeSamples[$key]));
+      if(!$r['mounted']){$skipped[$key]=true;continue;}
       if($auto||$batchOnly){
         if($r['zfs']&&$r['datasets']&&($wake||$r['awake']))$batches[$key]=array_intersect($selected,array_keys($r['datasets']));
       }else foreach($selected as $name)$pairs[]=[(string)$key,$name];
     }
     foreach($presence as $key=>$checkNames){
-      gp_usage_preflight($token,$epoch,$roots,$key,false);
+      $reason=gp_usage_preflight($token,$epoch,$roots,$key,false);
+      if($reason!==''){if($reason==='changed')$skipped[$key]=true;continue;}
       [$code,$raw]=gp_usage_exec(['-presence','-root','/mnt/'.$key],$token,$epoch,15,json_encode($checkNames,JSON_THROW_ON_ERROR));
       $result=json_decode($raw,true);
       if(!$code&&is_array($result))foreach($checkNames as $name)if(is_bool($result[$name]??null))$probed[$key][$name]=$result[$name];
@@ -241,13 +246,16 @@ function gp_usage_job(string $token,?callable $measure=null): void {
         if($current!==$policy)throw new RuntimeException('The schedule changed.');
         $wake=gp_usage_can_wake($origin,$current,$job['due']??0,time());
       }
-      if(!$wake&&!$roots[$key]['awake']){foreach($shares as $name)$s['dirty'][$key][$name]??=$now;$deferred++;$job['done']++;continue;}
-      gp_usage_preflight($token,$epoch,$roots,$key,$wake);
+      if(isset($skipped[$key])){$job['done']++;continue;}
+      $reason=(!$wake&&!$roots[$key]['awake'])?'sleeping':gp_usage_preflight($token,$epoch,$roots,$key,$wake);
+      if($reason==='sleeping'){foreach($shares as $name)$s['dirty'][$key][$name]??=$now;$deferred++;$job['done']++;continue;}
+      if($reason==='changed'){$skipped[$key]=true;$job['done']++;continue;}
       try{
         $rows=$measure((string)$key,(string)reset($shares),$mode,$token,$progress);
         if($mode!=='batch')$rows=[reset($shares)=>$rows];
       }catch(OverflowException $e){$limited++;$rows=[];}catch(Throwable $e){$rows=[];}
-      $job['done']++;gp_usage_preflight($token,$epoch,$roots,$key,true);
+      $job['done']++;
+      if(gp_usage_preflight($token,$epoch,$roots,$key,true)!==''){$skipped[$key]=true;continue;}
       foreach($shares as $name){
         $r=$rows[$name]??null;$prev=$cache[$name][$key]??[];
         if(($prev['identity']??null)!==$roots[$key]['identity'])$prev=[];
@@ -263,13 +271,35 @@ function gp_usage_job(string $token,?callable $measure=null): void {
     }
     $gate=gp_usage_lock('gate',true);
     try{
-      $live=gp_usage_roots();
-      if(gp_usage_cancelled($token)||gp_usage_epoch()!==$epoch||array_column($live,'generation')!==array_column($roots,'generation')||gp_usage_inventory()[0]!==$names)throw new RuntimeException('Storage changed or the calculation stopped. Previous results retained.');
+      [$liveNames,$liveInventory]=gp_usage_inventory();$live=gp_usage_guard_roots($liveInventory);
+      if(gp_usage_cancelled($token)||gp_usage_epoch()!==$epoch||!$live||array_diff($names,$liveNames))throw new RuntimeException('Storage changed or the calculation stopped. Previous results retained.');
+      // Recheck even the first disk: it may have been replaced while the
+      // others were measuring. Keep earlier values only under their old identity.
+      $added=array_diff_key($live,$roots);
+      if($added||array_diff($liveNames,$names))$deferred++;
       $unstable=[];
       foreach($roots as $key=>$r){
+        if(isset($skipped[$key])||($live[$key]['generation']??null)!==$r['generation']){
+          $skipped[$key]=$unstable[$key]=true;
+          unset($s['settled'][$key],$s['activity'][$key]);
+          foreach($names as $name){
+            if(isset($original[$name][$key])){
+              $cache[$name][$key]=$original[$name][$key];$s['invalid'][$key][$name]=true;
+            }else{
+              unset($cache[$name][$key]);
+              if(empty($cache[$name]))unset($cache[$name]);
+            }
+            if(isset($ok[$name][$key])){
+              unset($ok[$name][$key]);$changed--;
+              if(!$ok[$name])unset($ok[$name]);
+            }
+          }
+          continue;
+        }
         $end=gp_usage_fingerprint($live[$key]);
         if($fingerprints[$key]!==$end||($auto&&$end===null&&!$r['zfs']))$unstable[$key]=true;
       }
+      $deferred+=count($skipped);
       foreach($probed as $key=>$entries){
         if(isset($unstable[$key])||!$fingerprints[$key])continue;
         foreach($entries as $name=>$present){
@@ -285,7 +315,7 @@ function gp_usage_job(string $token,?callable $measure=null): void {
             if(isset($ok[$name][$key]))$s['settled'][$key]['rows'][$name]=$cache[$name][$key];
           }
           $ready=[];foreach($roots as $key=>$r)if(isset($s['settled'][$key]['rows'][$name]))$ready[$key]=$s['settled'][$key]['rows'][$name];
-          if(count($ready)!==count($roots))continue;
+          if($added||count($ready)!==count($roots))continue;
           foreach($ready as $row)if(($row['method']??'')==='zfs'){
             $ready=gp_usage_hold_sizes($ready,$original[$name]??[]);$s['unsaved']=true;break;
           }
@@ -294,7 +324,7 @@ function gp_usage_job(string $token,?callable $measure=null): void {
       }
       foreach($ok as $name=>$done){
         if(isset($s['moving'][$name])){
-          if(count($done)!==count($roots)||$auto||$batchOnly){
+          if($added||count($done)!==count($roots)||$auto||$batchOnly){
             if(isset($original[$name]))$cache[$name]=$original[$name];else unset($cache[$name]);
             $deferred++;continue;
           }
@@ -303,7 +333,7 @@ function gp_usage_job(string $token,?callable $measure=null): void {
         // Partial retries and later automatic walks must not publish only
         // one side of a transfer, even when a directory disappears entirely.
         foreach($original[$name]??[] as $row)if(isset($row['beforeMove'])){
-          if(!$auto&&!$batchOnly&&count($done)===count($roots)){
+          if(!$added&&!$auto&&!$batchOnly&&count($done)===count($roots)){
             foreach($done as $key=>$_)unset($cache[$name][$key]['beforeMove']);
             $s['unsaved']=true;
           }else $cache[$name]=gp_usage_hold_sizes($cache[$name],$original[$name]);
@@ -330,7 +360,8 @@ function gp_usage_job(string $token,?callable $measure=null): void {
       $job['message']=$changed?($batchOnly?'ZFS space updated. Other figures retained.':'Calculation complete.'):($auto?'No changes to measure.':'No matching storage was measured.');
       if($failed)$job['message'].=' '.$failed.' location checks unavailable. Previous figures retained where available.';
       if($limited)$job['message'].=' Hard-link tracking limit reached for '.$limited.' location(s).';
-      if($deferred)$job['message'].=' Some measurements are waiting for storage.';
+      if($skipped)$job['message'].=' Couldn’t measure '.implode(', ',array_keys($skipped)).'.';
+      elseif($deferred)$job['message'].=' Some measurements are waiting for storage.';
       $s['reason']=!empty($s['moving'])?((count($s['moving'])===1&&isset($s['moving']['system']))?'Run a full calculation to refresh the system share after Mover.':'Waiting for a fresh calculation after Mover.'):($deferred||$failed?$job['message']:'');gp_usage_save_state($s);
     }finally{fclose($gate);}
     gp_usage_checkpoint($roots,$s,$cache,$epoch,!$auto);gp_usage_save_state($s);

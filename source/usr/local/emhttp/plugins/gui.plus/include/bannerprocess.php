@@ -22,7 +22,7 @@ function gb_processor_job(string $input,bool $inspect,callable $decode): array {
     if(filemtime($dir)<time()-3600){gb_remove_job($dir);continue;}
     if(!str_starts_with(basename($dir),'preview_'))continue;
     $count++;
-    if(!$inspect&&$input===$dir.'/output/source.png'&&!is_link($dir.'/output')&&is_file($input)&&!is_link($input))$finishing=true;
+    if(!$inspect&&in_array($input,[$dir.'/output/source.png',$dir.'/output/source.bin'],true)&&!is_link($dir.'/output')&&is_file($input)&&!is_link($input))$finishing=true;
   }
   if(!$finishing){
     if($count>=8)throw new RuntimeException('Too many pending uploads. Cancel old previews or try again later.');
@@ -56,6 +56,7 @@ function gb_decode(string $job,string $worker,string $input,array $request): arr
   // The unprivileged decoder's output is untrusted even after a clean exit.
   // Never let root follow a path the decoder supplied outside its output.
   $allowed=['meta.json','image.png','still.png','thumbnail.png','source.png','first.png'];
+  if(($request['mode']??'')==='inspect')$allowed[]='source.bin';
   foreach(scandir($job.'/output') as $f){
     if($f==='.'||$f==='..')continue;
     $path=$job.'/output/'.$f;$st=lstat($path);
@@ -68,9 +69,20 @@ function gb_decode(string $job,string $worker,string $input,array $request): arr
   foreach($meta['outputs']??[] as $f=>$expected){
     if(!in_array($f,$allowed,true)||!is_file($job.'/output/'.$f)||is_link($job.'/output/'.$f)||hash_file('sha256',$job.'/output/'.$f)!==($expected['sha256']??'')){throw new RuntimeException('Processed image checksum failed.');}
   }
+  gb_verify_upload_source($job,$request,$meta);
   // Normalize names used by the serving layer.
   foreach(['image.png'=>'banner.png','thumbnail.png'=>'thumb.png'] as $from=>$to)if(is_file($job.'/output/'.$from))rename($job.'/output/'.$from,$job.'/output/'.$to);
   return $meta;
+}
+// The original photo is private to this job. Only reconstructed PNGs are served.
+function gb_verify_upload_source(string $job,array $request,array $meta): void {
+  $path=$job.'/output/source.bin';
+  if(!file_exists($path)&&!is_link($path))return;
+  if(($request['mode']??'')!=='inspect'||!empty($meta['animated'])||($meta['frames']??null)!==1||
+     !is_file($path)||is_link($path)||file_exists($job.'/output/source.png')||
+     !isset($meta['outputs']['source.bin']['sha256'])||!is_file($job.'/output/first.png')||
+     !hash_equals(hash_file('sha256',$job.'/input'),hash_file('sha256',$path))||!chmod($path,0600))
+    throw new RuntimeException('Couldn’t verify the original photo. Choose the image again.');
 }
 function gb_install_output(array $processed,array $item): array {
   try{return gb_publish_output($processed,$item);}

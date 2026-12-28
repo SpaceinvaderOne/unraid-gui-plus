@@ -28,12 +28,23 @@ function gp_usage_policy_read(string $path): ?string {
     throw new RuntimeException('Couldn’t read the share calculation settings.');
   return $data;
 }
-function gp_usage_policy(): array {
-  $raw=gp_usage_policy_read(gp_usage_policy_file());
-  if($raw===null)return GP_USAGE_DEFAULTS;
-  $p=json_decode($raw,true,8);
+const GP_USAGE_POLICY_WARNING='The saved schedule is invalid. Automatic calculations are off. Review the settings and select Apply.';
+function gp_usage_policy(?bool &$damaged=null,?string &$source=null): array {
+  $damaged=false;$source=gp_usage_policy_read(gp_usage_policy_file());
+  if($source===null)return GP_USAGE_DEFAULTS;
+  $p=json_decode($source,true,8);
   if(is_array($p))try{return gp_usage_validate_policy($p);}catch(InvalidArgumentException $e){}
-  throw new RuntimeException('The saved share calculation settings are invalid. Check your backup.');
+  // Never fill in a missing time or carry wake permission into a fallback schedule.
+  $damaged=true;
+  return GP_USAGE_DEFAULTS;
+}
+function gp_usage_saved_state(): array {
+  $policy=gp_usage_policy($damaged,$raw);$state=gp_usage_policy_state($policy);
+  if($damaged){
+    $state['warning']=GP_USAGE_POLICY_WARNING;
+    $state['revision']=hash('sha256',"invalid:".$raw);
+  }
+  return $state;
 }
 function gp_usage_policy_lock(){
   gp_private_dir(gp_control_dir());
@@ -146,10 +157,10 @@ function gp_usage_cron_remove(): void {
 }
 function gp_usage_policy_apply(array $data,string $revision): array {
   $policy=gp_usage_validate_policy($data);
-  $lock=gp_usage_policy_lock();$before=gp_usage_policy_state(gp_usage_policy());
+  $lock=gp_usage_policy_lock();$before=gp_usage_saved_state();
   if(!hash_equals($before['revision'],$revision))throw new RuntimeException('The schedule changed in another window. Reload it before applying your changes.',409);
   $file=gp_usage_policy_file();$saved=gp_usage_policy_read($file);
-  if($before['policy']!==$policy)gp_usage_policy_write($file,json_encode($policy,JSON_THROW_ON_ERROR)."\n");
+  if(isset($before['warning'])||$before['policy']!==$policy)gp_usage_policy_write($file,json_encode($policy,JSON_THROW_ON_ERROR)."\n");
   try{gp_usage_cron_reconcile(gp_master_enabled()?gp_usage_cron_lines($policy):[]);}
   catch(Throwable $e){gp_usage_policy_write($file,$saved);throw $e;}
   return gp_usage_policy_state($policy);

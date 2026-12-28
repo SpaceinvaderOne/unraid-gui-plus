@@ -148,7 +148,7 @@ window.CTS_BAR = <?=json_encode($ctsBar, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG |
 // Banner configuration is small and local; image work is never done here.
 require_once '/usr/local/emhttp/plugins/gui.plus/include/bannerlib.php';
 $guiBannerSettings=gb_settings();
-if (!empty($guiBannerSettings['enabled'])):
+if (!empty($guiBannerSettings['enabled'])&&!gb_hide_unverified()):
 $guiLibrary=gb_read('library');
 $guiWanted = array_unique(array_merge([(string)($guiBannerSettings['selected'] ?? '')], $guiBannerSettings['rotation']==='off'&&($task??'')!=='GUIPlus'?[]:(array)($guiBannerSettings['favourites'] ?? [])));
 $guiInitialItems = [];

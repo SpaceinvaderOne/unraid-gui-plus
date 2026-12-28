@@ -20,6 +20,7 @@ function gp_media_describe(array $values): array {
 function gp_storage_info(array $disks): array {
   $groups=[];$out=[];
   foreach($disks as $key=>$d){
+    if(gp_dedicated_boot($disks,(string)$key))continue;
     if(!in_array($d['type']??'',['Data','Cache'],true)||((int)($d['size']??0)<=0&&empty($d['devices'])))continue;
     $scope=$d['type']==='Data'?'Array':preg_replace('/\d+$/','',(string)$key);
     if($scope!==''&&($scope==='Array'||isset($disks[$scope])))$groups[$scope][$key]=$d;

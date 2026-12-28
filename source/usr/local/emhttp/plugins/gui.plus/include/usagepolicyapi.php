@@ -6,7 +6,7 @@ header('Content-Type: application/json');header('Cache-Control: no-store');
 try{
   switch($_SERVER['REQUEST_METHOD']??''){
     case 'GET':
-      $lock=gp_usage_policy_lock();$result=gp_usage_policy_state(gp_usage_policy());break;
+      $lock=gp_usage_policy_lock();$result=gp_usage_saved_state();break;
     case 'POST':
       // local_prepend.php has already checked and removed csrf_token.
       $raw=$_POST['policy']??null;$revision=$_POST['revision']??null;

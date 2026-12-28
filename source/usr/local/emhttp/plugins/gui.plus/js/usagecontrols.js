@@ -41,7 +41,7 @@
         row.querySelectorAll('[data-policy]').forEach(input => { input.disabled = row.hidden; });
       }
       view.querySelectorAll('fieldset').forEach(f => { f.disabled = busy || !model; });
-      node(view,'apply').disabled = busy || !dirty() || conflict;
+      node(view,'apply').disabled = busy || (!dirty() && !model?.warning) || conflict;
       node(view,'revert').disabled = busy || !dirty();
       node(view,'reload').hidden = busy || (!conflict && !!model);
       node(view,'reload').textContent = dirty() ? 'Discard edits and reload' : 'Reload settings';
@@ -85,7 +85,7 @@
     if (busy || (background && (refreshing || dirty() || conflict))) return;
     let body;
     if (view) {
-      if (!dirty() || conflict) return;
+      if ((!dirty() && !model?.warning) || conflict) return;
       for (const input of view.querySelectorAll('[data-policy]')) if (!input.reportValidity()) return;
       body = new URLSearchParams({csrf_token:window.csrf_token || '',revision:model.revision,policy:JSON.stringify(policy(view))});
     }
@@ -98,7 +98,7 @@
       if (!data?.policy || !data.revision || typeof data.enabled !== 'boolean') throw Error('Invalid settings response');
       if (id !== requestId || (background && dirty())) return;
       model = data; conflict = false; restore();
-      message(body ? 'Settings saved' : '');
+      message(data.warning || (body ? 'Settings saved' : ''), !!data.warning);
     } catch (e) {
       if (id !== requestId || (background && dirty())) return;
       conflict = e.status === 409 || (!!model && e.status !== 400);

@@ -49,7 +49,7 @@ function gp_usage_controller(string $action): void {
     $lock=gp_usage_lock('lock');$s=gp_usage_read(gp_usage_meta());$now=time();$reason=gp_usage_blocked();
     [$names,$inv]=gp_usage_inventory();$roots=gp_usage_guard_roots($inv);$epoch=gp_usage_epoch();
     if(str_contains($reason,'Mover'))gp_usage_moving($s,$names);
-    if(!$names||!$roots||in_array(false,array_column($roots,'mounted'),true))$reason='Waiting for mounted storage.';
+    if(!$names||!in_array(true,array_column($roots,'mounted'),true))$reason='Waiting for mounted storage.';
     if(!$reason){
       if(($s['epoch']??null)!==$epoch){
         unset($s['verified'],$s['activity'],$s['settled'],$s['retryDue'],$s['present']);$s['epoch']=$epoch;

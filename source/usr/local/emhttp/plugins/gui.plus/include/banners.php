@@ -27,8 +27,8 @@ try{
     case 'librarysettings':
       $patch=json_decode((string)($req['settings']??''),true);
       if(!is_array($patch))throw new RuntimeException('Invalid banner choices.');
-      gb_library_settings($patch);$out=gb_state();break;
-    case 'save':gb_save_settings((array)json_decode((string)($req['settings']??''),true));$out=gb_state();break;
+      $out=gb_state(gb_library_settings($patch));break;
+    case 'save':$out=gb_state(gb_save_settings((array)json_decode((string)($req['settings']??''),true)));break;
     case 'refresh':gb_refresh((array)json_decode((string)($req['source']??''),true));$out=gb_state();break;
     case 'collectionpreview':$out=gb_collection_preview((string)($req['id']??''),(string)($req['sha256']??''));break;
     case 'cache':$out=['item'=>gb_cache((string)($req['id']??''),(string)($req['sha256']??''))];break;
@@ -40,7 +40,7 @@ try{
       $out=['token'=>$p['token'],'sha256'=>hash('sha256',$bytes),'width'=>$m['source_width']??$m['width']??0,'height'=>$m['source_height']??$m['height']??0,'animated'=>!empty($m['animated'])||($m['frames']??1)>1,'preview'=>gb_asset_url($p['token'],'preview'),'item'=>$m];break;
     case 'process':
       $token=(string)($req['token']??'');if(!preg_match('/^preview_[0-9a-f]{24}$/',$token))throw new RuntimeException('Upload expired. Choose the image again.');
-      $original=gb_work().'/'.$token.'/output/source.png';if(!is_file($original)||is_link($original))throw new RuntimeException('Upload expired. Choose the image again.');
+      $base=gb_work().'/'.$token.'/output/';$original=$base.(is_file($base.'source.bin')?'source.bin':'source.png');if(!is_file($original)||is_link($original))throw new RuntimeException('Upload expired. Choose the image again.');
       $crop=json_decode((string)($req['crop']??''),true);if(!is_array($crop))throw new RuntimeException('Invalid crop.');
       $r=['mode'=>($crop['mode']??'fill')==='fit'?'fit':'crop','background'=>$crop['background']??'#000000'];
       $r['crop']=['x'=>(float)($crop['x']??0),'y'=>(float)($crop['y']??0),'w'=>(float)($crop['width']??$crop['w']??0),'h'=>(float)($crop['height']??$crop['h']??0)];

@@ -35,7 +35,8 @@ function gp_lifecycle(){
   $control=gp_control_dir();gp_private_dir($control);
   $path=$control.'/lifecycle.lock';
   if(is_link($path))throw new RuntimeException('Invalid lifecycle lock.');
-  $lock=@fopen($path,'c');
+  // Keep the lifecycle lease in this process, not in a command’s children.
+  $lock=@fopen($path,'ce');
   if(!$lock||!flock($lock,LOCK_SH|LOCK_NB))throw new RuntimeException('GUI Plus is being updated. Retry shortly.');
   clearstatcache();
   if(file_exists(gp_removal_gate())||(!getenv('CTS_WORK')&&!is_file(dirname(__DIR__).'/VERSION')))throw new RuntimeException('GUI Plus is being removed.');

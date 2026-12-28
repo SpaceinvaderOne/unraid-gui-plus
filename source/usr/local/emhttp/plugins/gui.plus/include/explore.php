@@ -54,6 +54,7 @@ function cts_explore_build(array $data,string $view="full"): array {
   };
   $disks=$data['disks']??[];$roots=['user'=>'','user0'=>''];$scopes=[];
   foreach ($disks as $name=>$d) {
+    if(gp_dedicated_boot($disks,(string)$name))continue;
     if (($d['type']??'')==='Data') {
       $scopes['Array']=true;$roots[$name]='Array';
     } elseif (($d['type']??'')==='Cache' && (isset($d['fsStatus'])||isset($d['devices']))) {

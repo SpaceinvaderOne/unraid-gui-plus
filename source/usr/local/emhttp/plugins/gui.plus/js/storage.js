@@ -30,6 +30,12 @@
       $.ajax({url:'/plugins/gui.plus/include/action.php',data:{action:'serverstorage',storage:scope},dataType:'json',timeout:8000}).done(function(r){
         if(request!==sequence||queued)return;
         var u=r.storage;if(!u)return;
+        if(u.dedicated){
+          strip.find('.cts-storage-title').text(scope);
+          strip.find('[data-total],[data-used],[data-free]').text('N/A');
+          strip.find('.usage-bar>span').removeAttr('class').css('width','0%').text('');
+          strip.find('[data-partial]').text('Dedicated boot pool. No data storage.');return;
+        }
         strip.find('[data-total]').text(u.totalText);strip.find('[data-used]').text(u.usedText);strip.find('[data-free]').text(u.freeText);
         strip.find('.usage-bar>span').attr('class',u.color||'').css('width',Math.max(0,Math.min(100,u.pct))+'%').text(u.pct+'%');
         const kind=u.hasArray?(u.hasPools?'array and pools':'array'):u.hasPools?'pools':'';

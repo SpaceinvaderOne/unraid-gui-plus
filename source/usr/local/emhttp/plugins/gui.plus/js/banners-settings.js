@@ -246,6 +246,7 @@
   }
   function render(){
     root.replaceChildren(savebar(false));
+    if(state.warning){const warning=el('p','gb-error',state.warning);warning.setAttribute('role','alert');root.append(warning);}
     var nav=el('div','gb-segmented');[['local','My banners'],['collection','Browse collection'],['rotation','Rotation'],['header','Header layout']].forEach(function(p){var b=button(p[1],function(){chooseView(p[0]);});b.dataset.gallery=p[0];b.setAttribute('aria-pressed',String(view===p[0]));nav.append(b);});root.append(nav);if(view==='header'){root.append(headerPanel());}else if(view==='rotation')rotationPanel();else{if(view==='local')root.append(uploadControl(),defaultChoice());else{root.append(el('p','gb-help','Your server contacts GitHub when you load previews, refresh the collection or download a banner. Previews use the original files to make still images and don’t add them to My banners. Download a banner to keep it.'),sourceCard());}root.append(filtersRow(),el('div','gb-gallery-area'));renderGallery();}var footer=el('div','gb-library-note');footer.append(el('p','gb-help','Uninstalling GUI Plus removes your banner library.'));var backup=el('a','gb-button localURL','Download banner backup');backup.href=API+'?action=backup';footer.append(backup);root.append(footer,savebar(true));announce(message,messageError);updateSavebar();if(busy)setBusy(true);}
   async function uploadImage(file) {
     if (file.size > 8 * 1048576) throw new Error('The upload is larger than 8 MiB. Choose a smaller image.');
